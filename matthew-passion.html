@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마태수난곡 BWV 244</title>
+<style>
+/*
+  디자인 구상 — 3가지 후보:
+  1) 대성당 스테인드글라스: 짙은 보석색 모자이크
+  2) 라이프치히 성 토마스 교회의 촛불 악보집(자필 총보 오마주): 어두운 밤 공연장에도 눈부시지 않은 따뜻한 먹빛(#12100E) 바탕, 아이보리 본문(#EFE7D8), 바흐 자필보에서 예수 말씀과 'O Lamm Gottes'에 쓴 붉은 잉크(#C95248), 코랄의 고금색(#C8A65E), 복음사가의 청회색(#88A9BE). 밝은 종이 모드(한지 양피지) 전환 지원.
+  3) 흑백 프로그램 북: 단순 무채색 지면
+
+  선택: 2) 성 토마스 교회의 촛불 악보집 — 피그밀리온(라파엘 피숑) 68트랙 예습과 2027-03-13 성 토마스 합창단 내한 공연 감상에 딱 맞게,
+  기본은 저조도 다크 모드로 열고 원하면 밝은 악보지 모드로 전환할 수 있게 설계한다.
+*/
+
+:root {
+  --bg: #12100E;
+  --surface: #1C1915;
+  --surface-2: #25201B;
+  --surface-hover: #2A241E;
+  --ink: #EFE7D8;
+  --ink-soft: #C4B9A5;
+  --ink-muted: #8E8373;
+  --line: #322B24;
+  --line-strong: #4A4035;
+
+  /* 바흐 자필보 상징색 */
+  --jesus: #D46156;
+  --jesus-bg: rgba(212, 97, 86, 0.14);
+  --chorale: #D1B068;
+  --chorale-bg: rgba(209, 176, 104, 0.13);
+  --evang: #8CB0C7;
+  --evang-bg: rgba(140, 176, 199, 0.12);
+  --aria: #B794C9;
+  --aria-bg: rgba(183, 148, 201, 0.13);
+  --chorus: #84B89B;
+  --chorus-bg: rgba(132, 184, 155, 0.12);
+  --other: #D49A63;
+  --other-bg: rgba(212, 154, 99, 0.12);
+
+  --body-size: 15.5px;
+  --text-size: 16.5px;
+}
+
+body.theme-light {
+  --bg: #F6F1E6;
+  --surface: #FCF9F2;
+  --surface-2: #EFE8D9;
+  --surface-hover: #EBE2D0;
+  --ink: #1F1B16;
+  --ink-soft: #564D42;
+  --ink-muted: #7C7163;
+  --line: #E0D6C4;
+  --line-strong: #C6B79E;
+
+  --jesus: #A6332A;
+  --jesus-bg: rgba(166, 51, 42, 0.09);
+  --chorale: #8F6914;
+  --chorale-bg: rgba(143, 105, 20, 0.10);
+  --evang: #2F5D78;
+  --evang-bg: rgba(47, 93, 120, 0.08);
+  --aria: #6D4585;
+  --aria-bg: rgba(109, 69, 133, 0.09);
+  --chorus: #2E6B4D;
+  --chorus-bg: rgba(46, 107, 77, 0.09);
+  --other: #9B561B;
+  --other-bg: rgba(155, 86, 27, 0.09);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: var(--body-size);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.font-lg { --body-size: 17px; --text-size: 18.5px; }
+body.font-xl { --body-size: 18.5px; --text-size: 20.5px; }
+
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 16px 14px calc(38px + env(safe-area-inset-bottom));
+}
+
+/* 헤더 */
+.hero {
+  border-top: 2px solid var(--jesus);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 14px 0 13px;
+  margin-bottom: 12px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: clamp(21px, 5vw, 28px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.hero .sub {
+  margin: 4px 0 0;
+  font-size: 12.8px;
+  color: var(--ink-soft);
+}
+
+.top-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.pill-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mini-btn.active {
+  background: var(--jesus);
+  border-color: var(--jesus);
+  color: #fff;
+}
+
+.font-group {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.font-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.font-btn + .font-btn { border-left: 1px solid var(--line); }
+.font-btn.active { background: var(--ink); color: var(--bg); }
+
+.progress-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.progress-meta button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--chorale);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.progress-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jesus), var(--chorale));
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+/* 부 탭 & 검색 & 필터 */
+.part-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.part-tab {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.part-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 9px;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 38px 9px 38px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14.5px;
+  outline: none;
+}
+
+.search-input:focus { border-color: var(--jesus); }
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear.show { display: inline-flex; }
+
+.filter-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.filter-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.8px;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--jesus);
+  border-color: var(--jesus);
+  color: #fff;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11.8px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* 목록 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.part-divider {
+  margin: 16px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--chorale);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.part-divider span {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.track {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  width: 100%;
+  text-align: left;
+  min-width: 0;
+}
+
+.track:active { background: var(--surface-hover); }
+.track.last-heard { border-color: var(--chorale); }
+.track.passion-chorale { box-shadow: inset 3px 0 0 var(--chorale); }
+
+.track-no {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.track-no small {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.track-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  font-family: 'Hahmlet', serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.track-ko {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.track-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+  align-items: center;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.b-chorus { color: var(--chorus); background: var(--chorus-bg); }
+.b-chorale { color: var(--chorale); background: var(--chorale-bg); }
+.b-aria { color: var(--aria); background: var(--aria-bg); }
+.b-rec { color: var(--evang); background: var(--evang-bg); }
+.b-key { color: var(--ink-soft); background: var(--surface-2); }
+.b-passion { color: var(--chorale); border: 1px solid var(--chorale); background: transparent; }
+
+.track-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.star-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.star-btn.marked { color: var(--chorale); }
+
+.note-dot {
+  font-size: 10px;
+  color: var(--chorale);
+}
+
+/* 상세 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 4, 0.72);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 60;
+}
+
+@media (min-width: 720px) {
+  .modal-backdrop { align-items: center; padding: 18px; }
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 91vh;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .modal { border-radius: 20px; max-height: 87vh; }
+}
+
+.modal-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.modal-head-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn.marked { color: var(--chorale); }
+
+.modal-body {
+  padding: 16px 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.m-title {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.m-ko {
+  margin: 4px 0 12px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+}
+
+.meta-item strong {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.guide-box {
+  border-left: 3px solid var(--chorale);
+  background: var(--chorale-bg);
+  padding: 9px 12px;
+  border-radius: 0 9px 9px 0;
+  font-size: 13.2px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.passion-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--chorale);
+}
+
+.p-jump {
+  appearance: none;
+  border: 1px solid var(--chorale);
+  background: transparent;
+  color: var(--chorale);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.p-jump.current {
+  background: var(--chorale);
+  color: #1A150D;
+}
+
+.sec-block {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.sec-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.seg {
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  border-left: 3px solid var(--line-strong);
+  font-size: var(--text-size);
+  line-height: 1.62;
+  word-break: keep-all;
+}
+
+.seg:last-child { margin-bottom: 0; }
+
+.seg.role-EVANGELIST { border-left-color: var(--evang); background: var(--evang-bg); }
+.seg.role-JESUS { border-left-color: var(--jesus); background: var(--jesus-bg); }
+.seg.role-CHORUS { border-left-color: var(--chorus); background: var(--chorus-bg); }
+.seg.role-CHORALE { border-left-color: var(--chorale); background: var(--chorale-bg); }
+.seg.role-ARIA { border-left-color: var(--aria); background: var(--aria-bg); }
+.seg.role-OTHER { border-left-color: var(--other); background: var(--other-bg); }
+
+.role-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 3px;
+  opacity: 0.92;
+}
+
+.seg.role-JESUS .role-tag { color: var(--jesus); }
+.seg.role-EVANGELIST .role-tag { color: var(--evang); }
+.seg.role-CHORUS .role-tag { color: var(--chorus); }
+.seg.role-CHORALE .role-tag { color: var(--chorale); }
+.seg.role-ARIA .role-tag { color: var(--aria); }
+.seg.role-OTHER .role-tag { color: var(--other); }
+
+.de-line {
+  font-family: 'Hahmlet', serif;
+  color: var(--ink);
+  display: block;
+}
+
+.ko-line {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.86em;
+  color: var(--ink-soft);
+  display: block;
+  margin-top: 5px;
+  line-height: 1.52;
+}
+
+body.hide-trans .ko-line { display: none; }
+
+.memo-box {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.memo-box label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.memo-input {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  padding: 9px 11px;
+  outline: none;
+}
+
+.memo-input:focus { border-color: var(--chorale); }
+
+.modal-nav {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.nav-btn {
+  appearance: none;
+  flex: 1;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.glyph { width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>마태수난곡 BWV 244</h1>
+        <p class="sub">NBA 68곡 기준 · 피그밀리온 음반 &amp; 성 토마스 합창단 호환 (구판 BWV 78 병기)</p>
+      </div>
+      <div class="top-btns">
+        <div class="pill-row">
+          <button id="themeBtn" class="mini-btn" type="button">밝게 보기</button>
+          <button id="transBtn" class="mini-btn active" type="button">번역 켬</button>
+        </div>
+        <div class="font-group" role="group" aria-label="글자 크기">
+          <button class="font-btn active" data-size="md" type="button">가</button>
+          <button class="font-btn" data-size="lg" type="button">가+</button>
+          <button class="font-btn" data-size="xl" type="button">가++</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progLabel">진행 위치: 1부 1번 / 전체 68곡</span>
+        <button id="resumeBtn" type="button">이어 보기 →</button>
+      </div>
+      <div class="progress-bar"><div id="progFill" class="progress-fill"></div></div>
+    </div>
+  </header>
+
+  <div class="part-tabs" role="tablist">
+    <button class="part-tab active" data-part="all" type="button">전체 (68)</button>
+    <button class="part-tab" data-part="1" type="button">1부 (1~29)</button>
+    <button class="part-tab" data-part="2" type="button">2부 (30~68)</button>
+  </div>
+
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input id="searchInput" class="search-input" type="search" placeholder="곡 번호, 제목, 조성, 가사 검색 (예: Erbarme, 39, e minor, 베드로)">
+    <button id="searchClear" class="search-clear" type="button" aria-label="지우기">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+    </button>
+  </div>
+
+  <div id="filterRow" class="filter-row"></div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--evang)"></span>복음사가</span>
+    <span><span class="dot" style="background:var(--jesus)"></span>예수 (자필보 붉은 잉크)</span>
+    <span><span class="dot" style="background:var(--other)"></span>기타 인물</span>
+    <span><span class="dot" style="background:var(--chorus)"></span>합창단</span>
+    <span><span class="dot" style="background:var(--chorale)"></span>코랄</span>
+    <span><span class="dot" style="background:var(--aria)"></span>아리아</span>
+  </div>
+
+  <main id="listArea" class="list"></main>
+
+  <footer class="footer">
+    <div>구조·조성·편성 기준: 신 바흐 전집(NBA II/5, 68곡) · 원문: 루터역 마태복음 26~27장 / 피칸더 / 코랄 찬송시</div>
+    <div>공연장에서는 밝기를 낮추고 저조도(기본) 모드로 보시는 것을 권해요. 책갈피·메모·마지막 위치는 이 미니앱에 저장됩니다.</div>
+  </footer>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-left" id="mTopMeta"></div>
+      <div class="modal-head-right">
+        <button id="mTransBtn" class="mini-btn active" type="button">번역 켬</button>
+        <button id="mStar" class="icon-btn" type="button" aria-label="책갈피"></button>
+        <button id="mClose" class="icon-btn" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-nav">
+      <button id="prevBtn" class="nav-btn" type="button">← 이전 곡</button>
+      <button id="nextBtn" class="nav-btn" type="button">다음 곡 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// NBA 68곡 데이터 (세부 a~e 구간은 tracks 안에 섹션으로 포함해 피그밀리온 68트랙과 1:1 일치)
+const PASSION_CHORALE_NOS = [15, 17, 44, 54, 62];
+const TRACKS = [
+  // ======================== PART 1 (1~29) ========================
+  {
+    no: 1, part: 1, bwv: '1', type: 'chorus', typeLabel: '이중합창 + 코랄',
+    title: 'Kommt, ihr Töchter, helft mir klagen',
+    ko: '오라, 딸들아, 함께 탄식하자',
+    key: 'e minor', time: '12/8',
+    instr: 'Ch I & II, Sop. ripieno, 2Ft 2Ob 2Vn Va Bc',
+    source: '피칸더 + N. 데키우스 (O Lamm Gottes, unschuldig)',
+    guide: '자필보에서 코랄 선율만 붉은 잉크로 적은 도입부. 두 합창단이 서로 묻고 답하는(문답형) 웅장한 파사칼리아풍 흐름 위로 소년합창의 "죄 없는 하나님의 어린양"이 떠 있습니다.',
+    secs: [
+      { label: 'Ch I · Ch II + 코랄 정선율(S)', lines: [
+        { r: 'CHORUS', t: 'Kommt, ihr Töchter, helft mir klagen, sehet – Wen? – den Bräutigam, seht ihn – Wie? – als wie ein Lamm!', k: '오라, 시온의 딸들아, 내 탄식을 도와 다오. 보라 – 누구를? – 신랑을. 그를 보라 – 어떻게? – 어린양처럼!' },
+        { r: 'CHORALE', t: 'O Lamm Gottes, unschuldig am Stamm des Kreuzes geschlachtet, allzeit erfunden geduldig, wiewohl du warest verachtet.', k: '오 죄 없는 하나님의 어린양, 십자가 나무에 희생되시고 멸시를 받으시면서도 언제나 인내하신 이여.' },
+        { r: 'CHORUS', t: 'Sehet, – Was? – seht die Geduld. Seht – Wohin? – auf unsre Schuld; sehet ihn aus Lieb und Huld Holz zum Kreuze selber tragen!', k: '보라 – 무엇을? – 그 인내를. 보라 – 어디를? – 우리의 죄를. 사랑과 은혜로 스스로 십자가 나무를 지고 가시는 그를 보라!' },
+        { r: 'CHORALE', t: 'All Sünd hast du getragen, sonst müßten wir verzagen. Erbarm dich unser, o Jesu!', k: '모든 죄를 당신이 지셨으니 그렇지 않았다면 우리는 절망했을 것입니다. 우리를 불쌍히 여기소서, 오 예수여!' }
+      ]}
+    ]
+  },
+  {
+    no: 2, part: 1, bwv: '2', type: 'rec', typeLabel: '레치타티보',
+    title: 'Da Jesus diese Rede vollendet hatte',
+    ko: '예수께서 이 말씀을 마치시고',
+    key: 'G major → b minor', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:1–2',
+    guide: '예수님의 대사에만 현악 반주(후광, halo)가 감싸는 마태수난곡만의 상징이 처음 등장합니다. (단, 61a번 마지막 절규 순간에는 현악이 사라집니다.)',
+    secs: [
+      { label: '마태복음 26:1–2', lines: [
+        { r: 'EVANGELIST', t: 'Da Jesus diese Rede vollendet hatte, sprach er zu seinen Jüngern:', k: '예수께서 이 모든 말씀을 마치시고 제자들에게 이르시되:' },
+        { r: 'JESUS', t: 'Ihr wisset, daß nach zweien Tagen Ostern wird, und des Menschen Sohn wird überantwortet werden, daß er gekreuziget werde.', k: '너희가 아는 바와 같이 이틀이 지나면 유월절이라. 인자가 십자가에 못 박히기 위하여 팔리리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 3, part: 1, bwv: '3', type: 'chorale', typeLabel: '코랄',
+    title: 'Herzliebster Jesu, was hast du verbrochen',
+    ko: '가장 사랑하는 예수여, 무슨 죄를 지으셨나이까',
+    key: 'b minor', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'J. 헤어만 (1630, 1절)',
+    guide: '수난곡 전체의 첫 번째 코랄. 예언 직후 회중이 멈춰 서서 "당신이 무슨 잘못을 했습니까?"라고 되묻습니다. 같은 선율이 19·46번에도 이어집니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: 'Herzliebster Jesu, was hast du verbrochen, daß man ein solch scharf Urteil hat gesprochen? Was ist die Schuld, in was für Missetaten bist du geraten?', k: '지극히 사랑하는 예수여, 무슨 죄를 지으셨기에 이토록 가혹한 판결을 받으셨나이까? 당신의 죄가 무엇이며 어떤 허물에 휘말리셨나이까?' }
+      ]}
+    ]
+  },
+  {
+    no: 4, part: 1, bwv: '4–8', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Da versammleten sich die Hohenpriester',
+    ko: '대제사장들이 모이다 · 베다니의 향유',
+    key: 'D major → e minor', time: '',
+    instr: 'Ev, Jesus, Ch I & II, 2Ft 2Ob 2Vn Va Bc',
+    source: '마태복음 26:3–13',
+    guide: '4a~4e 다섯 작은 장면이 연속으로 이어집니다. 4b(군중 모의)는 이중합창으로 빠르고 은밀하게, 4d(제자들 불평)는 짧은 투르바 합창으로 날카롭게 터집니다.',
+    secs: [
+      { label: '4a (구 BWV 4) · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Da versammleten sich die Hohenpriester und Schriftgelehrten und die Ältesten im Volk in dem Palast des Hohenpriesters, der da hieß Kaiphas, und hielten Rat, wie sie Jesum mit Listen griffen und töteten. Sie sprachen aber:', k: '그때 대제사장들과 백성의 장로들이 가야바라 하는 대제사장의 관정에 모여 예수를 흉계로 잡아 죽이려고 의논하되:' }
+      ]},
+      { label: '4b (구 BWV 5) · Ch I & II · C major', lines: [
+        { r: 'CHORUS', t: 'Ja nicht auf das Fest, auf daß nicht ein Aufruhr werde im Volk.', k: '명절에는 말자, 백성 가운데 민란이 일어날까 하노라.' }
+      ]},
+      { label: '4c (구 BWV 6) · Ev · C → a minor', lines: [
+        { r: 'EVANGELIST', t: 'Da nun Jesus war zu Bethanien, im Hause Simonis des Aussätzigen, trat zu ihm ein Weib, die hatte ein Glas mit köstlichem Wasser und goß es auf sein Haupt, da er zu Tische saß. Da das seine Jünger sahen, wurden sie unwillig und sprachen:', k: '예수께서 베다니 나병환자 시몬의 집에 계실 때에 한 여자가 매우 귀한 향유 한 옥합을 가지고 나아와서 식사하시는 예수의 머리에 부으니, 제자들이 보고 분개하여 이르되:' }
+      ]},
+      { label: '4d (구 BWV 7) · Ch I · a → d minor', lines: [
+        { r: 'CHORUS', t: 'Wozu dienet dieser Unrat? Dieses Wasser hätte mögen teuer verkauft und den Armen gegeben werden.', k: '무슨 의도로 이것을 허비하느냐? 이것을 비싼 값에 팔아 가난한 자들에게 줄 수 있었겠도다.' }
+      ]},
+      { label: '4e (구 BWV 8) · Ev, Jesus · B♭ → e minor', lines: [
+        { r: 'EVANGELIST', t: 'Da das Jesus merkete, sprach er zu ihnen:', k: '예수께서 아시고 그들에게 이르시되:' },
+        { r: 'JESUS', t: 'Was bekümmert ihr das Weib? Sie hat ein gut Werk an mir getan. Ihr habet allezeit Arme bei euch, mich aber habt ihr nicht allezeit. Daß sie dies Wasser hat auf meinen Leib gegossen, hat sie getan, daß man mich begraben wird. Wahrlich, ich sage euch, wo dies Evangelium geprediget wird in der ganzen Welt, da wird man auch sagen zu ihrem Gedächtnis, was sie getan hat.', k: '너희가 어찌하여 이 여자를 괴롭게 하느냐? 그가 내게 좋은 일을 하였느니라. 가난한 자들은 항상 너희와 함께 있거니와 나는 항상 함께 있지 아니하리라. 이 여자가 내 몸에 이 향유를 부은 것은 내 장례를 위하여 함이니라. 진실로 너희에게 이르노니 온 천하에 어디서든지 이 복음이 전파되는 곳에서는 이 여자가 행한 일도 말하여 그를 기억하리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 5, part: 1, bwv: '9', type: 'rec', typeLabel: '레치타티보 (알토)',
+    title: 'Du lieber Heiland du',
+    ko: '사랑하는 구세주여',
+    key: 'b minor → f♯ minor', time: '',
+    instr: 'Alto, 2Ft Bc',
+    source: 'S. 프랑크 (1716)',
+    guide: '두 대의 플루트가 눈물방울처럼 뚝뚝 떨어지는 음형으로 향유 대신 흘리는 눈물을 그립니다.',
+    secs: [
+      { label: '아리오소풍 레치타티보 (알토)', lines: [
+        { r: 'ARIA', t: 'Du lieber Heiland du, wenn deine Jünger töricht streiten, daß dieses fromme Weib mit Salben deinen Leib zum Grabe will bereiten, so lasse mir inzwischen zu, von meiner Augen Tränenflüssen ein Wasser auf dein Haupt zu gießen!', k: '사랑하는 구세주여, 제자들이 이 경건한 여인이 향유로 당신의 장례를 준비하려는 것을 어리석게 다툴 때, 그사이 저도 제 눈에서 흐르는 눈물로 당신의 머리에 부을 수 있게 허락하소서!' }
+      ]}
+    ]
+  },
+  {
+    no: 6, part: 1, bwv: '10', type: 'aria', typeLabel: '아리아 (알토)',
+    title: 'Buß und Reu',
+    ko: '참회와 후회',
+    key: 'f♯ minor', time: '3/8',
+    instr: 'Alto, 2Ft Bc',
+    source: '피칸더',
+    guide: '마태수난곡 첫 번째 아리아. 두 플루트의 섬세한 3/8박자 대위법이 "눈물 방울이 향기로운 향료가 되길" 기원합니다.',
+    secs: [
+      { label: '아리아 (알토)', lines: [
+        { r: 'ARIA', t: 'Buß und Reu knirscht das Sündenherz entzwei, daß die Tropfen meiner Zähren angenehme Spezerei, treuer Jesu, dir gebären.', k: '참회와 뉘우침이 죄지은 마음을 두 조각으로 부수어, 제 눈물방울들이 신실하신 예수께 향기로운 향료가 되어 드리기를.' }
+      ]}
+    ]
+  },
+  {
+    no: 7, part: 1, bwv: '11', type: 'rec', typeLabel: '레치타티보',
+    title: 'Da ging hin der Zwölfen einer',
+    ko: '열둘 중 하나인 유다가 가서',
+    key: 'D major → b minor', time: '',
+    instr: 'Ev(T), Judas(B), Bc',
+    source: '마태복음 26:14–16',
+    guide: '유다의 첫 등장. 짧고 거래하듯 냉정한 "얼마를 주겠느냐"가 앞의 간절한 아리아와 선명한 대비를 이룹니다.',
+    secs: [
+      { label: '마태복음 26:14–16', lines: [
+        { r: 'EVANGELIST', t: 'Da ging hin der Zwölfen einer, mit Namen Judas Ischarioth, zu den Hohenpriestern und sprach:', k: '그때 열둘 중의 하나인 가룟 유다라 하는 자가 대제사장들에게 가서 말하되:' },
+        { r: 'OTHER', t: 'JUDAS: Was wollt ihr mir geben? Ich will ihn euch verraten.', k: '유다: 내가 예수를 너희에게 넘겨주리니 얼마나 주려느냐?' },
+        { r: 'EVANGELIST', t: 'Und sie boten ihm dreißig Silberlinge. Und von dem an suchte er Gelegenheit, daß er ihn verriete.', k: '그들이 은 삼십을 달아 주거늘 그가 그때부터 예수를 넘겨줄 기회를 찾더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 8, part: 1, bwv: '12', type: 'aria', typeLabel: '아리아 (소프라노)',
+    title: 'Blute nur, du liebes Herz!',
+    ko: '피를 흘리라, 사랑하는 마음이여',
+    key: 'b minor', time: '',
+    instr: 'Soprano, 2Ft 2Vn Va Bc',
+    source: '피칸더',
+    guide: '유다의 배신 직후 터지는 소프라노의 탄식. "품에 안아 기른 아이가 뱀이 되었다"는 대목에서 선율이 뱀처럼 구불거립니다.',
+    secs: [
+      { label: '아리아 (소프라노)', lines: [
+        { r: 'ARIA', t: 'Blute nur, du liebes Herz! Ach! ein Kind, das du erzogen, das an deiner Brust gesogen, droht den Pfleger zu ermorden, denn es ist zur Schlange worden.', k: '피를 흘리라, 사랑하는 마음이여! 아, 네가 기르고 네 가슴으로 젖 먹인 아이가 그 양육자를 죽이려 드는구나. 그것이 뱀이 되었기에.' }
+      ]}
+    ]
+  },
+  {
+    no: 9, part: 1, bwv: '13–15', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Aber am ersten Tage der süßen Brot',
+    ko: '무교절 첫날 · "주여, 나이니이까?"',
+    key: 'G major → c minor', time: '',
+    instr: 'Ev, Jesus, Ch I, 2Ft 2Ob 2Vn Va Bc',
+    source: '마태복음 26:17–22',
+    guide: '9e의 "주여, 나이니이까?(Herr, bin ich’s?)"는 유다를 뺀 열한 제자의 수를 상징하듯 정확히 11번 울려 퍼집니다!',
+    secs: [
+      { label: '9a (구 BWV 13) · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Aber am ersten Tage der süßen Brot traten die Jünger zu Jesu und sprachen zu ihm:', k: '무교절의 첫날에 제자들이 예수께 나아와서 이르되:' }
+      ]},
+      { label: '9b (구 BWV 14) · Ch I · G major 3/4', lines: [
+        { r: 'CHORUS', t: 'Wo willst du, daß wir dir bereiten, das Osterlamm zu essen?', k: '유월절 음식 잡수실 것을 우리가 어디서 준비하기를 원하시나이까?' }
+      ]},
+      { label: '9c (구 BWV 15) · Ev, Jesus · G → C major', lines: [
+        { r: 'EVANGELIST', t: 'Er sprach:', k: '이르시되:' },
+        { r: 'JESUS', t: 'Gehet hin in die Stadt zu einem und sprecht zu ihm: Der Meister läßt dir sagen: Meine Zeit ist hier, ich will bei dir die Ostern halten mit meinen Jüngern.', k: '성안 아무에게 가서 이르되 선생님 말씀이 내 때가 가까이 왔으니 내 제자들과 함께 유월절을 네 집에서 지키겠다 하시더라 하라.' },
+        { r: 'EVANGELIST', t: 'Und die Jünger taten, wie ihnen Jesus befohlen hatte, und bereiteten das Osterlamm. Und am Abend satzte er sich zu Tische mit den Zwölfen. Und da sie aßen, sprach er:', k: '제자들이 예수께서 시키신 대로 하여 유월절을 준비하였더라. 저물 때에 예수께서 열두 제자와 함께 앉으셨더니 먹을 때에 이르시되:' },
+        { r: 'JESUS', t: 'Wahrlich, ich sage euch, einer unter euch wird mich verraten.', k: '내가 진실로 너희에게 이르노니 너희 중의 한 사람이 나를 팔리라.' }
+      ]},
+      { label: '9d · Ev · b♭ → f minor', lines: [
+        { r: 'EVANGELIST', t: 'Und sie wurden sehr betrübt und huben an, ein jeglicher unter ihnen, und sagten zu ihm:', k: '그들이 몹시 근심하여 각각 여짜오되:' }
+      ]},
+      { label: '9e · Ch I · f → c minor', lines: [
+        { r: 'CHORUS', t: "Herr, bin ich's?", k: '주여, 나는 아니지요? (11번 반복)' }
+      ]}
+    ]
+  },
+  {
+    no: 10, part: 1, bwv: '16', type: 'chorale', typeLabel: '코랄',
+    title: "Ich bin's, ich sollte büßen",
+    ko: '바로 접니다, 제가 벌을 받아야 합니다',
+    key: 'A♭ major', time: '',
+    instr: 'SATB, 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (1647, 5절)',
+    guide: '제자들의 "접니까?(Herr, bin ich’s?)"에 대한 회중의 즉각적인 고백: "바로 접니다!(Ich bin’s!)" 음악적 극적 연결이 소름 돋는 대목입니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: "Ich bin's, ich sollte büßen, an Händen und an Füßen gebunden in der Höll. Die Geißeln und die Banden und was du ausgestanden, das hat verdienet meine Seel.", k: '바로 접니다. 제가 손발이 묶인 채 지옥에서 죗값을 치러야 합니다. 채찍질과 결박, 당신이 견디신 모든 것이 제 영혼이 마땅히 받을 것이었습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 11, part: 1, bwv: '17', type: 'rec', typeLabel: '레치타티보',
+    title: 'Er antwortete und sprach',
+    ko: '최후의 만찬 · 성만찬 제정',
+    key: 'f minor → G major', time: '',
+    instr: 'Ev(T), Jesus(B), Judas(B), 2Vn Va Bc',
+    source: '마태복음 26:23–29',
+    guide: '빵과 포도주를 나누시는 최후의 만찬 장면. 부드럽게 감도는 현악 반주가 장엄한 평화를 만듭니다.',
+    secs: [
+      { label: '마태복음 26:23–29', lines: [
+        { r: 'EVANGELIST', t: 'Er antwortete und sprach:', k: '대답하여 이르시되:' },
+        { r: 'JESUS', t: 'Der mit der Hand mit mir in die Schüssel tauchet, der wird mich verraten. Des Menschen Sohn gehet zwar dahin, wie von ihm geschrieben stehet; doch wehe dem Menschen, durch welchen des Menschen Sohn verraten wird! Es wäre ihm besser, daß derselbige Mensch noch nie geboren wäre.', k: '나와 함께 그릇에 손을 넣는 그가 나를 팔리라. 인자는 자기에 대하여 기록된 대로 가거니와 인자를 파는 그 사람에게는 화가 있으리로다. 그 사람은 차라리 태어나지 아니하였더라면 좋을 뻔하였느니라.' },
+        { r: 'EVANGELIST', t: 'Da antwortete Judas, der ihn verriet, und sprach:', k: '예수를 파는 유다가 대답하여 이르되:' },
+        { r: 'OTHER', t: "JUDAS: Bin ich's, Rabbi?", k: '유다: 랍비여, 나는 아니지요?' },
+        { r: 'JESUS', t: "Du sagest's.", k: '네가 말하였도다.' },
+        { r: 'EVANGELIST', t: "Da sie aber aßen, nahm Jesus das Brot, dankete und brach's und gab's den Jüngern und sprach:", k: '그들이 먹을 때에 예수께서 떡을 가지사 축복하시고 떼어 제자들에게 주시며 이르시되:' },
+        { r: 'JESUS', t: 'Nehmet, esset, das ist mein Leib.', k: '받아서 먹으라, 이것은 내 몸이니라.' },
+        { r: 'EVANGELIST', t: 'Und er nahm den Kelch und dankte, gab ihnen den und sprach:', k: '또 잔을 가지사 감사 기도 하시고 그들에게 주시며 이르시되:' },
+        { r: 'JESUS', t: "Trinket alle daraus; das ist mein Blut des neuen Testaments, welches vergossen wird für viele zur Vergebung der Sünden. Ich sage euch: Ich werde von nun an nicht mehr von diesem Gewächs des Weinstocks trinken bis an den Tag, da ich's neu trinken werde mit euch in meines Vaters Reich.", k: '너희가 다 이것을 마시라. 이것은 죄 사함을 얻게 하려고 많은 사람을 위하여 흘리는 바 나의 피 곧 언약의 피니라. 그러나 너희에게 이르노니 내가 포도나무에서 난 것을 이제부터 내 아버지의 나라에서 새것으로 너희와 함께 마시는 날까지 마시지 아니하리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 12, part: 1, bwv: '18', type: 'rec', typeLabel: '레치타티보 (소프라노)',
+    title: 'Wiewohl mein Herz in Tränen schwimmt',
+    ko: '비록 내 마음이 눈물에 잠겨도',
+    key: 'e minor → C major', time: '',
+    instr: 'Soprano, 2Oa Bc',
+    source: '피칸더',
+    guide: '두 대의 오보에 다모레가 애틋하게 얽히며 이별의 슬픔과 성찬의 위로를 동시에 노래합니다.',
+    secs: [
+      { label: '레치타티보 (소프라노)', lines: [
+        { r: 'ARIA', t: 'Wiewohl mein Herz in Tränen schwimmt, daß Jesus von mir Abschied nimmt, so macht mich doch sein Testament erfreut: sein Fleisch und Blut, o Kostbarkeit, vermacht er mir in meine Hände. Wie er es auf der Welt mit denen Seinen nicht böse können meinen, so liebt er sie bis an das Ende.', k: '예수께서 떠나시기에 제 마음이 눈물에 잠기지만, 그의 유언은 저를 기쁘게 합니다. 그의 살과 피, 오 귀한 보배를 제 손에 맡기시니, 세상의 자기 사람들을 끝까지 사랑하십니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 13, part: 1, bwv: '19', type: 'aria', typeLabel: '아리아 (소프라노)',
+    title: 'Ich will dir mein Herze schenken',
+    ko: '내 마음을 당신께 드리리',
+    key: 'G major', time: '6/8',
+    instr: 'Soprano, 2Oa Bc',
+    source: '피칸더',
+    guide: '밝고 투명한 G장조 아리아. 두 대의 오보에 다모레와 소프라노가 삼중주처럼 어우러지는 마태수난곡의 가장 따뜻한 순간입니다.',
+    secs: [
+      { label: '아리아 (소프라노)', lines: [
+        { r: 'ARIA', t: 'Ich will dir mein Herze schenken, senke dich, mein Heil, hinein! Ich will mich in dir versenken; ist dir gleich die Welt zu klein, ei, so sollst du mir allein mehr als Welt und Himmel sein.', k: '제 마음을 당신께 드리겠으니, 제 구원자여 그 안에 깃드시옵소서! 저도 당신 안에 잠기려 합니다. 세상이 당신께 작을지라도, 오직 당신만이 제게 세상과 하늘보다 크십니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 14, part: 1, bwv: '20', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und da sie den Lobgesang gesprochen hatten',
+    ko: '감람산으로 가시다',
+    key: 'b minor → E major', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:30–32',
+    guide: '마지막 "갈릴리로 너희보다 먼저 가겠다"는 부활 예고에서 밝은 E장조로 열립니다.',
+    secs: [
+      { label: '마태복음 26:30–32', lines: [
+        { r: 'EVANGELIST', t: 'Und da sie den Lobgesang gesprochen hatten, gingen sie hinaus an den Ölberg. Da sprach Jesus zu ihnen:', k: '이에 그들이 찬미하고 감람산으로 나아가니라. 그때 예수께서 제자들에게 이르시되:' },
+        { r: 'JESUS', t: 'In dieser Nacht werdet ihr euch alle ärgern an mir. Denn es stehet geschrieben: Ich werde den Hirten schlagen, und die Schafe der Herde werden sich zerstreuen. Wenn ich aber auferstehe, will ich vor euch hingehen in Galiläam.', k: '오늘 밤에 너희가 다 나를 버리리라. 기록된 바 내가 목자를 치리니 양의 떼가 흩어지리라 하였느니라. 그러나 내가 살아난 후에 너희보다 먼저 갈릴리로 가리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 15, part: 1, bwv: '21', type: 'chorale', typeLabel: '코랄', passion: true,
+    title: 'Erkenne mich, mein Hüter',
+    ko: '나를 알아주소서, 나의 목자여 (수난 코랄 ①)',
+    key: 'E major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (O Haupt voll Blut und Wunden, 5절)',
+    guide: '★ 수난 코랄(O Haupt voll Blut und Wunden 선율)의 첫 등장! 총 5회(15·17·44·54·62번) 반복되며 곡의 척추 역할을 합니다. 첫 등장은 밝은 E장조입니다.',
+    secs: [
+      { label: '4성 코랄 · 수난 코랄 1/5', lines: [
+        { r: 'CHORALE', t: 'Erkenne mich, mein Hüter, mein Hirte, nimm mich an! Von dir, Quell aller Güter, ist mir viel Guts getan. Dein Mund hat mich gelabet mit Milch und süßer Kost, dein Geist hat mich begabet mit mancher Himmelslust.', k: '나를 알아주소서, 나의 지킴이여, 나의 목자여 나를 받아주소서! 모든 선함의 근원이신 당신께 많은 은혜를 입었습니다. 당신의 입은 젖과 달콤한 양식으로 나를 먹이셨고, 당신의 영은 하늘의 기쁨을 베풀어 주셨습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 16, part: 1, bwv: '22', type: 'rec', typeLabel: '레치타티보',
+    title: 'Petrus aber antwortete',
+    ko: '베드로의 장담과 예고',
+    key: 'A major → g minor', time: '',
+    instr: 'Ev(T), Jesus(B), Peter(B), 2Vn Va Bc',
+    source: '마태복음 26:33–35',
+    guide: '베드로가 세 번 부인할 것이라는 예고. 바로 이어지는 17번 코랄이 "나는 곁을 떠나지 않겠습니다"라며 반어적으로 응답합니다.',
+    secs: [
+      { label: '마태복음 26:33–35', lines: [
+        { r: 'EVANGELIST', t: 'Petrus aber antwortete und sprach zu ihm:', k: '베드로가 대답하여 이르되:' },
+        { r: 'OTHER', t: 'PETRUS: Wenn sie auch alle sich an dir ärgerten, so will ich doch mich nimmermehr ärgern.', k: '베드로: 모두 주를 버릴지라도 나는 결코 버리지 않겠나이다.' },
+        { r: 'JESUS', t: 'Wahrlich, ich sage dir: in dieser Nacht, ehe der Hahn krähet, wirst du mich dreimal verleugnen.', k: '내가 진실로 네게 이르노니 오늘 밤 닭 울기 전에 네가 세 번 나를 부인하리라.' },
+        { r: 'OTHER', t: 'PETRUS: Und wenn ich mit dir sterben müßte, so will ich dich nicht verleugnen.', k: '베드로: 내가 주와 함께 죽을지언정 주를 부인하지 않겠나이다.' },
+        { r: 'EVANGELIST', t: 'Desgleichen sagten auch alle Jünger.', k: '모든 제자도 그와 같이 말하니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 17, part: 1, bwv: '23', type: 'chorale', typeLabel: '코랄', passion: true,
+    title: 'Ich will hier bei dir stehen',
+    ko: '나는 여기 당신 곁에 서 있으리 (수난 코랄 ②)',
+    key: 'E♭ major', time: '',
+    instr: 'SATB, 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (O Haupt voll Blut und Wunden, 6절)',
+    guide: '★ 수난 코랄 2번째 등장. 15번보다 반음 내려간 E♭장조로 차분하고 묵직한 다짐을 노래합니다.',
+    secs: [
+      { label: '4성 코랄 · 수난 코랄 2/5', lines: [
+        { r: 'CHORALE', t: 'Ich will hier bei dir stehen; verachte mich doch nicht! Von dir will ich nicht gehen, wenn dir dein Herze bricht. Wenn dein Herz wird erblassen im letzten Todesstoß, alsdenn will ich dich fassen in meinen Arm und Schoß.', k: '나는 여기 당신 곁에 서 있겠습니다. 나를 물리치지 마소서! 당신의 마음이 무너질 때 떠나지 않겠습니다. 마지막 죽음의 순간 심장이 멎을 때 당신을 제 품과 두 팔로 안겠습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 18, part: 1, bwv: '24', type: 'rec', typeLabel: '레치타티보',
+    title: 'Da kam Jesus mit ihnen zu einem Hofe',
+    ko: '겟세마네 동산에서의 고뇌',
+    key: 'F major → A♭ major', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:36–38',
+    guide: '"내 마음이 매우 고민하여 죽게 되었다" — 수난곡 전체에서 가장 깊은 내면의 떨림으로 들어가는 관문입니다.',
+    secs: [
+      { label: '마태복음 26:36–38', lines: [
+        { r: 'EVANGELIST', t: 'Da kam Jesus mit ihnen zu einem Hofe, der hieß Gethsemane, und sprach zu seinen Jüngern:', k: '이에 예수께서 제자들과 함께 겟세마네라 하는 곳에 이르러 이르시되:' },
+        { r: 'JESUS', t: 'Setzet euch hie, bis daß ich dort hingehe und bete.', k: '내가 저기 가서 기도할 동안에 너희는 여기 앉아 있으라.' },
+        { r: 'EVANGELIST', t: 'Und nahm zu sich Petrum und die zween Söhne Zebedäi und fing an zu trauern und zu zagen. Da sprach Jesus zu ihnen:', k: '베드로와 세베대의 두 아들을 데리고 가실새 고민하고 슬퍼하사 이에 말씀하시되:' },
+        { r: 'JESUS', t: 'Meine Seele ist betrübt bis an den Tod, bleibet hie und wachet mit mir.', k: '내 마음이 매우 고민하여 죽게 되었으니 너희는 여기 머물러 나와 함께 깨어 있으라.' }
+      ]}
+    ]
+  },
+  {
+    no: 19, part: 1, bwv: '25', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'O Schmerz! Hier zittert das gequälte Herz',
+    ko: '오 고통이여! 여기 괴로운 심장이 떨린다',
+    key: 'f minor → G major', time: '',
+    instr: 'Tenor, Ch II, 2Fl(리코더) 2Oc 2Vn Va Bc',
+    source: '피칸더 + J. 헤어만 (3절)',
+    guide: '마태수난곡에서만 리코더 2대와 오보에 다 카차 2대가 함께 나오는 독보적인 음색! 테너 독창의 떨림 사이로 제2합창단의 코랄이 끼어듭니다.',
+    secs: [
+      { label: '테너 아리오소 + 제2합창단 코랄', lines: [
+        { r: 'ARIA', t: 'O Schmerz! Hier zittert das gequälte Herz; wie sinkt es hin, wie bleicht sein Angesicht! Der Richter führt ihn vor Gericht. Da ist kein Trost, kein Helfer nicht.', k: '오 고통이여! 고뇌하는 심장이 여기서 떨린다. 어찌 이리 무너지고 얼굴이 창백해지나! 재판관이 그를 법정으로 끌고 가는데 위로도, 도움도 없다.' },
+        { r: 'CHORALE', t: 'Was ist die Ursach aller solcher Plagen? Ach! meine Sünden haben dich geschlagen; Ich, ach Herr Jesu, habe dies verschuldet was du erduldet.', k: '이 모든 고통의 원인이 무엇인가? 아, 나의 죄들이 당신을 쳤습니다. 주 예수여, 당신이 겪으시는 이 일을 저지른 자는 바로 접니다.' },
+        { r: 'ARIA', t: 'Er leidet alle Höllenqualen, er soll vor fremden Raub bezahlen. Ach, könnte meine Liebe dir, mein Heil, dein Zittern und dein Zagen vermindern oder helfen tragen, wie gerne blieb ich hier!', k: '그는 지옥의 모든 고통을 견디며 남의 죄를 갚아야 한다. 아, 제 사랑이 당신의 떨림을 덜어 주고 함께 질 수 있다면 얼마나 기꺼이 여기 남으련만!' }
+      ]}
+    ]
+  },
+  {
+    no: 20, part: 1, bwv: '26', type: 'aria', typeLabel: '아리아 (테너 + 합창)',
+    title: 'Ich will bei meinem Jesu wachen',
+    ko: '나는 내 예수와 함께 깨어 있으리',
+    key: 'c minor', time: '',
+    instr: 'Tenor, Ch II, 2Ft Ob 2Vn Va Bc',
+    source: '피칸더',
+    guide: '1부 최고의 명아리아 중 하나. 오보에 독주와 테너의 맑은 선율, 제2합창단의 "그리하여 우리의 죄가 잠들게 하라(So schlafen unsre Sünden ein)" 후렴이 겹쳐집니다.',
+    secs: [
+      { label: '아리아 (테너) + Ch II', lines: [
+        { r: 'ARIA', t: 'Ich will bei meinem Jesu wachen, meinen Tod büßet seine Seelennot; sein Trauren machet mich voll Freuden. Drum muß uns sein verdienstlich Leiden recht bitter und doch süße sein.', k: '나는 내 예수와 함께 깨어 있으리. 그의 영혼의 고통이 내 죽음을 대속하고 그의 슬픔이 나를 기쁨으로 채우네. 그러므로 그의 고난은 참으로 쓰면서도 또한 달콤하리라.' },
+        { r: 'CHORUS', t: 'So schlafen unsre Sünden ein.', k: '그리하여 우리의 죄들이 잠들어 버린다.' }
+      ]}
+    ]
+  },
+  {
+    no: 21, part: 1, bwv: '27', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und ging hin ein wenig',
+    ko: '조금 나아가 엎드려 기도하시다',
+    key: 'B major → g minor', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:39',
+    guide: '겟세마네 첫 번째 기도: "내 아버지여, 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서."',
+    secs: [
+      { label: '마태복음 26:39', lines: [
+        { r: 'EVANGELIST', t: 'Und ging hin ein wenig, fiel nieder auf sein Angesicht und betete und sprach:', k: '조금 나아가사 얼굴을 땅에 대시고 엎드려 기도하여 이르시되:' },
+        { r: 'JESUS', t: "Mein Vater, ist's möglich, so gehe dieser Kelch von mir; doch nicht wie ich will, sondern wie du willst.", k: '내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서. 그러나 나의 원대로 마시옵고 아버지의 원대로 하옵소서.' }
+      ]}
+    ]
+  },
+  {
+    no: 22, part: 1, bwv: '28', type: 'rec', typeLabel: '레치타티보 (베이스)',
+    title: 'Der Heiland fällt vor seinem Vater nieder',
+    ko: '구세주께서 아버지 앞에 엎드리시네',
+    key: 'd minor → B♭ major', time: '',
+    instr: 'Bass, 2Vn Va Bc',
+    source: '피칸더',
+    guide: '예수님의 기도를 이어받는 베이스의 아리오소풍 묵상. 현악의 점리듬이 무겁게 가라앉습니다.',
+    secs: [
+      { label: '레치타티보 (베이스)', lines: [
+        { r: 'ARIA', t: 'Der Heiland fällt vor seinem Vater nieder; dadurch erhebt er mich und alle von unserm Falle hinauf zu Gottes Gnade wieder. Er ist bereit, den Kelch, des Todes Bitterkeit zu trinken, in welchen Sünden dieser Welt gegossen sind und hässlich stinken, weil es dem lieben Gott gefällt.', k: '구세주께서 아버지 앞에 엎드리심으로 저와 모두를 추락에서 다시 하나님의 은혜로 끌어올리십니다. 하나님 뜻이라면 세상 죄악이 부어져 쓴 죽음의 잔을 마실 준비가 되셨습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 23, part: 1, bwv: '29', type: 'aria', typeLabel: '아리아 (베이스)',
+    title: 'Gerne will ich mich bequemen',
+    ko: '기꺼이 십자가와 잔을 받으리',
+    key: 'g minor', time: '3/8',
+    instr: 'Bass, 2Vn Bc',
+    source: '피칸더',
+    guide: '유니즌 바이올린 두 대와 베이스가 힘차게 호흡하며 순종의 의지를 노래합니다.',
+    secs: [
+      { label: '아리아 (베이스)', lines: [
+        { r: 'ARIA', t: 'Gerne will ich mich bequemen, Kreuz und Becher anzunehmen, trink ich doch dem Heiland nach. Denn sein Mund, der mit Milch und Honig fließet, hat den Grund und des Leidens herbe Schmach durch den ersten Trunk versüßet.', k: '기꺼이 십자가와 잔을 받아들이리니 구세주의 뒤를 따라 마시리라. 젖과 꿀이 흐르는 그의 입술이 첫 모금으로 고난의 쓴맛을 달게 바꾸셨기에.' }
+      ]}
+    ]
+  },
+  {
+    no: 24, part: 1, bwv: '30', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und er kam zu seinen Jüngern',
+    ko: '잠든 제자들과 두 번째 기도',
+    key: 'F major → b minor', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:40–42',
+    guide: '"마음에는 원이로되 육신이 약하도다"를 지나 두 번째 순종의 기도로 이어집니다.',
+    secs: [
+      { label: '마태복음 26:40–42', lines: [
+        { r: 'EVANGELIST', t: 'Und er kam zu seinen Jüngern und fand sie schlafend und sprach zu ihnen:', k: '제자들에게 오사 그 자는 것을 보시고 말씀하시되:' },
+        { r: 'JESUS', t: 'Könnet ihr denn nicht eine Stunde mit mir wachen? Wachet und betet, daß ihr nicht in Anfechtung fallet! Der Geist ist willig, aber das Fleisch ist schwach.', k: '너희가 나와 함께 한 시간도 이렇게 깨어 있을 수 없더냐? 시험에 들지 않게 깨어 기도하라. 마음에는 원이로되 육신이 약하도다.' },
+        { r: 'EVANGELIST', t: 'Zum andernmal ging er hin, betete und sprach:', k: '다시 두 번째 나아가 기도하여 이르시되:' },
+        { r: 'JESUS', t: "Mein Vater, ist's nicht möglich, daß dieser Kelch von mir gehe, ich trinke ihn denn, so geschehe dein Wille.", k: '내 아버지여 만일 내가 마시지 않고는 이 잔이 내게서 지나갈 수 없거든 아버지의 원대로 되기를 원하나이다.' }
+      ]}
+    ]
+  },
+  {
+    no: 25, part: 1, bwv: '31', type: 'chorale', typeLabel: '코랄',
+    title: "Was mein Gott will, das g'scheh allzeit",
+    ko: '하나님 뜻대로 언제나 이루어지리라',
+    key: 'b minor', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: '알브레히트 공 (1547, 1절)',
+    guide: '예수님의 "아버지의 원대로 되소서"에 화답하는 묵직한 신앙 고백 코랄.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: "Was mein Gott will, das g'scheh allzeit, sein Will, der ist der beste, zu helfen den'n er ist bereit, die an ihn gläuben feste. Er hilft aus Not, der fromme Gott, und züchtiget mit Maßen. Wer Gott vertraut, fest auf ihn baut, den will er nicht verlassen.", k: '나의 하나님 뜻이 언제나 이루어지기를. 그분의 뜻이 최선이시니 굳게 믿는 자들을 도우신다. 하나님을 의지하는 자는 결코 버림받지 않는다.' }
+      ]}
+    ]
+  },
+  {
+    no: 26, part: 1, bwv: '32', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und er kam und fand sie aber schlafend',
+    ko: '유다의 입맞춤과 체포',
+    key: 'D major → G major', time: '',
+    instr: 'Ev(T), Jesus(B), Judas(B), 2Vn Va Bc',
+    source: '마태복음 26:43–50',
+    guide: '유다의 "안녕하시오, 랍비여"와 예수님의 애처로운 "친구여, 무엇을 하려고 왔느냐"가 1부 최대의 비극적 절정(27번)으로 직행합니다.',
+    secs: [
+      { label: '마태복음 26:43–50', lines: [
+        { r: 'EVANGELIST', t: 'Und er kam und fand sie aber schlafend, und ihre Augen waren voll Schlafs. Und er ließ sie und ging abermal hin und betete zum drittenmal und redete dieselbigen Worte. Da kam er zu seinen Jüngern und sprach zu ihnen:', k: '다시 오사 보신즉 그들이 자니 이는 그들의 눈이 피곤함일러라. 또 그들을 두시고 나아가 세 번째 같은 말씀으로 기도하신 후 제자들에게 오사 이르시되:' },
+        { r: 'JESUS', t: 'Ach! wollt ihr nun schlafen und ruhen? Siehe, die Stunde ist hie, daß des Menschen Sohn in der Sünder Hände überantwortet wird. Stehet auf, lasset uns gehen; siehe, er ist da, der mich verrät.', k: '이제는 자고 쉬라. 보라 때가 가까이 왔으니 인자가 죄인의 손에 팔리느니라. 일어나라 함께 가자. 보라 나를 파는 자가 가까이 왔느니라.' },
+        { r: 'EVANGELIST', t: 'Und als er noch redete, siehe, da kam Judas, der Zwölfen einer, und mit ihm eine große Schar mit Schwerten und mit Stangen von den Hohenpriestern und Ältesten des Volks. Und der Verräter hatte ihnen ein Zeichen gegeben und gesagt: Welchen ich küssen werde, der ist’s, den greifet! Und alsbald trat er zu Jesu und sprach:', k: '말씀하실 때에 열둘 중 하나인 유다가 왔는데 대제사장들과 백성의 장로들이 보낸 큰 무리가 칼과 몽치를 가지고 함께 왔더라. 예수를 파는 자가 신호를 짜고 다가와 말하되:' },
+        { r: 'OTHER', t: 'JUDAS: Gegrüßet seist du, Rabbi!', k: '유다: 랍비여, 안녕하시옵나이까!' },
+        { r: 'EVANGELIST', t: 'und küssete ihn. Jesus aber sprach zu ihm:', k: '하고 입을 맞추니 예수께서 이르시되:' },
+        { r: 'JESUS', t: 'Mein Freund, warum bist du kommen?', k: '친구여, 네가 무엇을 하려고 왔는지 행하라.' },
+        { r: 'EVANGELIST', t: 'Da traten sie hinzu und legten die Hände an Jesum und griffen ihn.', k: '이에 그들이 나아와 예수께 손을 대어 잡는지라.' }
+      ]}
+    ]
+  },
+  {
+    no: 27, part: 1, bwv: '33', type: 'aria', typeLabel: '이중창 + 번개·천둥 합창',
+    title: 'So ist mein Jesus nun gefangen / Sind Blitze, sind Donner',
+    ko: '예수께서 잡히셨네 / 번개와 천둥은 구름 속에 사라졌는가',
+    key: 'e minor', time: '3/8',
+    instr: 'S, A, Ch I & II, 2Ft 2Ob 2Vn Va Bc',
+    source: '피칸더 (27a) + B. H. 브로케스 (27b)',
+    guide: '1부의 폭발적 클라이맥스! 27a에서 소프라노·알토가 탄식하면 합창단이 "놔줘, 묶지 마!(Laßt ihn, haltet, bindet nicht!)"라고 외치고, 곧바로 27b에서 폭풍 같은 이중합창이 터집니다.',
+    secs: [
+      { label: '27a · 이중창 (S·A) + Ch II', lines: [
+        { r: 'ARIA', t: 'So ist mein Jesus nun gefangen. Mond und Licht ist vor Schmerzen untergangen, weil mein Jesus ist gefangen. Sie führen ihn, er ist gebunden.', k: '이렇게 내 예수께서 붙잡히셨구나. 슬픔으로 달과 빛이 져 버렸네. 그들이 그를 끌고 가니 결박되셨구나.' },
+        { r: 'CHORUS', t: 'Laßt ihn, haltet, bindet nicht!', k: '그분을 놓아라, 멈춰라, 묶지 마라!' }
+      ]},
+      { label: '27b · 이중합창 (Ch I & II) · 3/8', lines: [
+        { r: 'CHORUS', t: 'Sind Blitze, sind Donner in Wolken verschwunden? Eröffne den feurigen Abgrund, o Hölle, zertrümmre, verderbe, verschlinge, zerschelle mit plötzlicher Wut den falschen Verräter, das mördrische Blut!', k: '번개와 천둥은 구름 속으로 사라졌는가? 오 지옥이여 불타는 심연을 열어라! 갑작스런 분노로 저 거짓 배신자, 살인자의 피를 산산이 부수고 삼켜 버려라!' }
+      ]}
+    ]
+  },
+  {
+    no: 28, part: 1, bwv: '34', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und siehe, einer aus denen',
+    ko: '칼을 거두라 · 제자들의 도망',
+    key: 'F♯ major → c♯ minor', time: '',
+    instr: 'Ev(T), Jesus(B), 2Vn Va Bc',
+    source: '마태복음 26:51–56',
+    guide: '"칼을 가지는 자는 다 칼로 망하느니라." 이어지는 마지막 문장 "이에 제자들이 다 예수를 버리고 도망하니라" 뒤 정적이 압권입니다.',
+    secs: [
+      { label: '마태복음 26:51–56', lines: [
+        { r: 'EVANGELIST', t: 'Und siehe, einer aus denen, die mit Jesu waren, reckete die Hand aus und schlug des Hohenpriesters Knecht und hieb ihm ein Ohr ab. Da sprach Jesus zu ihm:', k: '예수와 함께 있던 자 중의 하나가 손을 펴 칼을 빼어 대제사장의 종을 쳐 그 귀를 떨어뜨리니, 이에 예수께서 이르시되:' },
+        { r: 'JESUS', t: 'Stecke dein Schwert an seinen Ort; denn wer das Schwert nimmt, der soll durchs Schwert umkommen. Oder meinest du, daß ich nicht könnte meinen Vater bitten, daß er mir zuschickte mehr denn zwölf Legion Engel? Wie würde aber die Schrift erfüllet? Es muß also gehen.', k: '네 칼을 도로 칼집에 꽂으라. 칼을 가지는 자는 다 칼로 망하느니라. 너는 내가 내 아버지께 구하여 지금 열두 군단 더 되는 천사를 보내시게 할 수 없는 줄로 아느냐? 그렇게 하면 이런 일이 있으리라 한 성경이 어떻게 이루어지겠느냐?' },
+        { r: 'EVANGELIST', t: 'Zu der Stund sprach Jesus zu den Scharen:', k: '그때에 예수께서 무리에게 말씀하시되:' },
+        { r: 'JESUS', t: 'Ihr seid ausgegangen als zu einem Mörder, mit Schwerten und mit Stangen, mich zu fahen; bin ich doch täglich bei euch gesessen und habe gelehret im Tempel, und ihr habt mich nicht gegriffen. Aber das ist alles geschehen, daß erfüllet würden die Schriften der Propheten.', k: '너희가 강도를 잡는 것같이 칼과 몽치를 가지고 나를 잡으러 나왔느냐? 내가 날마다 성전에 앉아 가르쳤으되 너희가 나를 잡지 아니하였도다. 그러나 이렇게 된 것은 다 선지자들의 글을 이루려 함이니라.' },
+        { r: 'EVANGELIST', t: 'Da verließen ihn alle Jünger und flohen.', k: '이에 제자들이 다 예수를 버리고 도망하니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 29, part: 1, bwv: '35', type: 'chorale', typeLabel: '코랄 환상곡 (1부 피날레)',
+    title: 'O Mensch, bewein dein Sünde groß',
+    ko: '오 인간이여, 그대의 큰 죄를 슬퍼하라',
+    key: 'E major', time: '',
+    instr: 'Ch I & II, 2Ft 2Oa 2Vn Va Bc',
+    source: 'S. 하이덴 (1525, 1절)',
+    guide: '1부를 닫는 6분 가까운 대작 코랄 환상곡. 원래 요한수난곡 1725년판의 서곡이었으나 바흐가 1736년 개정하며 이곳으로 옮겨 1부의 완벽한 균형을 완성했습니다.',
+    secs: [
+      { label: '코랄 환상곡 (1부 끝)', lines: [
+        { r: 'CHORALE', t: 'O Mensch, bewein dein Sünde groß, darum Christus seins Vaters Schoß äußert und kam auf Erden; von einer Jungfrau rein und zart für uns er hie geboren ward, er wollt der Mittler werden. Den Toten er das Leben gab und legt darbei all Krankheit ab, bis sich die Zeit herdrange, daß er für uns geopfert würd, trüg unsrer Sünden schwere Bürd wohl an dem Kreuze lange.', k: '오 인간이여, 그대의 큰 죄를 슬퍼하라. 그 때문에 그리스도께서 아버지의 품을 떠나 이 땅에 오셨다. 정결한 동정녀에게서 나시어 죽은 자를 살리시고 병을 고치시다 마침내 우리를 위해 십자가 위에서 무거운 죄의 짐을 지고 희생되셨다.' }
+      ]}
+    ]
+  },
+
+  // ======================== PART 2 (30~68) ========================
+  {
+    no: 30, part: 2, bwv: '36', type: 'aria', typeLabel: '아리아 (알토 + 합창)',
+    title: 'Ach! nun ist mein Jesus hin!',
+    ko: '아! 이제 내 예수께서 가셨구나!',
+    key: 'b minor', time: '3/8',
+    instr: 'Alto, Ch II, Ft Oa 2Vn Va Bc',
+    source: '피칸더 (아가 6:1 인용)',
+    guide: '2부(설교 후)의 시작. 사랑하는 이를 잃은 애절한 알토의 부름에 제2합창단이 아가서 구절("어디로 갔느냐, 함께 찾자")로 응답합니다.',
+    secs: [
+      { label: '아리아 (알토) + Ch II', lines: [
+        { r: 'ARIA', t: 'Ach! nun ist mein Jesus hin! Ist es möglich, kann ich schauen? Ach! mein Lamm in Tigerklauen, ach! wo ist mein Jesus hin? Ach! was soll ich der Seele sagen, wenn sie mich wird ängstlich fragen?', k: '아! 이제 내 예수께서 사라지셨구나! 호랑이 발톱에 잡힌 내 어린양, 어디로 가셨는가? 불안해하는 영혼에게 내가 무엇이라 말해야 하나?' },
+        { r: 'CHORUS', t: 'Wo ist denn dein Freund hingegangen, o du Schönste unter den Weibern? Wo hat sich dein Freund hingewandt? So wollen wir mit dir ihn suchen.', k: '여인 가운데 가장 어여쁜 이여, 당신의 사랑하는 이가 어디로 갔습니까? 우리가 당신과 함께 그를 찾겠습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 31, part: 2, bwv: '37', type: 'rec', typeLabel: '레치타티보',
+    title: 'Die aber Jesum gegriffen hatten',
+    ko: '가야바의 관정으로 끌려가시다',
+    key: 'B major → d minor', time: '',
+    instr: 'Ev(T), Bc',
+    source: '마태복음 26:57–60a',
+    guide: '베드로는 멀찍이 뒤따라 관정에 들어가고, 대제사장들은 거짓 증인을 찾기 시작합니다.',
+    secs: [
+      { label: '마태복음 26:57–60a', lines: [
+        { r: 'EVANGELIST', t: 'Die aber Jesum gegriffen hatten, führeten ihn zu dem Hohenpriester Kaiphas, dahin die Schriftgelehrten und Ältesten sich versammlet hatten. Petrus aber folgete ihm nach von ferne bis in den Palast des Hohenpriesters und ging hinein und sätzte sich bei die Knechte, auf daß er sähe, wo es hinaus wollte. Die Hohenpriester aber und Ältesten und der ganze Rat suchten falsche Zeugnis wider Jesum, auf daß sie ihn töteten, und funden keines.', k: '예수를 잡은 자들이 그를 끌고 대제사장 가야바에게로 가니 거기 서기관과 장로들이 모여 있더라. 베드로가 멀찍이 따라 대제사장의 집 뜰까지 가서 결국을 보려고 안에 들어가 하인들과 함께 앉아 있더라. 대제사장들과 온 공회가 예수를 죽이려고 거짓 증거를 찾으매 얻지 못하니.' }
+      ]}
+    ]
+  },
+  {
+    no: 32, part: 2, bwv: '38', type: 'chorale', typeLabel: '코랄',
+    title: "Mir hat die Welt trüglich gericht'",
+    ko: '세상이 나를 거짓으로 재판하였네',
+    key: 'B♭ major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'A. 로이스너 (1533, 5절)',
+    guide: '시편 31편에 바탕한 기도 코랄. 짧은 네 마디 흐름이 거짓 재판의 답답함을 담담히 감쌉니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: "Mir hat die Welt trüglich gericht' mit Lügen und mit falschem G'dicht, viel Netz und heimlich Stricke. Herr, nimm mein wahr in dieser G'fahr, b'hüt mich für falschen Tücken!", k: '세상이 거짓말과 속임수, 수많은 그물과 숨은 올무로 나를 부당하게 심판했습니다. 주여, 이 위험 속에서 나를 지켜 주시고 간교한 모략에서 보호하소서!' }
+      ]}
+    ]
+  },
+  {
+    no: 33, part: 2, bwv: '39', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und wiewohl viel falsche Zeugen herzutraten',
+    ko: '두 거짓 증인의 카논',
+    key: 'g minor', time: '',
+    instr: 'Ev(T), 2 Witnesses(A, T), High Priest(B), Bc',
+    source: '마태복음 26:60b–63a',
+    guide: '두 거짓 증인(알토·테너)이 정확히 1박 간격의 카논으로 노래해 "입을 맞춘 거짓 증언"을 음악으로 재치 있게 묘사합니다!',
+    secs: [
+      { label: '마태복음 26:60b–63a', lines: [
+        { r: 'EVANGELIST', t: 'Und wiewohl viel falsche Zeugen herzutraten, funden sie doch keins. Zuletzt traten herzu zween falsche Zeugen und sprachen:', k: '거짓 증인이 많이 왔으나 얻지 못하더니 후에 두 사람이 와서 이르되:' },
+        { r: 'OTHER', t: '증인 1·2: Er hat gesagt: Ich kann den Tempel Gottes abbrechen und in dreien Tagen denselben bauen.', k: '증인들: 이 사람의 말이 내가 하나님의 성전을 헐고 사흘 동안에 지을 수 있다 하더라.' },
+        { r: 'EVANGELIST', t: 'Und der Hoherpriester stund auf und sprach zu ihm:', k: '대제사장이 일어서서 예수께 묻되:' },
+        { r: 'OTHER', t: '대제사장: Antwortest du nichts zu dem, das diese wider dich zeugen?', k: '대제사장: 아무 대답도 없느냐? 이 사람들이 너를 치는 증거가 어떠하냐?' },
+        { r: 'EVANGELIST', t: 'Aber Jesus schwieg stille.', k: '그러나 예수께서 침묵하시더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 34, part: 2, bwv: '40', type: 'rec', typeLabel: '레치타티보 (테너)',
+    title: 'Mein Jesus schweigt',
+    ko: '내 예수님은 침묵하신다',
+    key: 'A major → a minor', time: '',
+    instr: 'Tenor, 2Ob Vg Bc',
+    source: '피칸더',
+    guide: '비올라 다 감바가 마태수난곡에서 처음 등장해 고요하고 단단한 침묵의 울림을 깝니다.',
+    secs: [
+      { label: '레치타티보 (테너)', lines: [
+        { r: 'ARIA', t: 'Mein Jesus schweigt zu falschen Lügen stille, um uns damit zu zeigen, daß sein Erbarmens voller Wille vor uns zum Leiden sei geneigt, und daß wir in dergleichen Pein ihm sollen ähnlich sein und in Verfolgung stille schweigen.', k: '내 예수님은 거짓말 앞에서 침묵하십니다. 그분의 자비로운 뜻이 우리를 위해 기꺼이 고난을 받으시며, 우리도 박해 속에서 그분을 닮아 잠잠히 견디기를 보여 주시려는 것입니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 35, part: 2, bwv: '41', type: 'aria', typeLabel: '아리아 (테너)',
+    title: 'Geduld! Wenn mich falsche Zungen stechen',
+    ko: '인내하라! 거짓된 혀가 나를 찌를 때',
+    key: 'a minor', time: '',
+    instr: 'Tenor, Vg Bc',
+    source: '피칸더',
+    guide: '오직 테너, 비올라 다 감바, 통주저음만의 단출한 편성. 날카로운 붓점 리듬이 "거짓의 혀"의 찔림을 그려 냅니다.',
+    secs: [
+      { label: '아리아 (테너)', lines: [
+        { r: 'ARIA', t: 'Geduld! Geduld! wenn mich falsche Zungen stechen. Leid ich wider meine Schuld Schimpf und Spott, ei, so mag der liebe Gott meines Herzens Unschuld rächen.', k: '인내하라, 인내하라! 거짓된 혀가 나를 찌르더라도 내 잘못 없이 치욕과 조롱을 당한다면, 사랑의 하나님께서 내 마음의 무죄를 신원하시리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 36, part: 2, bwv: '42–43', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Und der Hohepriester antwortete',
+    ko: '신성모독 혐의 · 사형 선고와 모욕',
+    key: 'e minor → F major', time: '',
+    instr: 'Ev, High Priest, Jesus, Ch I & II',
+    source: '마태복음 26:63b–68',
+    guide: '36b("사형에 해당한다!")와 36d("누가 너를 쳤는지 알아맞혀 보라!")의 짧고 맹렬한 이중합창 폭발이 숨 쉴 틈 없이 이어집니다.',
+    secs: [
+      { label: '36a (구 BWV 42) · Ev, High Priest, Jesus', lines: [
+        { r: 'EVANGELIST', t: 'Und der Hoherpriester antwortete und sprach zu ihm:', k: '대제사장이 이르되:' },
+        { r: 'OTHER', t: '대제사장: Ich beschwöre dich bei dem lebendigen Gott, daß du uns sagest, ob du seiest Christus, der Sohn Gottes?', k: '대제사장: 내가 살아 계신 하나님께 맹세하게 하노니 네가 하나님의 아들 그리스도인지 우리에게 말하라.' },
+        { r: 'JESUS', t: "Du sagest's. Doch sage ich euch: von nun an wird's geschehen, daß ihr sehen werdet des Menschen Sohn sitzen zur Rechten der Kraft und kommen in den Wolken des Himmels.", k: '네가 말하였느니라. 그러나 내가 너희에게 이르노니 이 후에 인자가 권능의 우편에 앉아 있는 것과 하늘 구름을 타고 오는 것을 너희가 보리라.' },
+        { r: 'OTHER', t: '대제사장: Er hat Gott gelästert; was dürfen wir weiter Zeugnis? Siehe, itzt habt ihr seine Gotteslästerung gehöret. Was dünket euch?', k: '대제사장: 그가 신성모독 하는 말을 하였으니 어찌 더 증인을 요구하리요? 너희 생각이 어떠하냐?' },
+        { r: 'EVANGELIST', t: 'Sie antworteten und sprachen:', k: '그들이 대답하여 이르되:' }
+      ]},
+      { label: '36b · Ch I & II · G major', lines: [
+        { r: 'CHORUS', t: 'Er ist des Todes schuldig!', k: '그는 사형에 해당하니라!' }
+      ]},
+      { label: '36c (구 BWV 43) · Ev · C → d minor', lines: [
+        { r: 'EVANGELIST', t: 'Da speieten sie aus in sein Angesicht und schlugen ihn mit Fäusten. Etliche aber schlugen ihn ins Angesicht und sprachen:', k: '이에 예수의 얼굴에 침 뱉으며 주먹으로 치고 어떤 사람은 손바닥으로 때리며 이르되:' }
+      ]},
+      { label: '36d · Ch I & II · d → F major', lines: [
+        { r: 'CHORUS', t: 'Weissage uns, Christe, wer ist’s, der dich schlug?', k: '그리스도야, 우리에게 선지자 노릇을 하라. 너를 친 자가 누구냐?' }
+      ]}
+    ]
+  },
+  {
+    no: 37, part: 2, bwv: '44', type: 'chorale', typeLabel: '코랄',
+    title: 'Wer hat dich so geschlagen',
+    ko: '누가 당신을 이토록 때렸나이까',
+    key: 'F major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (1647, 3절)',
+    guide: '36d의 잔인한 조롱("누가 쳤는지 말해 보라")에 곧바로 이어지는 부드러운 응답 코랄. 10번과 같은 선율입니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: "Wer hat dich so geschlagen, mein Heil, und dich mit Plagen so übel zugericht'? Du bist ja nicht ein Sünder wie wir und unsre Kinder; von Missetaten weißt du nicht.", k: '나의 구원이여, 누가 당신을 이토록 치고 고통으로 상하게 했나이까? 당신은 우리나 우리 자녀 같은 죄인이 아니며, 어떤 허물도 알지 못하시나이다.' }
+      ]}
+    ]
+  },
+  {
+    no: 38, part: 2, bwv: '45–46', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Petrus aber saß draußen',
+    ko: '베드로의 세 번 부인과 통곡',
+    key: 'A major → f♯ minor', time: '',
+    instr: 'Ev, Peter, 2 Maids, Ch II',
+    source: '마태복음 26:69–75',
+    guide: '38c 끝 "밖으로 나가 심히 통곡하니라(und weinete bitterlich)"의 길고 구슬픈 멜리스마가 곧바로 39번 명아리아로 녹아듭니다!',
+    secs: [
+      { label: '38a (구 BWV 45) · Ev, 2 Maids, Peter', lines: [
+        { r: 'EVANGELIST', t: 'Petrus aber saß draußen im Palast; und es trat zu ihm eine Magd und sprach:', k: '베드로가 바깥 뜰에 앉았더니 한 여종이 나아와 이르되:' },
+        { r: 'OTHER', t: '여종 1: Und du warest auch mit dem Jesu aus Galiläa.', k: '너도 갈릴리 사람 예수와 함께 있었도다.' },
+        { r: 'OTHER', t: '베드로: Ich weiß nicht, was du sagest.', k: '나는 네가 무슨 말을 하는지 알지 못하겠노라.' },
+        { r: 'EVANGELIST', t: 'Als er aber zur Tür hinausging, sahe ihn eine andere und sprach zu denen, die da waren:', k: '앞문까지 나아가니 다른 여종이 그를 보고 거기 있는 사람들에게 말하되:' },
+        { r: 'OTHER', t: '여종 2: Dieser war auch mit dem Jesu von Nazareth.', k: '이 사람은 나사렛 예수와 함께 있었도다.' },
+        { r: 'OTHER', t: '베드로: Ich kenne des Menschen nicht.', k: '나는 그 사람을 알지 못하노라.' },
+        { r: 'EVANGELIST', t: 'Und über eine kleine Weile traten hinzu, die da stunden, und sprachen zu Petro:', k: '조금 후에 곁에 섰던 사람들이 나아와 베드로에게 이르되:' }
+      ]},
+      { label: '38b · Ch II · D → A major', lines: [
+        { r: 'CHORUS', t: 'Wahrlich, du bist auch einer von denen; denn deine Sprache verrät dich.', k: '너도 진실로 그 도당이라. 네 말소리가 너를 표명한다.' }
+      ]},
+      { label: '38c (구 BWV 46) · Ev, Peter · C♯ → f♯ minor', lines: [
+        { r: 'EVANGELIST', t: 'Da hub er an, sich zu verfluchen und zu schwören:', k: '그가 저주하며 맹세하여 이르되:' },
+        { r: 'OTHER', t: '베드로: Ich kenne des Menschen nicht!', k: '나는 그 사람을 알지 못하노라!' },
+        { r: 'EVANGELIST', t: 'Und alsbald krähete der Hahn. Da dachte Petrus an die Worte Jesu, da er zu ihm sagte: Ehe der Hahn krähen wird, wirst du mich dreimal verleugnen. Und ging heraus und weinete bitterlich.', k: '곧 닭이 울더라. 이에 베드로가 예수께서 말씀하신 "닭 울기 전에 네가 세 번 나를 부인하리라" 하심이 생각나서 밖에 나가서 심히 통곡하니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 39, part: 2, bwv: '47', type: 'aria', typeLabel: '아리아 (알토)',
+    title: 'Erbarme dich, mein Gott',
+    ko: '불쌍히 여기소서, 나의 하나님',
+    key: 'b minor', time: '12/8',
+    instr: 'Alto, Violin solo, 2Vn Va Bc',
+    source: '피칸더',
+    guide: '마태수난곡의 심장이자 바흐 전 작품 최고의 아리아 중 하나! 독주 바이올린의 탄식하는 6도 도약과 알토가 한 몸처럼 얽히며 회한의 눈물을 노래합니다.',
+    secs: [
+      { label: '아리아 (알토) · 바이올린 독주', lines: [
+        { r: 'ARIA', t: 'Erbarme dich, mein Gott, um meiner Zähren willen! Schaue hier, Herz und Auge weint vor dir bitterlich.', k: '나의 하나님, 불쌍히 여기소서, 제 눈물을 보시옵소서! 여기 보소서, 제 마음과 눈이 당신 앞에서 뼈저리게 울고 있나이다.' }
+      ]}
+    ]
+  },
+  {
+    no: 40, part: 2, bwv: '48', type: 'chorale', typeLabel: '코랄',
+    title: 'Bin ich gleich von dir gewichen',
+    ko: '비록 내가 당신을 떠났더라도',
+    key: 'f♯ minor → A major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'J. 리스트 (1642, 6절)',
+    guide: '베드로의 눈물을 안아 주는 따뜻한 용서의 코랄. b단조에서 A장조로 밝아지며 희망을 비춥니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: "Bin ich gleich von dir gewichen, stell ich mich doch wieder ein; hat uns doch dein Sohn verglichen durch sein' Angst und Todespein. Ich verleugne nicht die Schuld; aber deine Gnad und Huld ist viel größer als die Sünde, die ich stets in mir befinde.", k: '비록 제가 당신을 떠났더라도 다시 돌아옵니다. 당신의 아들이 죽음의 고통으로 우리를 화해시키셨기에. 죄를 부인하지 않으나, 당신의 은혜와 자비는 내 안의 죄보다 훨씬 큽니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 41, part: 2, bwv: '49–50', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Des Morgens aber hielten alle Hohepriester',
+    ko: '유다의 후회와 은 삼십의 반환',
+    key: 'f♯ minor → b minor', time: '',
+    instr: 'Ev, Judas, 2 High Priests, Ch I & II',
+    source: '마태복음 27:1–6',
+    guide: '41b("그게 우리와 무슨 상관이냐? 네가 알아서 해라!")는 차갑고 무정한 이중합창. 직후 유다는 성전에 은화를 던지고 떠납니다.',
+    secs: [
+      { label: '41a (구 BWV 49) · Ev, Judas', lines: [
+        { r: 'EVANGELIST', t: 'Des Morgens aber hielten alle Hohepriester und die Ältesten des Volks einen Rat über Jesum, daß sie ihn töteten. Und bunden ihn, führeten ihn hin und überantworteten ihn dem Landpfleger Pontio Pilato. Da das sahe Judas, der ihn verraten hatte, daß er verdammt war zum Tode, gereuete es ihn und brachte herwieder die dreißig Silberlinge den Hohenpriestern und Ältesten und sprach:', k: '새벽에 모든 대제사장과 백성의 장로들이 예수를 죽이려고 함께 의논하고 결박하여 총독 빌라도에게 넘겨 주니라. 유다가 그의 정죄됨을 보고 스스로 뉘우쳐 은 삼십을 도로 갖다 주며 이르되:' },
+        { r: 'OTHER', t: '유다: Ich habe übel getan, daß ich unschuldig Blut verraten habe.', k: '내가 무죄한 피를 팔고 죄를 범하였도다.' }
+      ]},
+      { label: '41b · Ch I & II · B major → e minor 3/4', lines: [
+        { r: 'CHORUS', t: 'Was gehet uns das an? Da siehe du zu!', k: '그것이 우리에게 무슨 상관이냐? 네가 당하라!' }
+      ]},
+      { label: '41c (구 BWV 50) · Ev, 2 High Priests', lines: [
+        { r: 'EVANGELIST', t: 'Und er warf die Silberlinge in den Tempel, hub sich davon, ging hin und erhängete sich selbst. Aber die Hohenpriester nahmen die Silberlinge und sprachen:', k: '유다가 은을 성소에 던져 넣고 물러가서 스스로 목매어 죽은지라. 대제사장들이 그 은을 거두며 이르되:' },
+        { r: 'OTHER', t: '대제사장들: Es taugt nicht, daß wir sie in den Gotteskasten legen, denn es ist Blutgeld.', k: '이것은 핏값이라 성전고에 넣어 둠이 옳지 않다.' }
+      ]}
+    ]
+  },
+  {
+    no: 42, part: 2, bwv: '51', type: 'aria', typeLabel: '아리아 (베이스)',
+    title: 'Gebt mir meinen Jesum wieder!',
+    ko: '내 예수님을 돌려 다오!',
+    key: 'G major', time: '',
+    instr: 'Bass, Violin solo, 2Vn Va Bc',
+    source: '피칸더',
+    guide: '독주 바이올린의 격렬하고 치솟는 아르페지오가 바닥에 내동댕이쳐지는 은화 30냥의 소리를 극적으로 그려 냅니다.',
+    secs: [
+      { label: '아리아 (베이스) · 바이올린 독주', lines: [
+        { r: 'ARIA', t: 'Gebt mir meinen Jesum wieder! Seht, das Geld, den Mörderlohn, wirft euch der verlorne Sohn zu den Füßen nieder!', k: '내 예수님을 돌려 다오! 보라, 이 살인의 대가인 돈을 길 잃은 아들이 너희 발 앞에 내던진다!' }
+      ]}
+    ]
+  },
+  {
+    no: 43, part: 2, bwv: '52', type: 'rec', typeLabel: '레치타티보',
+    title: 'Sie hielten aber einen Rat',
+    ko: '빌라도 앞의 예수',
+    key: 'e minor → D major', time: '',
+    instr: 'Ev(T), Jesus(B), Pilate(B), 2Vn Va Bc',
+    source: '마태복음 27:7–14',
+    guide: '빌라도의 질문에 "네가 말하였다(Du sagest’s)" 외에는 침묵하시는 예수님.',
+    secs: [
+      { label: '마태복음 27:7–14', lines: [
+        { r: 'EVANGELIST', t: 'Sie hielten aber einen Rat und kauften einen Töpfersacker darum zum Begräbnis der Pilger. Daher ist derselbige Acker genennet der Blutacker bis auf den heutigen Tag. Da ist erfüllet, das gesagt ist durch den Propheten Jeremias, da er spricht: Sie haben genommen dreißig Silberlinge, damit bezahlet ward der Verkaufte, welchen sie kauften von den Kindern Israel, und haben sie gegeben um einen Töpfersacker, als mir der Herr befohlen hat. Jesus aber stund vor dem Landpfleger; und der Landpfleger fragte ihn und sprach:', k: '의논한 후 토기장이의 밭을 사서 나그네의 묘지를 삼았으니 오늘날까지 피밭이라 일컬어지더라. 예수께서 총독 앞에 섰으매 총독이 물어 이르되:' },
+        { r: 'OTHER', t: '빌라도: Bist du der Jüden König?', k: '네가 유대인의 왕이냐?' },
+        { r: 'JESUS', t: "Du sagest's.", k: '네 말이 옳도다.' },
+        { r: 'EVANGELIST', t: 'Und da er verklagt war von den Hohenpriestern und Ältesten, antwortete er nichts. Da sprach Pilatus zu ihm:', k: '대제사장들과 장로들에게 고발을 당하되 아무 대답도 아니하시는지라 빌라도가 이르되:' },
+        { r: 'OTHER', t: '빌라도: Hörest du nicht, wie hart sie dich verklagen?', k: '그들이 너를 쳐서 얼마나 많은 것으로 증언하는지 듣지 못하느냐?' },
+        { r: 'EVANGELIST', t: 'Und er antwortete ihm nicht auf ein Wort, also, daß sich auch der Landpfleger sehr verwunderte.', k: '한 마디도 대답하지 아니하시니 총독이 크게 놀라워하더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 44, part: 2, bwv: '53', type: 'chorale', typeLabel: '코랄', passion: true,
+    title: 'Befiehl du deine Wege',
+    ko: '네 길을 여호와께 맡겨라 (수난 코랄 ③)',
+    key: 'D major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (1653, 1절)',
+    guide: '★ 수난 코랄 선율의 3번째 등장(가사는 "네 길을 맡겨라"). 15·17번에 이어 이번엔 D장조의 단단한 위로를 건넵니다.',
+    secs: [
+      { label: '4성 코랄 · 수난 코랄 3/5', lines: [
+        { r: 'CHORALE', t: 'Befiehl du deine Wege und was dein Herze kränkt der allertreusten Pflege des, der den Himmel lenkt. Der Wolken, Luft und Winden gibt Wege, Lauf und Bahn, der wird auch Wege finden, da dein Fuß gehen kann.', k: '너의 길과 네 마음을 괴롭히는 모든 것을 하늘을 다스리는 가장 신실한 이께 맡겨라. 구름과 공기와 바람에 길을 주시는 분이 네 발이 디딜 길도 반드시 찾아 주시리라.' }
+      ]}
+    ]
+  },
+  {
+    no: 45, part: 2, bwv: '54', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Auf das Fest aber / Laß ihn kreuzigen!',
+    ko: '바라바냐 예수냐 · "십자가에 못 박아라!"',
+    key: 'E major → B major', time: '',
+    instr: 'Ev, Pilate, Wife(S), Ch I & II',
+    source: '마태복음 27:15–22',
+    guide: '45b "십자가에 못 박아라!(Laß ihn kreuzigen!)"는 4성부 푸가처럼 번개같이 맞물려 공포스럽게 치솟습니다.',
+    secs: [
+      { label: '45a · Ev, Pilate, Wife, Crowd', lines: [
+        { r: 'EVANGELIST', t: 'Auf das Fest aber hatte der Landpfleger Gewohnheit, dem Volk einen Gefangenen loszugeben, welchen sie wollten. Er hatte aber zu der Zeit einen Gefangenen, einen sonderlichen vor andern, der hieß Barrabas. Und da sie versammlet waren, sprach Pilatus zu ihnen:', k: '명절이 되면 총독이 무리의 소원대로 죄수 한 사람을 놓아주는 전례가 있더니, 그때 바라바라 하는 유명한 죄수가 있었다. 빌라도가 묻되:' },
+        { r: 'OTHER', t: '빌라도: Welchen wollet ihr, daß ich euch losgebe, Barrabam oder Jesum, von dem gesaget wird, er sei Christus?', k: '너희는 내가 누구를 너희에게 놓아 주기를 원하느냐? 바라바냐, 그리스도라 하는 예수냐?' },
+        { r: 'EVANGELIST', t: 'Und da er auf dem Richtstuhl saß, schickete sein Weib zu ihm und ließ ihm sagen:', k: '그가 재판석에 앉았을 때에 그의 아내가 사람을 보내어 이르되:' },
+        { r: 'OTHER', t: '빌라도의 아내: Habe du nichts zu schaffen mit diesem Gerechten; ich habe heute viel erlitten im Traum von seinetwegen!', k: '저 옳은 사람에게 아무 상관도 하지 마옵소서. 오늘 꿈에 내가 그 사람으로 인하여 애를 많이 태웠나이다!' },
+        { r: 'EVANGELIST', t: 'Aber die Hohenpriester und die Ältesten überredeten das Volk, daß sie um Barrabam bitten sollten und Jesum umbrächten. Da antwortete nun der Landpfleger:', k: '대제사장들과 장로들이 무리를 권하여 바라바를 달라 하고 예수를 죽이자 하게 하였더니, 총독이 다시 묻되:' },
+        { r: 'OTHER', t: '빌라도: Welchen wollt ihr unter diesen zweien, den ich euch soll losgeben?', k: '둘 중의 누구를 너희에게 놓아 주기를 원하느냐?' },
+        { r: 'CHORUS', t: 'Barrabam!', k: '바라바! (한 마디의 충격적 외침)' },
+        { r: 'OTHER', t: '빌라도: Was soll ich denn machen mit Jesu, von dem gesagt wird, er sei Christus?', k: '그러면 그리스도라 하는 예수를 내가 어떻게 하랴?' }
+      ]},
+      { label: '45b · Ch I & II · a minor → B major', lines: [
+        { r: 'CHORUS', t: 'Laß ihn kreuzigen!', k: '십자가에 못 박아라!' }
+      ]}
+    ]
+  },
+  {
+    no: 46, part: 2, bwv: '55', type: 'chorale', typeLabel: '코랄',
+    title: 'Wie wunderbarlich ist doch diese Strafe!',
+    ko: '이 형벌이 어찌 이리 놀라운가!',
+    key: 'b minor', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'J. 헤어만 (1630, 4절)',
+    guide: '군중의 잔인한 함성 직후 3·19번과 같은 코랄 선율로 멈춰 서서 선한 목자의 대속을 노래합니다.',
+    secs: [
+      { label: '4성 코랄', lines: [
+        { r: 'CHORALE', t: 'Wie wunderbarlich ist doch diese Strafe! Der gute Hirte leidet für die Schafe, die Schuld bezahlt der Herre, der Gerechte, für seine Knechte.', k: '어찌 이리도 놀라운 형벌인가! 선한 목자가 양들을 위해 고난받으시고, 의로우신 주님께서 종들의 빚을 갚으시네.' }
+      ]}
+    ]
+  },
+  {
+    no: 47, part: 2, bwv: '56', type: 'rec', typeLabel: '레치타티보',
+    title: 'Der Landpfleger sagte',
+    ko: '빌라도가 묻되: 무슨 악한 일을 하였느냐',
+    key: 'b minor', time: '',
+    instr: 'Ev(T), Pilate(B), Bc',
+    source: '마태복음 27:23a',
+    guide: '불과 10여 초의 짧은 질문이 곧바로 소프라노의 청아한 대답(48·49번)을 열어 줍니다.',
+    secs: [
+      { label: '마태복음 27:23a', lines: [
+        { r: 'EVANGELIST', t: 'Der Landpfleger sagte:', k: '총독이 이르되:' },
+        { r: 'OTHER', t: '빌라도: Was hat er denn Übels getan?', k: '어찜이냐, 무슨 악한 일을 하였느냐?' }
+      ]}
+    ]
+  },
+  {
+    no: 48, part: 2, bwv: '57', type: 'rec', typeLabel: '레치타티보 (소프라노)',
+    title: 'Er hat uns allen wohlgetan',
+    ko: '그는 우리 모두에게 선을 행하셨다',
+    key: 'e minor → C major', time: '',
+    instr: 'Soprano, 2Oc Bc',
+    source: '피칸더',
+    guide: '빌라도의 질문에 대해 소프라노가 따뜻한 오보에 다 카차 2대와 함께 예수님이 베푼 치유와 사랑을 조용히 증언합니다.',
+    secs: [
+      { label: '레치타티보 (소프라노)', lines: [
+        { r: 'ARIA', t: "Er hat uns allen wohlgetan, den Blinden gab er das Gesicht, die Lahmen macht er gehend, er sagt uns seines Vaters Wort, er trieb die Teufel fort, Betrübte hat er aufgericht', er nahm die Sünder auf und an. Sonst hat mein Jesus nichts getan.", k: '그는 우리 모두에게 선을 행하셨습니다. 눈먼 이를 보게 하고, 걷지 못하는 이를 걷게 하고, 슬픈 이를 일으키며 죄인을 품어 주셨습니다. 그 외에 제 예수님은 아무 일도 하지 않으셨습니다.' }
+      ]}
+    ]
+  },
+  {
+    no: 49, part: 2, bwv: '58', type: 'aria', typeLabel: '아리아 (소프라노)',
+    title: 'Aus Liebe will mein Heiland sterben',
+    ko: '사랑 때문에 내 구세주께서 죽으려 하시네',
+    key: 'a minor', time: '3/4',
+    instr: 'Soprano, Ft 2Oc (통주저음 없음!)',
+    source: '피칸더',
+    guide: '★ 베이스(통주저음)가 전혀 없는 전설적인 편성! 플루트 1대와 오보에 다 카차 2대, 소프라노만 하늘에 떠 있는 듯 순수하고 무중력 같은 울림을 빚어냅니다.',
+    secs: [
+      { label: '아리아 (소프라노) · 무저음(통주저음 없음)', lines: [
+        { r: 'ARIA', t: 'Aus Liebe will mein Heiland sterben, von einer Sünde weiß er nichts, daß das ewige Verderben und die Strafe des Gerichts nicht auf meiner Seele bliebe.', k: '사랑 때문에 내 구세주께서 죽으려 하시니, 그는 단 하나의 죄도 알지 못하시나 영원한 멸망과 심판의 형벌이 제 영혼 위에 머물지 않게 하려 하심이라.' }
+      ]}
+    ]
+  },
+  {
+    no: 50, part: 2, bwv: '59', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Sie schrieen aber noch mehr',
+    ko: '더욱 크게 외침 · 빌라도의 손 씻기',
+    key: 'e minor → e minor', time: '',
+    instr: 'Ev, Pilate, Ch I & II',
+    source: '마태복음 27:23b–26',
+    guide: '50b("십자가에 못 박아라")가 45b보다 온음 높은 b단조로 더 절박하게 재등장하고, 50d("그 피를 우리에게 돌리라")가 무겁고 장엄하게 내리찍힙니다.',
+    secs: [
+      { label: '50a · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Sie schrieen aber noch mehr und sprachen:', k: '그들이 더욱 소리 질러 이르되:' }
+      ]},
+      { label: '50b · Ch I & II · b minor → C♯ major', lines: [
+        { r: 'CHORUS', t: 'Laß ihn kreuzigen!', k: '십자가에 못 박아라! (한층 높아진 광기)' }
+      ]},
+      { label: '50c · Ev, Pilate', lines: [
+        { r: 'EVANGELIST', t: 'Da aber Pilatus sahe, daß er nichts schaffete, sondern daß ein viel großer Getümmel ward, nahm er Wasser und wusch die Hände vor dem Volk und sprach:', k: '빌라도가 아무 성과도 없이 도리어 민란이 나려는 것을 보고 물을 가져다가 무리 앞에서 손을 씻으며 이르되:' },
+        { r: 'OTHER', t: '빌라도: Ich bin unschuldig an dem Blut dieses Gerechten, sehet ihr zu.', k: '이 사람의 피에 대하여 나는 무죄하니 너희가 당하라.' },
+        { r: 'EVANGELIST', t: 'Da antwortete das ganze Volk und sprach:', k: '백성이 다 대답하여 이르되:' }
+      ]},
+      { label: '50d · Ch I & II · b minor → D major', lines: [
+        { r: 'CHORUS', t: 'Sein Blut komme über uns und unsre Kinder.', k: '그 피를 우리와 우리 자손에게 돌릴지어다.' }
+      ]},
+      { label: '50e · Ev · D major → e minor', lines: [
+        { r: 'EVANGELIST', t: 'Da gab er ihnen Barrabam los; aber Jesum ließ er geißeln und überantwortete ihn, daß er gekreuziget würde.', k: '이에 바라바는 그들에게 놓아 주고 예수는 채찍질하고 십자가에 못 박히도록 넘겨 주니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 51, part: 2, bwv: '60', type: 'rec', typeLabel: '레치타티보 (알토)',
+    title: 'Erbarm es Gott!',
+    ko: '하나님, 불쌍히 여기소서!',
+    key: 'F major → g minor', time: '',
+    instr: 'Alto, 2Vn Va Bc',
+    source: '피칸더',
+    guide: '채찍질 소리를 닮은 현악의 스타카토 점리듬 위로 알토가 "집행자들아, 멈추라!"고 절규합니다.',
+    secs: [
+      { label: '레치타티보 (알토)', lines: [
+        { r: 'ARIA', t: 'Erbarm es Gott! Hier steht der Heiland angebunden. O Geißelung, o Schläg, o Wunden! Ihr Henker, haltet ein! Ach ja! ihr habt ein Herz, das muß der Martersäule gleich und noch viel härter sein. Erbarmt euch, haltet ein!', k: '하나님, 불쌍히 여기소서! 구세주께서 여기 묶여 계십니다. 오 채찍질이여, 오 상처여! 집행자들아 멈추라! 너희의 마음은 고문 기둥보다도 더 차갑고 단단하구나!' }
+      ]}
+    ]
+  },
+  {
+    no: 52, part: 2, bwv: '61', type: 'aria', typeLabel: '아리아 (알토)',
+    title: 'Können Tränen meiner Wangen',
+    ko: '내 뺨의 눈물로도 이룰 수 없다면',
+    key: 'g minor', time: '3/4',
+    instr: 'Alto, 2Vn Bc',
+    source: '피칸더',
+    guide: '앞 곡의 채찍질 점리듬이 우아하지만 비통한 바이올린 반주로 이어집니다.',
+    secs: [
+      { label: '아리아 (알토)', lines: [
+        { r: 'ARIA', t: 'Können Tränen meiner Wangen nichts erlangen, o, so nehmt mein Herz hinein! Aber laßt es bei den Fluten, wenn die Wunden milde bluten, auch die Opferschale sein!', k: '내 뺨의 눈물로 아무것도 이룰 수 없다면, 오 제 마음을 받아 주소서! 상처에서 피가 흐를 때 제 마음을 그 제물 담는 잔으로 삼아 주소서!' }
+      ]}
+    ]
+  },
+  {
+    no: 53, part: 2, bwv: '62', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Da nahmen die Kriegsknechte',
+    ko: '가시 면류관과 군인들의 조롱',
+    key: 'F major → d minor', time: '',
+    instr: 'Ev, Ch I & II',
+    source: '마태복음 27:27–30',
+    guide: '53b("유대인의 왕이여, 평안할지어다!")의 엇박자 조롱 합창과 그 직후의 냉혹한 침 뱉음 묘사.',
+    secs: [
+      { label: '53a · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Da nahmen die Kriegsknechte des Landpflegers Jesum zu sich in das Richthaus und sammleten über ihn die ganze Schar und zogen ihn aus und legeten ihm einen Purpurmantel an und flochten eine dornene Krone und satzten sie auf sein Haupt und ein Rohr in seine rechte Hand und beugeten die Knie vor ihm und spotteten ihn und sprachen:', k: '이에 총독의 군병들이 예수를 데리고 관정 안으로 들어가서 옷을 벗기고 홍포를 입히며 가시관을 엮어 머리에 씌우고 갈대를 오른손에 들리고 그 앞에서 무릎을 꿇고 희롱하여 이르되:' }
+      ]},
+      { label: '53b · Ch I & II · d minor → A major', lines: [
+        { r: 'CHORUS', t: 'Gegrüßet seist du, Jüdenkönig!', k: '유대인의 왕이여, 평안할지어다!' }
+      ]},
+      { label: '53c · Ev · d minor', lines: [
+        { r: 'EVANGELIST', t: 'Und speieten ihn an und nahmen das Rohr und schlugen damit sein Haupt.', k: '그에게 침 뱉고 갈대를 빼앗아 그의 머리를 치더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 54, part: 2, bwv: '63', type: 'chorale', typeLabel: '코랄', passion: true,
+    title: 'O Haupt voll Blut und Wunden',
+    ko: '피와 상처로 가득한 머리여 (수난 코랄 ④ · 2절)',
+    key: 'd minor → F major', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (O Haupt voll Blut und Wunden, 1·2절)',
+    guide: '★ 수난 코랄의 4번째 등장이자 대표 가사인 1·2절 전체가 유일하게 두 절 연속 불립니다. 피그밀리온을 비롯한 여러 연주에서 가장 고요하고 경건하게 울립니다.',
+    secs: [
+      { label: '4성 코랄 · 수난 코랄 4/5 (1·2절)', lines: [
+        { r: 'CHORALE', t: "O Haupt voll Blut und Wunden, voll Schmerz und voller Hohn, o Haupt, zu Spott gebunden mit einer Dornenkron, o Haupt, sonst schön gezieret mit höchster Ehr und Zier, jetzt aber hoch schimpfieret, gegrüßet seist du mir! Du edles Angesichte, dafür sonst schrickt und scheut das große Weltgerichte, wie bist du so bespeit; wie bist du so erbleichet! Wer hat dein Augenlicht, dem sonst kein Licht nicht gleichet, so schändlich zugericht'?", k: '피와 상처로 가득한 머리여, 고통과 조롱 속에 가시관으로 묶인 머리여, 전에 가장 높은 영광으로 꾸며졌던 머리여, 당신께 문안드립니다. 온 세상의 심판도 두려워하던 고귀한 얼굴이 어찌 이리 창백해지고 침을 맞았나이까!' }
+      ]}
+    ]
+  },
+  {
+    no: 55, part: 2, bwv: '64', type: 'rec', typeLabel: '레치타티보',
+    title: 'Und da sie ihn verspottet hatten',
+    ko: '구레네 시몬이 십자가를 대신 지다',
+    key: 'a minor', time: '',
+    instr: 'Ev(T), Bc',
+    source: '마태복음 27:31–32',
+    guide: '골고다 언덕으로 향하는 행렬. 구레네 사람 시몬의 등장이 56·57번의 깊은 묵상을 이끕니다.',
+    secs: [
+      { label: '마태복음 27:31–32', lines: [
+        { r: 'EVANGELIST', t: 'Und da sie ihn verspottet hatten, zogen sie ihm den Mantel aus und zogen ihm seine Kleider an und führeten ihn hin, daß sie ihn kreuzigten. Und indem sie hinausgingen, funden sie einen Menschen von Kyrene mit Namen Simon; den zwungen sie, daß er ihm sein Kreuz trug.', k: '희롱을 다 한 후 홍포를 벗기고 도로 그의 옷을 입혀 십자가에 못 박으려고 끌고 나가니라. 나가다가 시몬이란 구레네 사람을 만나매 그에게 예수의 십자가를 억지로 지워 가게 하였더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 56, part: 2, bwv: '65', type: 'rec', typeLabel: '레치타티보 (베이스)',
+    title: 'Ja freilich will in uns das Fleisch und Blut',
+    ko: '그렇다, 우리 안의 육신은 십자가를 거부한다',
+    key: 'F major → d minor', time: '',
+    instr: 'Bass, 2Ft Vg Bc',
+    source: '피칸더',
+    guide: '무거운 십자가를 끌고 가는 듯한 비올라 다 감바와 플루트 반주가 다음 아리아(57번)의 서론 역할을 합니다.',
+    secs: [
+      { label: '레치타티보 (베이스)', lines: [
+        { r: 'ARIA', t: 'Ja freilich will in uns das Fleisch und Blut zum Kreuz gezwungen sein; je mehr es unsrer Seele gut, je herber geht es ein.', k: '그래, 우리 안의 살과 피는 억지로 십자가로 끌려가야 한다. 영혼에 유익할수록 우리에겐 더욱 쓰게 느껴지는 법이다.' }
+      ]}
+    ]
+  },
+  {
+    no: 57, part: 2, bwv: '66', type: 'aria', typeLabel: '아리아 (베이스)',
+    title: 'Komm, süßes Kreuz',
+    ko: '오라, 달콤한 십자가여',
+    key: 'd minor', time: '',
+    instr: 'Bass, Vg Bc',
+    source: '피칸더',
+    guide: '마태수난곡 최고의 베이스 아리아. 비올라 다 감바의 묵직한 화음 연주(바흐 초기판에는 류트!)가 십자가를 지고 걷는 발걸음을 울려 줍니다.',
+    secs: [
+      { label: '아리아 (베이스) · 비올라 다 감바 독주', lines: [
+        { r: 'ARIA', t: 'Komm, süßes Kreuz, so will ich sagen, mein Jesu, gib es immer her! Wird mir mein Leiden einst zu schwer, so hilfst du mir es selber tragen.', k: '오라, 달콤한 십자가여, 내 예수여 제게 맡겨 주소서! 언젠가 제 고통이 너무 무거워지면 당신께서 친히 함께 져 주시리이다.' }
+      ]}
+    ]
+  },
+  {
+    no: 58, part: 2, bwv: '67–68', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Und da sie an die Stätte kamen',
+    ko: '골고다 십자가 처형과 조롱',
+    key: 'C major → c minor', time: '',
+    instr: 'Ev, Ch I & II',
+    source: '마태복음 27:33–44',
+    guide: '십자가 위에서 받는 조롱. 58b("성전을 헐던 자야, 내려오라!")와 58d("남은 구원했으나 자기는 구원 못한다") 이중합창이 교차합니다.',
+    secs: [
+      { label: '58a (구 BWV 67) · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Und da sie an die Stätte kamen mit Namen Golgatha, das ist verdeutschet Schädelstätt, gaben sie ihm Essig zu trinken mit Gallen vermischet; und da er’s schmeckete, wollte er’s nicht trinken. Da sie ihn aber gekreuziget hatten, teilten sie seine Kleider und wurfen das Los darum. Und oben zu seinen Häupten hefteten sie die Ursach seines Todes beschrieben, nämlich: „Dies ist Jesus, der Jüden König.“ Und da wurden zween Mörder mit ihm gekreuziget. Die aber vorübergingen, lästerten ihn und sprachen:', k: '골고다 곧 해골의 곳이라는 곳에 이르러 쓸개 탄 포도주를 마시게 하였더니 예수께서 맛보시고 마시고자 하지 아니하시더라. 십자가에 못 박은 후에 제비 뽑아 옷을 나누고, 머리 위에 "이는 유대인의 왕 예수라" 쓴 죄패를 붙이고, 두 강도를 함께 못 박으니 지나가는 자들이 모욕하여 이르되:' }
+      ]},
+      { label: '58b · Ch I & II · F♯ major → b minor', lines: [
+        { r: 'CHORUS', t: 'Der du den Tempel Gottes zerbrichst und bauest ihn in dreien Tagen, hilf dir selber! Bist du Gottes Sohn, so steig herab vom Kreuz!', k: '성전을 헐고 사흘에 짓는 자여, 네가 만일 하나님의 아들이어든 자기를 구원하고 십자가에서 내려오라!' }
+      ]},
+      { label: '58c · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Desgleichen auch die Hohenpriester spotteten sein samt den Schriftgelehrten und Ältesten und sprachen:', k: '그와 같이 대제사장들도 서기관들과 장로들과 함께 희롱하여 이르되:' }
+      ]},
+      { label: '58d · Ch I & II · e minor', lines: [
+        { r: 'CHORUS', t: "Andern hat er geholfen und kann sich selber nicht helfen. Ist er der König Israel, so steige er nun vom Kreuz, so wollen wir ihm glauben. Er hat Gott vertrauet, der erlöse ihn nun, lüstet's ihn; denn er hat gesagt: Ich bin Gottes Sohn.", k: '그가 남은 구원하였으되 자기는 구원할 수 없도다. 그가 이스라엘의 왕이로다, 지금 십자가에서 내려올지어다 그리하면 믿겠노라.' }
+      ]},
+      { label: '58e (구 BWV 68) · Ev · G → c minor', lines: [
+        { r: 'EVANGELIST', t: 'Desgleichen schmäheten ihn auch die Mörder, die mit ihm gekreuziget waren.', k: '함께 십자가에 못 박힌 강도들도 이와 같이 욕하더라.' }
+      ]}
+    ]
+  },
+  {
+    no: 59, part: 2, bwv: '69', type: 'rec', typeLabel: '레치타티보 (알토)',
+    title: 'Ach Golgatha, unselges Golgatha!',
+    ko: '아 골고다여, 불행한 골고다여!',
+    key: 'A♭ major', time: '',
+    instr: 'Alto, 2Oc Bc',
+    source: '피칸더',
+    guide: '어두운 A♭장조 위에서 두 대의 오보에 다 카차가 무거운 종소리처럼 울립니다.',
+    secs: [
+      { label: '레치타티보 (알토)', lines: [
+        { r: 'ARIA', t: 'Ach Golgatha, unselges Golgatha! Der Herr der Herrlichkeit muß schimpflich hier verderben, der Segen und das Heil der Welt wird als ein Fluch ans Kreuz gestellt. Die Unschuld muß hier schuldig sterben, das gehet meiner Seele nah; ach Golgatha, unselges Golgatha!', k: '아 골고다여, 불행한 골고다여! 영광의 주님께서 수치 속에 버림받으시고, 세상의 복과 구원이 저주처럼 십자가에 매달리셨다. 죄 없는 분이 죄인으로 죽어야 하니 내 영혼이 무너진다!' }
+      ]}
+    ]
+  },
+  {
+    no: 60, part: 2, bwv: '70', type: 'aria', typeLabel: '아리아 (알토 + 합창)',
+    title: 'Sehet, Jesus hat die Hand',
+    ko: '보라, 예수께서 손을 벌리셨네',
+    key: 'E♭ major', time: '',
+    instr: 'Alto, Ch II, 2Ob 2Oc 2Vn Va Bc',
+    source: '피칸더',
+    guide: '알토가 "오라!(Kommt!)"라고 부르면 합창단이 "어디로?(Wohin?)"라고 묻고 "예수의 품으로!(in Jesu Armen)"라고 화답하는 따스한 자장가 같은 곡입니다.',
+    secs: [
+      { label: '아리아 (알토) + Ch II', lines: [
+        { r: 'ARIA', t: "Sehet, Jesus hat die Hand, uns zu fassen, ausgespannt, kommt! – Wohin? – in Jesu Armen sucht Erlösung, nehmt Erbarmen, suchet! – Wo? – in Jesu Armen. Lebet, sterbet, ruhet hier, ihr verlass'nen Küchlein ihr, bleibet – Wo? – in Jesu Armen.", k: '보라, 예수께서 우리를 안으시려 손을 펴셨다. 오라! (어디로?) 예수님의 품으로. 구원과 자비를 찾으라! (어디서?) 예수님의 품에서. 버려진 병아리 같은 너희여, 여기서 살고 죽고 쉬어라.' }
+      ]}
+    ]
+  },
+  {
+    no: 61, part: 2, bwv: '71', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Und von der sechsten Stunde an',
+    ko: '예수님의 마지막 절규와 운명',
+    key: 'E♭ major → a minor', time: '',
+    instr: 'Ev, Jesus, Ch I & II, Bc (현악 후광 소멸!)',
+    source: '마태복음 27:45–50',
+    guide: '★ 작품 전체에서 유일하게 예수님의 대사("Eli, Eli, lama asabthani?")에서 현악 반주(후광)가 사라집니다! 철저한 고독 속에 울려 퍼지는 인간 예수의 절규, 그리고 짧은 운명의 고요함.',
+    secs: [
+      { label: '61a · Ev, Jesus · 현악 없음', lines: [
+        { r: 'EVANGELIST', t: 'Und von der sechsten Stunde an war eine Finsternis über das ganze Land bis zu der neunten Stunde. Und um die neunte Stunde schriee Jesus laut und sprach:', k: '제육 시로부터 온 땅에 어둠이 임하여 제구 시까지 계속되더니 제구 시쯤에 예수께서 크게 소리 질러 이르시되:' },
+        { r: 'JESUS', t: 'Eli, Eli, lama asabthani?', k: '엘리, 엘리, 라마 사박다니! (현악 후광이 사라진 유일한 순간)' },
+        { r: 'EVANGELIST', t: 'Das ist: Mein Gott, mein Gott, warum hast du mich verlassen? Etliche aber, die da stunden, da sie das höreten, sprachen sie:', k: '이는 곧 나의 하나님, 나의 하나님, 어찌하여 나를 버리셨나이까 하는 뜻이라. 거기 섰던 자 중 어떤 이들이 듣고 이르되:' }
+      ]},
+      { label: '61b · Ch I · c minor → F major', lines: [
+        { r: 'CHORUS', t: 'Der rufet dem Elias!', k: '이 사람이 엘리야를 부른다!' }
+      ]},
+      { label: '61c · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Und bald lief einer unter ihnen, nahm einen Schwamm und füllete ihn mit Essig und steckete ihn auf ein Rohr und tränkete ihn. Die andern aber sprachen:', k: '그 중의 한 사람이 곧 달려가서 해면을 가져다가 신 포도주에 적시어 갈대에 꿰어 마시게 하거늘 그 남은 사람들이 이르되:' }
+      ]},
+      { label: '61d · Ch II · g → d minor', lines: [
+        { r: 'CHORUS', t: 'Halt! laß sehen, ob Elias komme und ihm helfe?', k: '가만 두라, 엘리야가 와서 그를 구원하나 보자!' }
+      ]},
+      { label: '61e · Ev · d → a minor', lines: [
+        { r: 'EVANGELIST', t: 'Aber Jesus schriee abermal laut und verschied.', k: '예수께서 다시 크게 소리 지르시고 영혼이 떠나시니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 62, part: 2, bwv: '72', type: 'chorale', typeLabel: '코랄', passion: true,
+    title: 'Wenn ich einmal soll scheiden',
+    ko: '언젠가 내가 떠날 때에 (수난 코랄 ⑤ · 마지막)',
+    key: 'a minor (E Phrygian 종지)', time: '',
+    instr: 'SATB, 2Ft 2Ob 2Vn Va Bc',
+    source: 'P. 게르하르트 (O Haupt voll Blut und Wunden, 9절)',
+    guide: '★ 수난 코랄 5번째, 가장 낮고 가장 느리고 가장 신비로운 화성으로 불립니다! 예수님의 운명 직후 극적인 정적 속에서 울리는 명상.',
+    secs: [
+      { label: '4성 코랄 · 수난 코랄 5/5 (최종)', lines: [
+        { r: 'CHORALE', t: 'Wenn ich einmal soll scheiden, so scheide nicht von mir, wenn ich den Tod soll leiden, so tritt du denn herfür! Wenn mir am allerbängsten wird um das Herze sein, so reiß mich aus den Ängsten kraft deiner Angst und Pein!', k: '언젠가 내가 떠나야 할 때 나를 떠나지 마소서. 내가 죽음을 맞이할 때 내 앞에 나서 주소서! 내 마음이 가장 두려움에 떨 때 당신의 두려움과 고통의 힘으로 나를 구해 주소서!' }
+      ]}
+    ]
+  },
+  {
+    no: 63, part: 2, bwv: '73', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Und siehe da, der Vorhang im Tempel zerriß',
+    ko: '휘장이 찢어지고 지진이 일어나다 · 백부장의 고백',
+    key: 'C major → B♭ major', time: '',
+    instr: 'Ev, Ch I & II',
+    source: '마태복음 27:51–58',
+    guide: '63a의 번개 같은 하향 음형이 찢어지는 성전 휘장과 지진을 생생히 묘사하고, 직후 63b("진실로 이 사람은 하나님의 아들이었도다")가 단 두 마디로 거대한 경외를 남깁니다.',
+    secs: [
+      { label: '63a · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Und siehe da, der Vorhang im Tempel zerriss in zwei Stück von oben an bis unten aus. Und die Erde erbebete, und die Felsen zerrissen, und die Gräber täten sich auf, und stunden auf viel Leiber der Heiligen. Aber der Hauptmann und die bei ihm waren, da sie sahen das Erdbeben, erschraken sie sehr und sprachen:', k: '이에 성소 휘장이 위로부터 아래까지 찢어져 둘이 되고 땅이 진동하며 바위가 터지고 무덤들이 열리니, 백부장과 함께 예수를 지키던 자들이 지진을 보고 심히 두려워하여 이르되:' }
+      ]},
+      { label: '63b · Ch I & II · A♭ major', lines: [
+        { r: 'CHORUS', t: 'Wahrlich, dieser ist Gottes Sohn gewesen.', k: '진실로 이 사람은 하나님의 아들이었도다.' }
+      ]},
+      { label: '63c · Ev · E♭ → B♭ major', lines: [
+        { r: 'EVANGELIST', t: 'Und es waren viel Weiber da, die von ferne zusahen. Am Abend aber kam ein reicher Mann von Arimathia, der hieß Joseph, der ging zu Pilato und bat ihn um den Leichnam Jesu. Da befahl Pilatus, man sollte ihm ihn geben.', k: '갈릴리에서 예수를 섬기며 따라온 많은 여자가 멀리서 바라보고 있었더라. 저물었을 때 아리마대의 부자 요셉이 빌라도에게 가서 예수의 시신을 달라 하니 빌라도가 내주라 명령하거늘.' }
+      ]}
+    ]
+  },
+  {
+    no: 64, part: 2, bwv: '74', type: 'rec', typeLabel: '레치타티보 (베이스)',
+    title: 'Am Abend, da es kühle war',
+    ko: '선선한 저녁 무렵',
+    key: 'g minor', time: '',
+    instr: 'Bass, 2Vn Va Bc',
+    source: 'S. 프랑크 (1711)',
+    guide: '긴 폭풍이 지나가고 찾아온 저녁의 정적. 아담의 타락과 노아의 비둘기가 이 저녁 시간에 맞닿아 평화의 계약으로 맺어집니다.',
+    secs: [
+      { label: '레치타티보 (베이스)', lines: [
+        { r: 'ARIA', t: 'Am Abend, da es kühle war, ward Adams Fallen offenbar; am Abend drücket ihn der Heiland nieder. Am Abend kam die Taube wieder und trug ein Ölblatt in dem Munde. O schöne Zeit! O Abendstunde! Der Friedensschluß ist nun mit Gott gemacht, denn Jesus hat sein Kreuz vollbracht.', k: '선선한 저녁 무렵 아담의 타락이 드러났으나 그 저녁 구세주가 그를 이기셨네. 저녁에 비둘기가 감람잎을 물고 돌아왔으니, 오 아름다운 저녁 시간이여! 이제 하나님과의 평화가 맺어졌도다.' }
+      ]}
+    ]
+  },
+  {
+    no: 65, part: 2, bwv: '75', type: 'aria', typeLabel: '아리아 (베이스)',
+    title: 'Mache dich, mein Herze, rein',
+    ko: '내 마음을 정결하게 하라',
+    key: 'B♭ major', time: '12/8',
+    instr: 'Bass, 2Oc 2Vn Va Bc',
+    source: '피칸더',
+    guide: '수난곡 마지막 독창 아리아. 두 대의 오보에 다 카차의 흔들리는 12/8박자 자장가 속에서 "세상이여 나가라, 예수께서 들어오시게 하라!"고 노래합니다.',
+    secs: [
+      { label: '아리아 (베이스)', lines: [
+        { r: 'ARIA', t: 'Mache dich, mein Herze, rein, ich will Jesum selbst begraben. Denn er soll nunmehr in mir für und für seine süße Ruhe haben. Welt, geh aus, laß Jesum ein!', k: '내 마음을 깨끗하게 하라, 내가 친히 예수님을 묻으리라. 이제부터 그분이 내 안에서 영원히 달콤한 안식을 누리시도록. 세상이여 물러가라, 예수께서 들어오시게 하라!' }
+      ]}
+    ]
+  },
+  {
+    no: 66, part: 2, bwv: '76', type: 'rec', typeLabel: '레치타티보 + 합창',
+    title: 'Und Joseph nahm den Leib',
+    ko: '예수의 장사와 무덤 봉인',
+    key: 'g minor → E♭ major', time: '',
+    instr: 'Ev, Pilate, Ch I & II',
+    source: '마태복음 27:59–66',
+    guide: '복음사가의 마지막 이야기. 대제사장들의 경계(66b)와 빌라도의 허락으로 무덤에 돌을 굴리고 인봉합니다.',
+    secs: [
+      { label: '66a · Ev', lines: [
+        { r: 'EVANGELIST', t: 'Und Joseph nahm den Leib und wickelte ihn in ein rein Leinwand und legte ihn in sein eigen neu Grab, und wälzete einen großen Stein vor die Tür des Grabes und ging davon. Des andern Tages kamen die Hohenpriester und Pharisäer sämtlich zu Pilato und sprachen:', k: '요셉이 시신을 가져다가 깨끗한 세마포로 싸서 바위 속에 판 새 무덤에 넣어 두고 큰 돌을 굴려 문에 놓고 가니, 그 이튿날 대제사장들과 바리새인들이 빌라도에게 모여 이르되:' }
+      ]},
+      { label: '66b · Ch I & II · E♭ → D major', lines: [
+        { r: 'CHORUS', t: 'Herr, wir haben gedacht, daß dieser Verführer sprach, da er noch lebete: Ich will nach dreien Tagen wieder auferstehen. Darum befiehl, daß man das Grab verwahre bis an den dritten Tag!', k: '주여, 저 속이던 자가 살아 있을 때 "사흘 후에 다시 살아나리라" 말한 것을 기억하오니, 사흘까지 무덤을 굳게 지키라 명하소서!' }
+      ]},
+      { label: '66c · Ev, Pilate · g minor → E♭ major', lines: [
+        { r: 'EVANGELIST', t: 'Pilatus sprach zu ihnen:', k: '빌라도가 이르되:' },
+        { r: 'OTHER', t: "빌라도: Da habt ihr die Hüter; gehet hin und verwahret's, wie ihr's wisset!", k: '너희에게 경비병이 있으니 가서 힘대로 굳게 지키라!' },
+        { r: 'EVANGELIST', t: 'Sie gingen hin und verwahreten das Grab mit Hütern und versiegelten den Stein.', k: '그들이 경비병과 함께 가서 돌을 인봉하고 무덤을 굳게 지키니라.' }
+      ]}
+    ]
+  },
+  {
+    no: 67, part: 2, bwv: '77', type: 'rec', typeLabel: '레치타티보 (사중창 + 합창)',
+    title: 'Nun ist der Herr zur Ruh gebracht',
+    ko: '이제 주님께서 안식에 드셨네 (잘 자라, 내 예수여)',
+    key: 'E♭ major → c minor', time: '',
+    instr: 'S, A, T, B, Ch II, 2Ft 2Ob 2Vn Va Bc',
+    source: '피칸더',
+    guide: '베이스→테너→알토→소프라노 네 독창자가 차례로 작별 인사를 건넬 때마다 합창단이 낮은 숨결로 "잘 자라, 내 예수여!(Mein Jesu, gute Nacht!)"라고 속삭입니다.',
+    secs: [
+      { label: '독창 B·T·A·S + 제2합창단', lines: [
+        { r: 'ARIA', t: 'BASS: Nun ist der Herr zur Ruh gebracht. / TENOR: Die Müh ist aus, die unsre Sünden ihm gemacht. / ALT: O selige Gebeine, seht, wie ich euch mit Buß und Reu beweine! / SOPRAN: Habt lebenslang vor euer Leiden tausend Dank!', k: '베이스: 이제 주님께서 안식에 드셨네. / 테너: 우리 죄가 안긴 수고가 끝났네. / 알토: 복된 유해여, 참회로 눈물 흘립니다! / 소프라노: 당신의 고난에 평생 천 번의 감사를 드립니다!' },
+        { r: 'CHORUS', t: 'Mein Jesu, gute Nacht!', k: '내 예수여, 편히 주무소서! (4번 반복)' }
+      ]}
+    ]
+  },
+  {
+    no: 68, part: 2, bwv: '78', type: 'chorus', typeLabel: '이중합창 (종곡)',
+    title: 'Wir setzen uns mit Tränen nieder',
+    ko: '우리는 눈물 흘리며 무릎 꿇고 앉아',
+    key: 'c minor', time: '3/4',
+    instr: 'Ch I & II, 2Ft 2Ob 2Vn Va Bc',
+    source: '피칸더',
+    guide: '위대한 대단원! 다 카포(A–B–A) 형식의 장엄하고 따뜻한 자장가 이중합창. 두 합창단이 "편히 쉬소서(Ruhe sanfte, sanfte ruh!)"를 주고받으며 2시간 40분의 여정을 평화롭게 닫습니다.',
+    secs: [
+      { label: '이중합창 (Ch I & II) · c minor 3/4', lines: [
+        { r: 'CHORUS', t: 'Wir setzen uns mit Tränen nieder und rufen dir im Grabe zu: ruhe sanfte, sanfte ruh! Ruht, ihr ausgesognen Glieder!', k: '우리는 눈물로 무덤 곁에 앉아 그대에게 부르노라: 편히 쉬소서, 고이 쉬소서! 지친 팔다리여, 쉬소서!' },
+        { r: 'CHORUS', t: 'Euer Grab und Leichenstein soll dem ängstlichen Gewissen ein bequemes Ruhekissen und der Seelen Ruhstatt sein. Höchst vergnügt schlummern da die Augen ein.', k: '당신의 무덤과 비석이 불안한 양심에게 편안한 베개가 되고 영혼의 안식처가 되리라. 더없는 평안 속에 거기서 눈이 감기리라.' }
+      ]}
+    ]
+  }
+];
+
+const FILTERS = [
+  { id: 'all', label: '전체' },
+  { id: 'chorus', label: '합창' },
+  { id: 'chorale', label: '코랄' },
+  { id: 'passion', label: '수난 코랄 (5)' },
+  { id: 'aria', label: '아리아' },
+  { id: 'rec', label: '레치타티보' },
+  { id: 'bookmark', label: '★ 책갈피' }
+];
+
+const K_THEME = 'mp_theme';
+const K_TRANS = 'mp_show_trans';
+const K_FONT = 'mp_font_size';
+const K_LAST = 'mp_last_no';
+
+let activePart = 'all';
+let activeFilter = 'all';
+let searchQ = '';
+let visibleList = [];
+let modalIdx = -1;
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const getMark = no => localStorage.getItem('mp_mark_' + no) === '1';
+const setMark = (no, v) => v ? localStorage.setItem('mp_mark_' + no, '1') : localStorage.removeItem('mp_mark_' + no);
+const getMemo = no => localStorage.getItem('mp_note_' + no) || '';
+const setMemo = (no, v) => v.trim() ? localStorage.setItem('mp_note_' + no, v) : localStorage.removeItem('mp_note_' + no);
+const getLast = () => parseInt(localStorage.getItem(K_LAST) || '1', 10) || 1;
+
+function starSvg(marked) {
+  return marked
+    ? `<svg class="glyph" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>`
+    : `<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>`;
+}
+
+function applyTheme(theme, save) {
+  const light = theme === 'light';
+  document.body.classList.toggle('theme-light', light);
+  document.getElementById('themeBtn').textContent = light ? '어둡게 보기' : '밝게 보기';
+  if (save) localStorage.setItem(K_THEME, theme);
+}
+
+function applyTrans(show, save) {
+  document.body.classList.toggle('hide-trans', !show);
+  ['transBtn', 'mTransBtn'].forEach(id => {
+    const b = document.getElementById(id);
+    b.classList.toggle('active', show);
+    b.textContent = show ? '번역 켬' : '원문만';
+  });
+  if (save) localStorage.setItem(K_TRANS, show ? '1' : '0');
+}
+
+function applyFont(sz, save) {
+  document.body.classList.remove('font-lg', 'font-xl');
+  if (sz === 'lg') document.body.classList.add('font-lg');
+  if (sz === 'xl') document.body.classList.add('font-xl');
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('active', b.dataset.size === sz));
+  if (save) localStorage.setItem(K_FONT, sz);
+}
+
+function updateProgress() {
+  const last = Math.max(1, Math.min(68, getLast()));
+  const part = last <= 29 ? '1부' : '2부';
+  document.getElementById('progLabel').textContent = `진행 위치: ${part} ${last}번 / 전체 68곡`;
+  document.getElementById('progFill').style.width = `${(last / 68) * 100}%`;
+}
+
+function roleLabel(r) {
+  if (r === 'EVANGELIST') return '복음사가 (T)';
+  if (r === 'JESUS') return '예수 (B · 현악 후광)';
+  if (r === 'CHORUS') return '합창단';
+  if (r === 'CHORALE') return '코랄';
+  if (r === 'ARIA') return '독창';
+  return '등장인물';
+}
+
+function typeBadgeClass(t) {
+  if (t === 'chorus') return 'b-chorus';
+  if (t === 'chorale') return 'b-chorale';
+  if (t === 'aria') return 'b-aria';
+  return 'b-rec';
+}
+
+function renderFilters() {
+  const row = document.getElementById('filterRow');
+  row.innerHTML = '';
+  FILTERS.forEach(f => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip' + (activeFilter === f.id ? ' active' : '');
+    btn.textContent = f.label;
+    btn.addEventListener('click', () => {
+      activeFilter = f.id;
+      renderFilters();
+      renderList();
+    });
+    row.appendChild(btn);
+  });
+}
+
+function filterTracks() {
+  const q = searchQ.trim().toLowerCase();
+  return TRACKS.filter(t => {
+    if (activePart !== 'all' && String(t.part) !== activePart) return false;
+    if (activeFilter === 'bookmark' && !getMark(t.no)) return false;
+    if (activeFilter === 'passion' && !t.passion) return false;
+    if (['chorus','chorale','aria','rec'].includes(activeFilter) && t.type !== activeFilter) return false;
+    if (!q) return true;
+    const textBlob = [
+      String(t.no), 'bwv ' + t.bwv, t.title, t.ko, t.key, t.instr, t.source, t.guide,
+      ...t.secs.flatMap(s => [s.label, ...s.lines.map(l => l.t + ' ' + l.k)])
+    ].join(' ').toLowerCase();
+    return textBlob.includes(q);
+  });
+}
+
+function buildTrackEl(t, lastNo) {
+  const el = document.createElement('div');
+  el.className = 'track' + (t.no === lastNo ? ' last-heard' : '') + (t.passion ? ' passion-chorale' : '');
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+
+  const marked = getMark(t.no);
+  const hasMemo = Boolean(getMemo(t.no).trim());
+
+  el.innerHTML = `
+    <div class="track-no">${t.no}<small>${t.bwv !== String(t.no) ? '구' + t.bwv : ''}</small></div>
+    <div class="track-main">
+      <div class="track-title">${esc(t.title)}</div>
+      <div class="track-ko">${esc(t.ko)}</div>
+      <div class="track-badges">
+        <span class="badge ${typeBadgeClass(t.type)}">${esc(t.typeLabel)}</span>
+        <span class="badge b-key">${esc(t.key)}</span>
+        ${t.passion ? `<span class="badge b-passion">수난 코랄</span>` : ''}
+      </div>
+    </div>
+    <div class="track-actions">
+      <button class="star-btn ${marked ? 'marked' : ''}" type="button" aria-label="책갈피">${starSvg(marked)}</button>
+      ${hasMemo ? `<span class="note-dot">메모</span>` : ''}
+    </div>
+  `;
+
+  el.querySelector('.star-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    setMark(t.no, !getMark(t.no));
+    renderList();
+  });
+  el.addEventListener('click', () => openTrackByNo(t.no));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTrackByNo(t.no); }
+  });
+  return el;
+}
+
+function renderList() {
+  const area = document.getElementById('listArea');
+  const lastNo = getLast();
+  visibleList = filterTracks();
+  area.innerHTML = '';
+
+  if (!visibleList.length) {
+    area.innerHTML = `<div class="empty">${activeFilter === 'bookmark' ? '아직 책갈피에 담은 곡이 없어요.' : '조건에 맞는 곡이 없어요.'}</div>`;
+    return;
+  }
+
+  let shownPart1 = false, shownPart2 = false;
+  visibleList.forEach(t => {
+    if (activePart === 'all' && !searchQ.trim()) {
+      if (t.part === 1 && !shownPart1) {
+        shownPart1 = true;
+        area.insertAdjacentHTML('beforeend', `<div class="part-divider">1부 · 최후의 만찬과 체포 <span>1~29번 (마태 26장)</span></div>`);
+      }
+      if (t.part === 2 && !shownPart2) {
+        shownPart2 = true;
+        area.insertAdjacentHTML('beforeend', `<div class="part-divider">2부 · 재판, 십자가, 매장 <span>30~68번 (마태 26~27장)</span></div>`);
+      }
+    }
+    area.appendChild(buildTrackEl(t, lastNo));
+  });
+}
+
+function openTrackByNo(no) {
+  let idx = visibleList.findIndex(t => t.no === no);
+  if (idx < 0) {
+    activePart = 'all';
+    activeFilter = 'all';
+    searchQ = '';
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.part-tab').forEach(b => b.classList.toggle('active', b.dataset.part === 'all'));
+    renderFilters();
+    renderList();
+    idx = visibleList.findIndex(t => t.no === no);
+  }
+  if (idx < 0) return;
+  modalIdx = idx;
+  renderModal();
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+  renderList();
+}
+
+function renderModal() {
+  const t = visibleList[modalIdx];
+  if (!t) return;
+  localStorage.setItem(K_LAST, String(t.no));
+  updateProgress();
+
+  const marked = getMark(t.no);
+  document.getElementById('mTopMeta').innerHTML = `<span>${t.part}부 · ${t.no}번</span><span>(구 BWV ${esc(t.bwv)})</span>`;
+  const mStar = document.getElementById('mStar');
+  mStar.classList.toggle('marked', marked);
+  mStar.innerHTML = starSvg(marked);
+  mStar.onclick = () => { setMark(t.no, !getMark(t.no)); renderModal(); };
+
+  const passionHtml = t.passion
+    ? `<div class="passion-links"><span>수난 코랄 연결:</span>${PASSION_CHORALE_NOS.map(n => `<button type="button" class="p-jump ${n===t.no?'current':''}" data-jump="${n}">${n}번</button>`).join('')}</div>`
+    : '';
+
+  const secsHtml = t.secs.map(s => `
+    <div class="sec-block">
+      <div class="sec-label"><span>${esc(s.label)}</span></div>
+      ${s.lines.map(l => `
+        <div class="seg role-${l.r}">
+          <span class="role-tag">${roleLabel(l.r)}</span>
+          <span class="de-line">${esc(l.t)}</span>
+          <span class="ko-line">${esc(l.k)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  const body = document.getElementById('mBody');
+  body.innerHTML = `
+    <h2 class="m-title" id="mTitle">${t.no}. ${esc(t.title)}</h2>
+    <div class="m-ko">${esc(t.ko)}</div>
+    <div class="meta-grid">
+      <div class="meta-item"><strong>유형</strong>${esc(t.typeLabel)}</div>
+      <div class="meta-item"><strong>조성 · 박자</strong>${esc(t.key)}${t.time ? ' · ' + esc(t.time) : ''}</div>
+      <div class="meta-item"><strong>편성</strong>${esc(t.instr)}</div>
+      <div class="meta-item"><strong>원문 출처</strong>${esc(t.source)}</div>
+    </div>
+    <div class="guide-box">${esc(t.guide)}</div>
+    ${passionHtml}
+    ${secsHtml}
+    <div class="memo-box">
+      <label for="memoInput">내 감상 메모 (자동 저장)</label>
+      <textarea id="memoInput" class="memo-input" placeholder="피그밀리온 음반에서 인상 깊었던 지휘·속도·연주 메모...">${esc(getMemo(t.no))}</textarea>
+    </div>
+  `;
+  body.scrollTop = 0;
+
+  body.querySelectorAll('.p-jump').forEach(btn => {
+    btn.addEventListener('click', () => openTrackByNo(parseInt(btn.dataset.jump, 10)));
+  });
+
+  const memo = document.getElementById('memoInput');
+  memo.addEventListener('input', () => setMemo(t.no, memo.value));
+
+  document.getElementById('prevBtn').disabled = modalIdx <= 0;
+  document.getElementById('nextBtn').disabled = modalIdx >= visibleList.length - 1;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => { if (modalIdx > 0) { modalIdx--; renderModal(); } });
+document.getElementById('nextBtn').addEventListener('click', () => { if (modalIdx < visibleList.length - 1) { modalIdx++; renderModal(); } });
+document.getElementById('mClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('resumeBtn').addEventListener('click', () => openTrackByNo(getLast()));
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  applyTheme(document.body.classList.contains('theme-light') ? 'dark' : 'light', true);
+});
+['transBtn', 'mTransBtn'].forEach(id => {
+  document.getElementById(id).addEventListener('click', () => {
+    applyTrans(document.body.classList.contains('hide-trans'), true);
+  });
+});
+
+document.querySelectorAll('.font-btn').forEach(b => b.addEventListener('click', () => applyFont(b.dataset.size, true)));
+document.querySelectorAll('.part-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    activePart = b.dataset.part;
+    document.querySelectorAll('.part-tab').forEach(x => x.classList.toggle('active', x === b));
+    renderList();
+  });
+});
+
+const sInput = document.getElementById('searchInput');
+const sClear = document.getElementById('searchClear');
+sInput.addEventListener('input', () => {
+  searchQ = sInput.value;
+  sClear.classList.toggle('show', searchQ.length > 0);
+  renderList();
+});
+sClear.addEventListener('click', () => {
+  sInput.value = ''; searchQ = ''; sClear.classList.remove('show'); renderList();
+});
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modalBackdrop').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft' && document.activeElement.tagName !== 'TEXTAREA' && modalIdx > 0) { modalIdx--; renderModal(); }
+  if (e.key === 'ArrowRight' && document.activeElement.tagName !== 'TEXTAREA' && modalIdx < visibleList.length - 1) { modalIdx++; renderModal(); }
+});
+
+// 초기 저장값 적용
+if (localStorage.getItem(K_THEME) === 'light') applyTheme('light', false);
+if (localStorage.getItem(K_TRANS) === '0') applyTrans(false, false);
+const sf = localStorage.getItem(K_FONT);
+if (sf === 'lg' || sf === 'xl') applyFont(sf, false);
+
+updateProgress();
+renderFilters();
+renderList();
+</script>
+</body>
+</html>
