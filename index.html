@@ -767,15 +767,18 @@ body.theme-dark .sw-track { background: #463E35; }
   margin: 0;
 }
 
-.colophon {
-  margin: 34px 0 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--note-border);
-  text-align: center;
+.title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.byline {
   font-family: 'Pretendard', sans-serif;
   font-size: 12.5px;
   letter-spacing: 0.02em;
   color: var(--ink-sub);
+  line-height: 1.3;
 }
 
 </style>
@@ -1013,7 +1016,10 @@ function renderList() {
   return `
     <div class="top-rule"></div>
     <div class="header">
-      <h1>論語集註</h1>
+      <div class="title-wrap">
+        <h1>論語集註</h1>
+        <div class="byline">闇然 整理 · AI 참고번역</div>
+      </div>
       ${renderFontSeg(false)}
     </div>
     ${renderToggleBar()}
@@ -1035,7 +1041,6 @@ function renderList() {
     </div>
     <div id="secHead" class="sec-head">${esc(headText)}</div>
     <div id="chList" class="ch-list">${listHtml}</div>
-    <div class="colophon">闇然 識 · 원문 論語集註 · AI 참고번역 병기</div>
   `;
 }
 
