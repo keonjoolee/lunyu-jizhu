@@ -767,6 +767,17 @@ body.theme-dark .sw-track { background: #463E35; }
   margin: 0;
 }
 
+.colophon {
+  margin: 34px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--note-border);
+  text-align: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-sub);
+}
+
 </style>
 </head>
 <body>
@@ -1024,6 +1035,7 @@ function renderList() {
     </div>
     <div id="secHead" class="sec-head">${esc(headText)}</div>
     <div id="chList" class="ch-list">${listHtml}</div>
+    <div class="colophon">闇然 識 · 원문 論語集註 · AI 참고번역 병기</div>
   `;
 }
 
