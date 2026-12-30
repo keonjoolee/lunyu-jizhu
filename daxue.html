@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>탈바꿈의 大學章句</title>
+<style>
+:root {
+  --bg: #F7F2E7;
+  --paper: #FCF9F2;
+  --note-bg: #F4F0E6;
+  --note-border: #D4CEC0;
+  --sky-bg: #E9F1F2;
+  --sky-border: #B8CDD0;
+  --sky-div: #CADADB;
+  --sand-bar: #ECE5D6;
+  --ink: #221E1A;
+  --ink-mid: #544A3F;
+  --ink-sub: #7D7164;
+  --line: #E1D8C7;
+  --line-strong: #CFC5B3;
+  --verm: #8E3524;
+  --verm-bg: #F3E7E1;
+  --verm-border: #DFC5BA;
+  --teal: #3B6568;
+  --teal-bg: #EAF1F1;
+  --teal-dash: #82A5A8;
+  --gold: #B68A2D;
+
+  --hanja-size: 19px;
+  --detail-hanja-size: 21px;
+  --jizhu-size: 15.5px;
+  --ko-size: 14.5px;
+}
+
+body.theme-dark {
+  --bg: #15120F;
+  --paper: #1F1B17;
+  --note-bg: #231F1B;
+  --note-border: #3A322A;
+  --sky-bg: #182325;
+  --sky-border: #2F4649;
+  --sky-div: #2B4043;
+  --sand-bar: #26211C;
+  --ink: #EFE7D8;
+  --ink-mid: #C8BDA9;
+  --ink-sub: #948877;
+  --line: #342C24;
+  --line-strong: #4A3F34;
+  --verm: #D86A59;
+  --verm-bg: rgba(216, 106, 89, 0.16);
+  --verm-border: rgba(216, 106, 89, 0.36);
+  --teal: #82B2B6;
+  --teal-bg: rgba(130, 178, 182, 0.14);
+  --teal-dash: #638D90;
+  --gold: #D7B466;
+}
+
+body.font-lg {
+  --hanja-size: 22px;
+  --detail-hanja-size: 24px;
+  --jizhu-size: 18px;
+  --ko-size: 16.5px;
+}
+
+body.font-xl {
+  --hanja-size: 25px;
+  --detail-hanja-size: 27px;
+  --jizhu-size: 20.5px;
+  --ko-size: 18.5px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 14px calc(44px + env(safe-area-inset-bottom));
+}
+
+/* 상단 주홍 선 */
+.top-rule {
+  height: 3px;
+  background: var(--verm);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+/* 헤더: 제목 + 가/가+/가++ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* 가 / 가+ / 가++ 세그먼트 */
+.font-seg {
+  display: inline-flex;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+  flex-shrink: 0;
+}
+
+.font-seg button {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 11px;
+  height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.font-seg button:last-child { border-right: 0; }
+.font-seg button.active { background: var(--ink); color: var(--bg); }
+
+.font-seg.compact button {
+  font-size: 12px;
+  padding: 0 9px;
+  height: 32px;
+}
+
+/* 스위치 토글 3개 전용 바 */
+.toggle-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  background: var(--sand-bar);
+  border-radius: 12px;
+  padding: 8px 4px;
+  margin-bottom: 10px;
+}
+
+.sw-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 32px;
+  padding: 0 4px;
+  cursor: pointer;
+  border-right: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.sw-item:last-child { border-right: 0; }
+
+.sw-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 99px;
+  background: #CFC7B8;
+  transition: background 0.16s ease;
+  flex-shrink: 0;
+}
+
+body.theme-dark .sw-track { background: #463E35; }
+
+.sw-item.on .sw-track { background: var(--verm); }
+
+.sw-knob {
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.16s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.sw-item.on .sw-knob { transform: translateX(14px); }
+
+/* 마지막 읽은 장 */
+.last-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  padding: 6px 2px 9px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.last-row button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--verm);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+/* 편명 2줄 (11 + 10) */
+.book-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.book-row {
+  display: flex;
+  gap: 4px;
+}
+
+.b-btn {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 2px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-mid);
+  font-family: 'Hahmlet', serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b-btn.wide { flex: 1.42 1 0; }
+.b-btn.seoseol {
+  background: var(--verm-bg);
+  border-color: var(--verm-border);
+  color: var(--verm);
+}
+.b-btn.active {
+  background: var(--verm);
+  border-color: var(--verm);
+  color: #fff;
+}
+
+/* 검색 + 책갈피 */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  width: 15px;
+  height: 15px;
+  stroke: var(--ink-sub);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  padding: 0 32px 0 34px;
+  outline: none;
+}
+
+.search-box input:focus { border-color: var(--line-strong); }
+.search-box input::placeholder { color: var(--ink-sub); opacity: 0.8; }
+
+.clear-q {
+  position: absolute;
+  right: 8px;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-sub);
+  font-size: 16px;
+  padding: 4px 6px;
+  cursor: pointer;
+  display: none;
+}
+.clear-q.show { display: block; }
+
+.bm-btn {
+  appearance: none;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bm-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.sec-head {
+  font-family: 'Hahmlet', serif;
+  font-size: 14px;
+  color: var(--ink-sub);
+  margin: 2px 2px 8px;
+  font-weight: 600;
+}
+
+/* 1열 장 목록 카드 */
+.ch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ch-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  padding: 13px 13px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.ch-card:active { transform: scale(0.992); }
+.ch-card.is-last { border-color: var(--verm); }
+
+.ch-badge {
+  width: 44px;
+  min-height: 48px;
+  border-radius: 9px;
+  background: var(--sand-bar);
+  color: var(--ink-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1.25;
+  padding: 4px 2px;
+}
+
+.ch-card.is-last .ch-badge {
+  background: var(--verm-bg);
+  color: var(--verm);
+}
+
+.ch-badge .bn { font-family: 'Hahmlet', serif; font-size: 11px; font-weight: 700; }
+.ch-badge .cn { font-size: 11px; font-weight: 600; }
+
+.ch-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ch-hanja {
+  font-family: 'Hahmlet', serif;
+  font-size: var(--hanja-size);
+  line-height: 1.48;
+  color: var(--ink);
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.star-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 2px 6px 6px;
+  cursor: pointer;
+  color: var(--ink-sub);
+  font-size: 19px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.star-btn.on { color: var(--gold); }
+
+.ch-ko {
+  margin-top: 6px;
+  font-size: var(--ko-size);
+  color: var(--ink-sub);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ch-foot {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memo-pill {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--note-bg);
+  color: var(--ink-sub);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.memo-pill.has {
+  background: var(--verm-bg);
+  border-color: var(--verm-border);
+  color: var(--verm);
+}
+
+/* 상세 화면 */
+.detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0 10px;
+  border-bottom: 1.5px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.d-back {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-mid);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 4px 6px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.d-title {
+  font-family: 'Hahmlet', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.d-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 篇註 & 集註 동일 바탕 */
+.note-box {
+  position: relative;
+  background: var(--note-bg);
+  border: 1.5px solid var(--note-border);
+  border-left: 4px solid var(--teal);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+}
+
+.note-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.02em;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--note-border);
+}
+
+.note-text {
+  font-family: 'Hahmlet', serif;
+  font-size: var(--jizhu-size);
+  line-height: 1.68;
+  color: var(--ink-mid);
+  word-break: break-all;
+}
+
+.note-para {
+  margin: 0 0 11px;
+}
+.note-para:last-child { margin-bottom: 0; }
+
+/* 經文 하늘색 바탕 (v5-B 확정) */
+.scripture-box {
+  background: var(--sky-bg);
+  border: 1.5px solid var(--sky-border);
+  border-left: 4px solid var(--teal);
+  border-radius: 14px;
+  padding: 16px 16px 14px;
+  margin-bottom: 14px;
+}
+
+.sc-hanja {
+  font-family: 'Hahmlet', serif;
+  font-size: var(--detail-hanja-size);
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.sc-ko {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--sky-div);
+  font-size: var(--ko-size);
+  line-height: 1.65;
+  color: var(--ink-mid);
+}
+
+.sc-memo-row {
+  margin-top: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memo-btn-main {
+  appearance: none;
+  border: 1.5px solid var(--verm-border);
+  background: var(--verm-bg);
+  color: var(--verm);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 15px;
+  border-radius: 99px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.memo-btn-jz {
+  appearance: none;
+  margin-top: 14px;
+  border: 1.5px dashed var(--teal-dash);
+  background: var(--teal-bg);
+  color: var(--teal);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.memo-hint {
+  font-size: 12px;
+  color: var(--ink-sub);
+}
+
+/* 눌러야 열리는 메모 편집기 */
+.memo-panel {
+  display: none;
+  margin-top: 10px;
+}
+.memo-panel.open { display: block; }
+
+.memo-panel textarea {
+  width: 100%;
+  min-height: 92px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 10px 12px;
+  resize: vertical;
+  outline: none;
+}
+
+.memo-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-sub);
+}
+
+.memo-saved {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  white-space: pre-wrap;
+}
+
+.memo-close {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-mid);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* 하단 이전/다음 장 */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pager button {
+  appearance: none;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.pager button.prev { background: var(--sand-bar); color: var(--ink-mid); }
+.pager button:disabled { opacity: 0.4; cursor: default; }
+
+/* 序說 인라인 주석 */
+.seo-note {
+  font-size: 0.9em;
+  color: var(--ink-sub);
+  margin: 5px 0 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--note-border);
+}
+
+.empty {
+  text-align: center;
+  padding: 42px 16px;
+  color: var(--ink-sub);
+  font-size: 14px;
+}
+
+.note-ko {
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: var(--ko-size);
+  line-height: 1.72;
+  color: var(--ink-mid);
+  margin: 5px 0 12px 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--note-border);
+  word-break: keep-all;
+}
+.note-ko:last-child {
+  margin-bottom: 0;
+}
+.seo-note-ko {
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: calc(var(--ko-size) - 1px);
+  line-height: 1.65;
+  color: var(--ink-sub);
+  margin: 3px 0 6px 10px;
+  word-break: keep-all;
+}
+.pilot-hint {
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 12px;
+  color: var(--ink-sub);
+  margin: 0 0 8px 0;
+}
+.note-block {
+  margin: 0 0 12px 0;
+}
+.note-block:last-child {
+  margin-bottom: 0;
+}
+.note-block .note-para {
+  margin: 0;
+}
+
+.title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.byline {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-sub);
+  line-height: 1.3;
+}
+
+
+.toggle-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 2px 4px; margin-bottom: 8px; }
+.sw-item { font-size: 12px; gap: 5px; padding: 8px 2px; min-height: 36px; }
+.sw-track { width: 26px; height: 15px; }
+.sw-knob { top: 2px; left: 2px; width: 11px; height: 11px; }
+.sw-item.on .sw-knob { transform: translateX(11px); }
+.book-grid { margin-bottom: 8px; }
+.book-row { gap: 5px; }
+.book-row .b-btn { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: 13px; line-height: 1.2; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.book-row .b-btn.seoseol { flex: 0.72 1 0; }
+.book-row .b-sub { font-size: 10px; font-weight: 500; opacity: 0.78; letter-spacing: -0.02em; line-height: 1; }
+.book-row .b-btn.active .b-sub { opacity: 0.92; }
+.ch-card { flex-direction: column; gap: 5px; width: 100%; text-align: left; }
+.ch-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-sub); }
+.part-chip { display: inline-block; font-family: 'Pretendard', sans-serif; font-size: 10.5px; font-weight: 700; color: var(--teal); background: var(--teal-bg); border: 1px solid var(--teal-dash); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.ch-title { font-family: 'Hahmlet', serif; font-size: var(--hanja-size); font-weight: 700; color: var(--ink); line-height: 1.4; width: 100%; }
+.ch-preview { font-size: calc(var(--ko-size) - 1px); color: var(--ink-sub); margin-top: 2px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
+.sec-head { font-family: 'Hahmlet', serif; font-size: 15px; font-weight: 700; color: var(--ink-sub); margin: 12px 2px 6px; display: flex; align-items: baseline; gap: 8px; }
+.sec-head .ko { font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 500; opacity: 0.85; }
+.ch-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 2px 2px 10px; }
+.ch-head .big { font-family: 'Hahmlet', serif; font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: 0.03em; line-height: 1.25; }
+.ch-head .sub { font-size: 12.5px; color: var(--ink-sub); }
+.seg { margin-bottom: 14px; }
+.seg .scripture-box { margin-bottom: 0; padding: 13px 14px 12px; border-radius: 14px; }
+.seg.with-zhu .scripture-box { border-radius: 14px 14px 0 0; border-bottom: 0; }
+.seg.with-zhu .zhu-box { border-radius: 0 0 14px 14px; border-top: 1px solid var(--sky-border); margin-bottom: 0; padding: 10px 14px 12px; }
+.seg .sc-hanja { font-size: var(--detail-hanja-size); line-height: 1.65; }
+.seg .sc-ko { font-size: var(--ko-size); margin-top: 9px; padding-top: 8px; }
+.zhu-box .note-label { margin-bottom: 5px; padding-bottom: 4px; font-size: 11.5px; }
+.zhu-box .note-text { font-size: calc(var(--jizhu-size) - 1px); line-height: 1.65; }
+.zhu-box .note-ko { font-size: calc(var(--ko-size) - 0.5px); margin-top: 6px; padding-top: 5px; }
+.tail-box { background: var(--note-bg); border: 1px solid var(--note-border); border-radius: 12px; padding: 11px 14px; margin-top: 12px; }
+.tail-box .note-label { margin-bottom: 5px; padding-bottom: 4px; font-size: 11.5px; color: var(--verm); }
+.tail-box .note-text { font-family: 'Hahmlet', serif; font-size: calc(var(--jizhu-size) - 1px); line-height: 1.65; color: var(--ink); }
+.tail-box .note-ko { font-size: calc(var(--ko-size) - 0.5px); color: var(--ink-mid); margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--note-border); }
+.memo-box textarea { width: 100%; min-height: 82px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--paper); color: var(--ink); font-family: 'Pretendard', sans-serif; font-size: 14px; line-height: 1.55; padding: 10px 12px; resize: vertical; outline: none; }
+.memo-box .memo-actions { display: flex; justify-content: flex-end; margin-top: 5px; font-size: 12px; color: var(--ink-sub); }
+.seq-title { font-family: 'Hahmlet', serif; font-size: 22px; font-weight: 800; color: var(--ink); margin: 2px 2px 10px; letter-spacing: 0.04em; }
+.nav-row { display: flex; gap: 8px; margin-top: 16px; }
+.nav-row button { flex: 1; padding: 11px 10px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font-family: 'Pretendard', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.nav-row button:disabled { opacity: 0.35; cursor: default; }
+
+
+.book-row .b-btn { font-size: 13px; padding: 8px 4px; }
+.book-row .b-btn.active { background: var(--verm); border-color: var(--verm); color: #fff; }
+.guben-info { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--note-bg); border: 1px solid var(--note-border); font-size: 13px; line-height: 1.65; color: var(--ink-mid); }
+.guben-p { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); font-family: 'Hahmlet', serif; font-size: var(--detail-hanja-size); line-height: 1.85; color: var(--ink); }
+.guben-num { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--teal-bg); border: 1px solid var(--teal-dash); color: var(--teal); font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 700; margin-right: 7px; vertical-align: 2px; }
+.dx-hdr { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.dx-hdr .title-wrap h1 { margin: 0; font-family: 'Hahmlet', serif; font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: 0.04em; line-height: 1.15; }
+.dx-hdr .byline { margin-top: 3px; font-size: 11.5px; color: var(--ink-sub); letter-spacing: 0.02em; }
+.nav-row .full-btn { width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = {"preface": {"orig": "大學之書古之大學所以敎人之法也蓋自天降生民則旣莫不與之以仁義禮智之性矣然其氣質之稟或不能齊是以不能皆有以知其性之所有而全之也一有聰明睿智能盡其性者出於其間則天必命之以爲億兆之君師使之治而敎之以復其性此伏羲神農黃帝堯舜所以繼天立極而司徒之職典樂之官所由設也三代之隆其法寖備然後王宫國都以及閭巷莫不有學人生八歲則自王公以下至於庻人之子弟皆入小學而敎之以灑掃應對進退之節禮樂射御書數之文及其十有五年則自天子之元子衆子以至公卿大夫元士之適子與凡民之俊秀皆入大學而敎之以窮理正心脩巳治人之道此又學校之敎大小之節所以分也夫以學校之設其廣如此敎之之術其次第節目之詳又如此而其所以爲敎則又皆本之人君躬行心得之餘不待求之民生日用彝倫之外是以當世之人無不學其學焉者無不有以知其性分之所固有職分之所當爲而各俛焉以盡其力此古昔盛時所以治隆於上俗美於下而非後世之所能及也及周之衰賢聖之君不作學校之政不脩敎化陵夷風俗頹敗時則有若孔子之聖而不得君師之位以行其政敎於是獨取先王之法誦而傳之以詔後世若曲禮少儀內則弟子職諸篇固小學之支流餘裔而此篇者則因小學之成功以著大學之明法外有以極其規模之大而內有以盡其節目之詳者也三千之徒蓋莫不聞其說而曾氏之傳獨得其宗於是作爲傳義以發其意及孟子沒而其傳泯焉則其書雖存而知者鮮矣自是以來俗儒記誦詞章之習其功倍於小學而無用異端虛無寂滅之敎其高過於大學而無實其他權謀術數一切以就功名之說與夫百家衆技之流所以惑世誣民充塞仁義者又紛然雜出乎其間使其君子不幸而不得聞大道之要其小人不幸而不得蒙至治之澤晦盲否塞反覆沈痼以及五季之衰而壞亂極矣天運循環無往不復宋德隆盛治敎休明於是河南程氏兩夫子出而有以接乎孟氏之傳實始尊信此篇而表章之旣又爲之次其簡編發其歸趣然後古者大學敎人之法聖經賢傳之指粲然復明於世雖以熹之不敏亦幸私淑而與有聞焉顧其爲書猶頗放失是以忘其固陋采而輯之間亦竊附巳意補其闕略以俟後之君子極知僭踰無所逃罪然於國家化民成俗之意學者脩巳治人之方則未必無小補云淳熈巳酉二月甲子新安朱熹序", "punct": "《大學》之書，古之大學所以敎人之法也。蓋自天降生民，則旣莫不與之以仁義禮智之性矣；然其氣質之稟或不能齊，是以不能皆有以知其性之所有而全之也。一有聰明睿智能盡其性者出於其間，則天必命之以爲億兆之君師，使之治而敎之，以復其性。此伏羲、神農、黃帝、堯、舜所以繼天立極，而司徒之職、典樂之官所由設也。三代之隆，其法寖備，然後王宫、國都以及閭巷莫不有學。人生八歲，則自王公以下至於庻人之子弟，皆入小學，而敎之以灑掃、應對、進退之節，禮樂、射御、書數之文。及其十有五年，則自天子之元子、衆子，以至公卿、大夫、元士之適子，與凡民之俊秀，皆入大學，而敎之以窮理、正心、脩巳、治人之道。此又學校之敎、大小之節所以分也。夫以學校之設，其廣如此；敎之之術，其次第節目之詳又如此；而其所以爲敎，則又皆本之人君躬行心得之餘，不待求之民生日用彝倫之外。是以當世之人無不學；其學焉者，無不有以知其性分之所固有、職分之所當爲，而各俛焉以盡其力。此古昔盛時所以治隆於上、俗美於下，而非後世之所能及也。及周之衰，賢聖之君不作，學校之政不脩，敎化陵夷，風俗頹敗。時則有若孔子之聖，而不得君師之位以行其政敎，於是獨取先王之法，誦而傳之，以詔後世。若《曲禮》《少儀》《內則》《弟子職》諸篇，固小學之支流餘裔；而此篇者，則因小學之成功，以著大學之明法，外有以極其規模之大，而內有以盡其節目之詳者也。三千之徒蓋莫不聞其說，而曾氏之傳獨得其宗，於是作爲傳義，以發其意。及孟子沒而其傳泯焉，則其書雖存，而知者鮮矣。自是以來，俗儒記誦詞章之習，其功倍於小學而無用；異端虛無寂滅之敎，其高過於大學而無實；其他權謀術數、一切以就功名之說，與夫百家衆技之流，所以惑世誣民、充塞仁義者，又紛然雜出乎其間。使其君子不幸而不得聞大道之要，其小人不幸而不得蒙至治之澤，晦盲否塞，反覆沈痼，以及五季之衰，而壞亂極矣。天運循環，無往不復。宋德隆盛，治敎休明，於是河南程氏兩夫子出，而有以接乎孟氏之傳，實始尊信此篇而表章之；旣又爲之次其簡編，發其歸趣。然後古者大學敎人之法、聖經賢傳之指，粲然復明於世。雖以熹之不敏，亦幸私淑而與有聞焉。顧其爲書猶頗放失，是以忘其固陋，采而輯之，間亦竊附巳意，補其闕略，以俟後之君子。極知僭踰，無所逃罪；然於國家化民成俗之意、學者脩巳治人之方，則未必無小補云。淳熈巳酉二月甲子，新安朱熹序。", "ko": "《대학(大學)》은 옛날 대학(大學)에서 사람을 가르치던 법이다. 대개 하늘이 백성을 내려 보내실 때에 이미 인의예지(仁義禮智)의 성(性)을 주지 않음이 없었으나, 그 기질(氣質)의 품부(稟賦)가 혹 고르지 못하므로, 이 때문에 모두가 그 성에 있는 바를 알고 그것을 온전히 하는 까닭이 있지 못하였다. 한 번 총명예지(聰明睿智)하여 능히 그 성을 다하는 이가 그 사이에서 나오면, 하늘은 반드시 그를 명하여 억조(億兆)의 군사(君師)로 삼으시고, 그로 하여금 그들을 다스리고 가르쳐 그 성을 회복하게 하신다. 이것이 복희(伏羲)·신농(神農)·황제(黃帝)·요(堯)·순(舜)이 하늘을 이어 기틀을 세운 까닭이요, 사도(司徒)의 직과 전악(典樂)의 관이 설치된 유래이다. 삼대(三代)의 융성함에 그 법이 점점 갖추어져, 그런 뒤에 왕궁(王宮)과 국도(國都), 나아가 여항(閭巷)에 이르기까지 학교가 없음이 없었다. 사람이 나서 여덟 살이 되면 왕공(王公) 이하로부터 서인(庶人)의 자제에 이르기까지 모두 소학(小學)에 들어가, 물 뿌리고 쓸며 응대하고 나아가고 물러나는 절도와, 예(禮)·악(樂)·사(射)·어(御)·서(書)·수(數)의 문을 배웠다. 그 열다섯 살에 이르면 천자의 원자(元子)·중자(衆子)로부터 공경(公卿)·대부(大夫)·원사(元士)의 적자(適子)와, 나아가 모든 백성의 준수한 이에 이르기까지 모두 대학에 들어가, 궁리(窮理)·정심(正心)·수기(修己)·치인(治人)의 도를 배웠다. 이것이 또 학교의 가르침에 대소의 절차가 나뉜 까닭이다. 대저 학교를 설치함이 그 넓음이 이와 같고, 가르치는 방법의 차례와 절목이 자세함이 또 이와 같았으나, 그 가르침을 삼은 근본은 또 모두 임금이 몸소 행하여 마음에 얻은 나머지에 근본한 것이요, 백성의 일상생활과 떳떳한 인륜 밖에서 구하기를 기다리지 않았다. 이 때문에 당시의 사람들은 배우지 않음이 없었고, 그 배우는 이들은 성분(性分)에 본래 있는 바와 직분(職分)에 마땅히 할 바를 알지 못함이 없어, 각기 힘써 그 힘을 다하였다. 이것이 옛날 성대한 때에 다스림이 위에서 융성하고 풍속이 아래에서 아름다워, 후세가 능히 미칠 바가 아닌 까닭이다. 주(周)의 쇠함에 미쳐 현성(賢聖)한 임금이 일어나지 않고 학교의 정사가 닦이지 않아, 교화가 무너져 내리고 풍속이 무너지고 쇠패하였다. 그때에는 공자와 같은 성인이 있었으나 군사(君師)의 자리를 얻어 그 정교(政敎)를 시행하지 못하였으므로, 이에 홀로 선왕(先王)의 법을 취하여 읽고 전하여 후세에 보였다. 무릇 《곡례(曲禮)》·《소의(少儀)》·《내칙(內則)》·《제자직(弟子職)》의 여러 편은 본래 소학의 지류와 여예(餘裔)일 뿐이려니와, 이 편은 소학의 성공을 인하여 대학의 밝은 법을 드러내어, 밖으로는 그 규모의 큼을 다하고 안으로는 그 절목의 자세함을 다한 것이다. 삼천(三千)의 무리가 대개 그 설명을 듣지 않은 이가 없었으나, 증씨(曾氏)의 전함만이 홀로 그 종(宗)을 얻었으므로, 이에 전의(傳義)를 지어 그 뜻을 펴냈다. 맹자(孟子)가 죽고 그 전함이 없어짐에 미쳐서는 그 책이 비록 남아 있으나 아는 이가 드물었다. 이로부터 내려와 속유(俗儒)의 기송(記誦)하고 사장(詞章)을 익히는 버릇은 그 공이 소학보다 곱절이나 되면서 쓸모가 없고, 이단(異端)의 허무적멸(虛無寂滅)의 가르침은 그 높음이 대학을 지나면서 실(實)이 없으며, 그 밖에 권모술수(權謀術數)와 한갓 공명(功名)을 이루려는 설, 그리고 백가(百家)와 중기(衆技)의 무리가 세상을 미혹하고 백성을 속이며 인의를 막아 채우는 것이 또 어지럽게 그 사이에 뒤섞여 나왔다. 그로 하여금 군자는 불행히 대도의 요지를 듣지 못하고 소인은 불행히 지치(至治)의 은택을 입지 못하게 하여, 어둡고 막히며 거듭 깊은 병이 되어, 오대(五代)의 쇠함에 미쳐서는 무너지고 어지러움이 극에 달하였다. 하늘의 운이 순환하여 가는 데 돌아오지 않음이 없다. 송(宋)나라의 덕이 융성하고 다스림과 가르침이 아름답고 밝아, 이에 하남(河南) 정씨(程氏)의 두 부자(夫子)가 나와 맹씨의 전함을 이은 바가 있어, 비로소 이 편을 존신(尊信)하고 표장(表章)하였으며, 또 그것을 위하여 그 간편(簡編)의 차례를 정하고 그 귀취(歸趣)를 펴냈다. 그런 뒤에 옛 대학이 사람을 가르치던 법과 성경(聖經)·현전(賢傳)의 뜻이 빛나게 다시 세상에 밝아졌다. 비록 희(熹)의 불민함으로서도 또한 다행히 사숙(私淑)하여 들은 바에 참여하였으나, 다만 그 책이 오히려 자못 흩어지고 빠진 데가 있으므로, 이에 그 고루함을 잊고 가려 모아, 간간이 또한 사사로이 제 뜻을 덧붙여 그 빠지고 간략한 곳을 보충하여 뒷날의 군자를 기다린다. 참람하고 넘침을 지극히 알거니와 죄를 피할 곳이 없다. 그러나 국가가 백성을 교화하여 풍속을 이루려는 뜻과, 배우는 이가 몸을 닦고 사람을 다스리는 방법에는 반드시 작은 도움이 없지 않으리라. 순희(淳熙) 기유년(己酉年) 2월 갑자일에 신안(新安) 주희(朱熹)가 서한다."}, "titleNote": {"orig": "大學(大舊音泰今讀如字)", "punct": "大學（大，舊音泰，今讀如字。）", "ko": "《대학(大學)》 — ‘대(大)’는 옛 음이 태(泰)였으나 이제는 글자 그대로 읽는다. (송 주자 장구)"}, "chengIntro": {"orig": "子程子曰大學孔氏之遺書而初學入德之門也於今可見古人爲學次第者獨賴此篇之存而論孟次之學者必由是而學焉則庻乎其不差矣", "punct": "子程子曰：「大學，孔氏之遺書，而初學入德之門也。於今可見古人爲學次第者，獨賴此篇之存，而論、孟次之。學者必由是而學焉，則庻乎其不差矣。」", "ko": "정자(程子)께서 말씀하였다. “《대학(大學)》은 공씨(孔氏)의 유서(遺書)로서 초학(初學)이 덕(德)에 들어가는 문이다. 오늘날 옛사람이 학문을 한 차례를 볼 수 있는 것은 오직 이 편이 남아 있음에 힘입을 따름이요, 《논어(論語)》와 《맹자(孟子)》가 그 다음이다. 배우는 이는 반드시 이로 말미암아 배워야 거의 어긋나지 않을 것이다.”"}, "jing": {"no": 0, "code": "經一章", "label": "經一章", "tailNote": "右經一章蓋孔子之言而曾子述之(凡二百五字)其傳十章則曾子之意而門人記之也舊本頗有錯簡今因程子所定而更考經文別爲序次如左(凡千五百四十六字○凡傳文雜引經傳若無統紀然文理接續血脈貫通深淺始終至爲精密熟讀詳味久當見之今不盡釋也)", "tailNotePunct": "右經一章，蓋孔子之言，而曾子述之(凡二百五字)。其傳十章，則曾子之意，而門人記之也。舊本頗有錯簡，今因程子所定而更考經文，別爲序次如左(凡千五百四十六字。○凡傳文雜引經傳，若無統紀，然文理接續，血脈貫通，深淺始終，至爲精密。熟讀詳味，久當見之，今不盡釋也。)", "tailNoteKo": "오른쪽 경(經) 한 장은 대개 공자의 말씀이요 증자(曾子)가 서술한 것이다(모두 255자). 그 전(傳) 열 장은 곧 증자의 뜻을 문인이 기록한 것이다. 옛 본에는 자못 착간(錯簡)이 있어, 지금 정자(程子)가 정한 바를 인하여 다시 경문을 상고하여 따로 차례를 만들어 왼쪽과 같이 하였다(모두 1,546자. ○무릇 전문(傳文)이 경전(經傳)을 잡스럽게 인용하여 마치 통기(統紀)가 없는 듯하나, 문리가 잇닿고 혈맥이 관통하며, 깊고 얕음과 처음과 끝이 지극히 정밀하다. 익숙히 읽고 자세히 음미하면 오래지 않아 마땅히 그것을 볼 것이니, 지금 다 해석하지는 않는다).", "segments": [{"jing": "大學之道在明明德在親民在止於至善", "zhu": "程子曰親當作新○大學者大人之學也明明之也明德者人之所得乎天而虛靈不眛以具衆理而應萬事者也但爲氣稟所拘人欲所蔽則有時而昏然其本體之明則有未嘗息者故學者當因其所發而遂明之以復其初也新者革其舊之謂也言旣自明其明德又當推以及人使之亦有以去其舊染之汚也止者必至於是而不遷之意至善則事理當然之極也言明明德新民皆當止於至善之地而不遷蓋必其有以盡夫天理之極而無一毫人欲之私也此三者大學之綱領也", "jingPunct": "大學之道，在明明德，在親民，在止於至善。", "jingKo": "대학(大學)의 도(道)는 명명덕(明明德)에 있고, 신민(新民)에 있고, 지어지선(止於至善)에 있다.", "zhuPunct": "程子曰：「親當作新。」○大學者，大人之學也。明，明之也。明德者，人之所得乎天，而虛靈不眛，以具衆理而應萬事者也。但爲氣稟所拘、人欲所蔽，則有時而昏；然其本體之明，則有未嘗息者。故學者當因其所發而遂明之，以復其初也。新者，革其舊之謂也。言旣自明其明德，又當推以及人，使之亦有以去其舊染之汚也。止者，必至於是而不遷之意。至善，則事理當然之極也。言明明德、新民，皆當止於至善之地而不遷，蓋必其有以盡夫天理之極，而無一毫人欲之私也。此三者，大學之綱領也。", "zhuKo": "정자(程子)께서 말씀하였다. “친(親)은 마땅히 신(新)으로 써야 한다.” ○대학이란 대인(大人)의 학문이다. 명(明)은 그것을 밝히는 것이다. 명덕(明德)이란 사람이 하늘에서 얻어 허령(虛靈)하고 어둡지 않으며, 뭇 이치를 갖추어 만사를 응하는 것이다. 다만 기품(氣稟)에 구속되고 인욕(人欲)에 가리어 때로 혼미해지나, 그 본체의 밝음은 일찍이 그침이 있지 않다. 그러므로 배우는 이는 마땅히 그 드러나는 바를 인하여 마침내 밝혀, 그 처음으로 돌아가야 한다. 신(新)이란 그 낡은 것을 고친다는 뜻이다. 이는 이미 스스로 그 명덕을 밝혔으면 또 마땅히 미루어 남에게 미쳐, 남으로 하여금 또한 그 낡게 물든 더러움을 제거할 수 있게 한다는 말이다. 지(止)란 반드시 여기에 이르러 옮기지 않는다는 뜻이다. 지선(至善)이란 곧 사리가 마땅히 그러해야 할 극치이다. 명명덕과 신민이 모두 마땅히 지극한 선의 자리에 멈추어 옮기지 않아야 함을 말하니, 대개 반드시 천리의 극에 다하여 한 터럭도 인욕의 사사로움이 없어야 함이다. 이 세 가지는 대학의 강령(綱領)이다."}, {"jing": "知止而后有定定而后能靜靜而后能安安而后能慮慮而后能得", "zhu": "后與後同後放此○止者所當止之地卽至善之所在也知之則志有定向靜謂心不妄動安謂所處而安慮謂處事精詳得謂得其所止", "jingPunct": "知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得。", "jingKo": "지(止)를 알면 그런 뒤에 정(定)이 있고, 정해진 뒤에 능히 정(靜)할 수 있으며, 정한 뒤에 능히 안(安)할 수 있고, 안한 뒤에 능히 려(慮)할 수 있으며, 려한 뒤에 능히 득(得)할 수 있다.", "zhuPunct": "后與後同，後放此。○止者，所當止之地，卽至善之所在也。知之，則志有定向。靜，謂心不妄動。安，謂所處而安。慮，謂處事精詳。得，謂得其所止。", "zhuKo": "후(后)는 후(後)와 같다. 뒤에도 이에 준한다. ○지(止)란 마땅히 머물 곳이니 곧 지선(至善)이 있는 곳이다. 그것을 알면 뜻에 정해진 방향이 있다. 정(靜)은 마음이 망령되이 움직이지 않음을 이른다. 안(安)은 처한 바에 편안함을 이른다. 려(慮)는 일을 처리함이 정밀하고 자세함을 이른다. 득(得)은 그 머물 곳을 얻음을 이른다."}, {"jing": "物有本末事有終始知所先後則近道矣", "zhu": "明德爲本新民爲末知止爲始能得爲終本始所先末終所後此結上文兩節之意", "jingPunct": "物有本末，事有終始。知所先後，則近道矣。", "jingKo": "사물에는 근본과 말단이 있고, 일에는 끝과 시작이 있다. 먼저 하고 뒤에 할 바를 알면 곧 도에 가깝다.", "zhuPunct": "明德爲本，新民爲末；知止爲始，能得爲終。本始所先，末終所後。此結上文兩節之意。", "zhuKo": "명덕을 근본으로 하고 신민을 말단으로 하며, 지지(知止)를 시작으로 하고 능득(能得)을 끝으로 한다. 근본과 시작은 먼저 할 바요 말단과 끝은 뒤로 할 바이다. 이것은 위 두 절의 뜻을 맺은 것이다."}, {"jing": "古之欲明明德於天下者先治其國欲治其國者先齊其家欲齊其家者先脩其身欲脩其身者先正其心欲正其心者先誠其意欲誠其意者先致其知致知在格物", "zhu": "治平聲後放此○明明德於天下者使天下之人皆有以明其明德也心者身之所主也誠實也意者心之所發也實其心之所發欲其必自慊而無自欺也致推極也知猶識也推極吾之知識欲其所知無不盡也格至也物猶事也窮至事物之理欲其極處無不到也此八者大學之條目也", "jingPunct": "古之欲明明德於天下者，先治其國；欲治其國者，先齊其家；欲齊其家者，先脩其身；欲脩其身者，先正其心；欲正其心者，先誠其意；欲誠其意者，先致其知；致知在格物。", "jingKo": "옛날 천하에 명덕을 밝히고자 한 이는 먼저 그 나라를 다스렸고, 그 나라를 다스리고자 한 이는 먼저 그 집안을 가지런히 하였고, 그 집안을 가지런히 하고자 한 이는 먼저 그 몸을 닦았고, 그 몸을 닦고자 한 이는 먼저 그 마음을 바르게 하였고, 그 마음을 바르게 하고자 한 이는 먼저 그 뜻을 정성스럽게 하였고, 그 뜻을 정성스럽게 하고자 한 이는 먼저 그 앎을 극진히 하였으니, 치지(致知)는 격물(格物)에 있다.", "zhuPunct": "治，平聲，後放此。○明明德於天下者，使天下之人皆有以明其明德也。心者，身之所主也。誠，實也。意者，心之所發也。實其心之所發，欲其必自慊而無自欺也。致，推極也。知，猶識也。推極吾之知識，欲其所知無不盡也。格，至也。物，猶事也。窮至事物之理，欲其極處無不到也。此八者，大學之條目也。", "zhuKo": "치(治)는 평성(平聲)이며 뒤에도 이에 준한다. ○천하에 명덕을 밝히는 자는 천하의 사람으로 하여금 모두 그 명덕을 밝힐 수 있게 하는 것이다. 마음이란 몸을 주재하는 바이다. 성(誠)은 실(實)함이다. 뜻이란 마음이 드러나는 바이다. 그 마음이 드러나는 바를 실하게 함은, 반드시 스스로 만족하여[自慊] 스스로 속임이 없고자 함이다. 치(致)는 미루어 극진히 함[推極]이다. 지(知)는 앎[識]과 같다. 나의 지식을 미루어 극진히 하여 그 아는 바가 다하지 않음이 없고자 한다. 격(格)은 이르는 것[至]이다. 물(物)은 일[事]과 같다. 사물의 이치를 궁구하여 지극한 곳에 이르지 않음이 없고자 한다. 이 여덟 가지는 대학의 조목(條目)이다."}, {"jing": "物格而后知至知至而后意誠意誠而后心正心正而后身脩身脩而后家齊家齊而后國治國治而后天下平", "zhu": "治去聲後放此○物格者物理之極處無不到也知至者吾心之所知無不盡也知旣盡則意可得而實矣意旣實則心可得而正矣脩身以上明明德之事也齊家以下新民之事也物格知至則知所止矣意誠以下則皆得所止之序也", "jingPunct": "物格而后知至，知至而后意誠，意誠而后心正，心正而后身脩，身脩而后家齊，家齊而后國治，國治而后天下平。", "jingKo": "물(物)이 격(格)해진 뒤에 앎이 지극해지고, 앎이 지극해진 뒤에 뜻이 정성스러워지고, 뜻이 정성스러워진 뒤에 마음이 바르게 되고, 마음이 바르게 된 뒤에 몸이 닦아지고, 몸이 닦아진 뒤에 집안이 가지런해지고, 집안이 가지런해진 뒤에 나라가 다스려지고, 나라가 다스려진 뒤에 천하가 평안해진다.", "zhuPunct": "治，去聲，後放此。○物格者，物理之極處無不到也。知至者，吾心之所知無不盡也。知旣盡，則意可得而實矣；意旣實，則心可得而正矣。脩身以上，明明德之事也；齊家以下，新民之事也。物格知至，則知所止矣；意誠以下，則皆得所止之序也。", "zhuKo": "치(治)는 거성(去聲)이며 뒤에도 이에 준한다. ○물격(物格)이란 사물의 이치의 지극한 곳에 이르지 않음이 없음이다. 지지(知至)란 내 마음이 아는 바가 다하지 않음이 없음이다. 앎이 이미 다하면 뜻은 가히 실하게 될 수 있고, 뜻이 이미 실하면 마음은 가히 바르게 될 수 있다. 수신(修身) 이상은 명명덕의 일이요, 제가(齊家) 이하는 신민의 일이다. 물격하고 지지하면 머물 곳을 알고, 의성(意誠) 이하는 모두 머물 곳을 얻는 차례이다."}, {"jing": "自天子以至於庶人壹是皆以脩身爲本", "zhu": "壹是一切也正心以上皆所以脩身也齊家以下則舉此而錯之耳", "jingPunct": "自天子以至於庶人，壹是皆以脩身爲本。", "jingKo": "천자로부터 서인에 이르기까지 한결같이 모두 수신(修身)을 근본으로 삼는다.", "zhuPunct": "壹是，一切也。正心以上，皆所以脩身也；齊家以下，則舉此而錯之耳。", "zhuKo": "일시(壹是)는 일체(一切)이다. 정심(正心) 이상은 모두 수신하는 까닭이요, 제가 이하는 곧 이것을 들어 시행할 뿐이다."}, {"jing": "其本亂而末治者否矣其所厚者薄而其所薄者厚未之有也", "zhu": "本謂身也所厚謂家也此兩節結上文兩節之意", "jingPunct": "其本亂而末治者否矣。其所厚者薄，而其所薄者厚，未之有也。", "jingKo": "그 근본이 어지러우면서 말단이 다스려지는 경우는 없다. 그 후하게 여기는 바를 박하게 하고 그 박하게 여기는 바를 후하게 하는 것은 일찍이 있지 않았다.", "zhuPunct": "本謂身也，所厚謂家也。此兩節結上文兩節之意。", "zhuKo": "본(本)은 몸을 이르고, 후(厚)하게 여기는 바는 집안을 이른다. 이 두 절은 위 두 절의 뜻을 맺은 것이다."}]}, "zhuan": [{"no": 1, "code": "傳1章", "label": "傳之首章 · 釋明明德", "tailNote": "右傳之首章釋明明德(此通下三章至止於信舊本誤在沒世不忘之下)", "tailNotePunct": "右傳之首章，釋明明德(此通下三章至止於信，舊本誤在沒世不忘之下)。", "tailNoteKo": "오른쪽 전(傳)의 첫째 장은 명명덕(明明德)을 해석하였다(이는 아래 세 장을 통하여 ‘지어신(止於信)’에 이르기까지이다. 옛 본에는 잘못되어 ‘몰세불망(沒世不忘)’ 아래에 있었다).", "segments": [{"jing": "康誥曰克明德", "zhu": "康誥周書克能也", "jingPunct": "《康誥》曰：「克明德。」", "jingKo": "《강고(康誥)》에 이르기를 “능히 덕을 밝힌다.” 하였다.", "zhuPunct": "《康誥》，《周書》。克，能也。", "zhuKo": "《강고(康誥)》는 《주서(周書)》이다. 극(克)은 능(能)함이다."}, {"jing": "大甲曰顧諟天之明命", "zhu": "大讀作泰諟古是字○大甲商書顧謂常目在之也諟猶此也或曰審也天之明命卽天之所以與我而我之所以爲德者也常目在之則無時不明矣", "jingPunct": "《大甲》曰：「顧諟天之明命。」", "jingKo": "《태갑(太甲)》에 이르기를 “하늘의 밝은 명을 돌아보고 살폈다.” 하였다.", "zhuPunct": "大，讀作泰。諟，古是字。○《大甲》，《商書》。顧，謂常目在之也。諟，猶此也，或曰審也。天之明命，卽天之所以與我，而我之所以爲德者也。常目在之，則無時不明矣。", "zhuKo": "대(大)는 태(泰)로 읽는다. 시는 옛날의 시(是)자이다. ○《태갑(太甲)》은 《상서(商書)》이다. 고(顧)는 항상 눈을 두어 거기에 둠을 이른다. 시는 이(此)와 같고, 혹은 살펴봄[審]이라 이른다. 하늘의 밝은 명(明命)이란 곧 하늘이 나에게 준 바요 내가 덕을 삼는 바이다. 항상 눈을 두고 있으면 때로 밝지 않음이 없다."}, {"jing": "帝典曰克明峻德", "zhu": "峻書作俊○帝典堯典虞書峻大也", "jingPunct": "《帝典》曰：「克明峻德。」", "jingKo": "《제전(帝典)》에 이르기를 “능히 큰 덕을 밝혔다.” 하였다.", "zhuPunct": "峻，《書》作俊。○《帝典》，〈堯典〉，《虞書》。峻，大也。", "zhuKo": "준(峻)은 《서(書)》에 준(俊)으로 되어 있다. ○《제전(帝典)》은 〈요전(堯典)〉이니 《우서(虞書)》이다. 준(峻)은 큰 것이다."}, {"jing": "皆自明也", "zhu": "結所引書皆言自明巳德之意", "jingPunct": "皆自明也。", "jingKo": "모두 스스로 밝힌 것이다.", "zhuPunct": "結所引書，皆言自明巳德之意。", "zhuKo": "인용한 책을 맺어, 모두 스스로 자기의 덕을 밝힌다는 뜻을 말하였다."}]}, {"no": 2, "code": "傳2章", "label": "傳之二章 · 釋新民", "tailNote": "右傳之二章釋新民", "tailNotePunct": "右傳之二章，釋新民。", "tailNoteKo": "오른쪽 전의 둘째 장은 신민(新民)을 해석하였다.", "segments": [{"jing": "湯之盤銘曰茍日新日日新又日新", "zhu": "盤沐浴之盤也銘名其器以自警之辭也茍誠也湯以人之洗濯其心以去惡如沐浴其身以去垢故銘其盤言誠能一日有以滌其舊染之汚而自新則當因其已新者而日日新之又日新之不可略有間斷也", "jingPunct": "湯之盤銘曰：「茍日新，日日新，又日新。」", "jingKo": "탕(湯)의 반명(盤銘)에 이르기를 “진실로 날로 새롭게 하고, 날마다 새롭게 하고, 또 날로 새롭게 하라.” 하였다.", "zhuPunct": "盤，沐浴之盤也。銘，名其器以自警之辭也。茍，誠也。湯以人之洗濯其心以去惡，如沐浴其身以去垢，故銘其盤。言誠能一日有以滌其舊染之汚而自新，則當因其已新者，而日日新之，又日新之，不可略有間斷也。", "zhuKo": "반(盤)은 목욕하는 대야이다. 명(銘)은 그 그릇에 이름을 붙여 스스로 경계하는 말이다. 구(苟)는 진실로이다. 탕은 사람이 그 마음을 씻어 악을 제거함이 몸을 목욕하여 때를 제거하는 것과 같으므로, 그 대야에 명을 새겼다. 이는 진실로 능히 하루라도 그 낡게 물든 더러움을 씻어 스스로 새롭게 할 수 있으면, 마땅히 그 이미 새로워진 것을 인하여 날로 새롭게 하고 또 날로 새롭게 하여, 조금도 사이가 끊어지게 할 수 없다는 말이다."}, {"jing": "康誥曰作新民", "zhu": "鼓之舞之之謂作言振起其自新之民也", "jingPunct": "《康誥》曰：「作新民。」", "jingKo": "《강고》에 이르기를 “백성을 새롭게 하여 일으켜라.” 하였다.", "zhuPunct": "鼓之舞之之謂作，言振起其自新之民也。", "zhuKo": "북을 울리고 춤을 추게 한다는 것이 작(作)을 이른다. 그 스스로 새롭게 하는 백성을 일으킨다는 말이다."}, {"jing": "詩曰周雖舊邦其命維新", "zhu": "詩大雅文王之篇言周國雖舊至於文王能新其德以及於民而始受天命也", "jingPunct": "《詩》曰：「周雖舊邦，其命維新。」", "jingKo": "《시(詩)》에 이르기를 “주(周)는 비록 오래된 나라이나 그 명(命)이 새롭다.” 하였다.", "zhuPunct": "《詩》〈大雅〉〈文王〉之篇。言周國雖舊，至於文王能新其德以及於民，而始受天命也。", "zhuKo": "《시》〈대아(大雅)〉의 〈문왕(文王)〉 편이다. 주나라가 비록 오래되었으나 문왕에 이르러 능히 그 덕을 새롭게 하여 백성에게까지 미치고 비로소 천명(天命)을 받았음을 말한다."}, {"jing": "是故君子無所不用其極", "zhu": "自新新民皆欲止於至善也", "jingPunct": "是故君子無所不用其極。", "jingKo": "이 때문에 군자는 그 극(極)을 쓰지 않는 곳이 없다.", "zhuPunct": "自新、新民，皆欲止於至善也。", "zhuKo": "스스로 새롭게 함과 백성을 새롭게 함이 모두 지선(至善)에 머무르고자 함이다."}]}, {"no": 3, "code": "傳3章", "label": "傳之三章 · 釋止於至善", "tailNote": "右傳之三章釋止於至善(此章內自引淇澳詩以下舊本誤在誠意章下)", "tailNotePunct": "右傳之三章，釋止於至善(此章內自引淇澳詩以下，舊本誤在誠意章下)。", "tailNoteKo": "오른쪽 전의 셋째 장은 지어지선을 해석하였다(이 장 안에서 스스로 〈기오(淇澳)〉 시를 인용한 이하가 옛 본에는 잘못되어 성의장(誠意章) 아래에 있었다).", "segments": [{"jing": "詩云邦畿千里惟民所止", "zhu": "詩商頌玄鳥之篇邦畿王者之都也止居也言物各有所當止之處也", "jingPunct": "《詩》云：「邦畿千里，惟民所止。」", "jingKo": "《시》에 이르기를 “방기(邦畿) 천 리는 백성이 머무는 바이다.” 하였다.", "zhuPunct": "《詩》〈商頌〉〈玄鳥〉之篇。邦畿，王者之都也。止，居也。言物各有所當止之處也。", "zhuKo": "《시》〈상송(商頌)〉의 〈현조(玄鳥)〉 편이다. 방기는 왕자의 도읍이다. 지(止)는 거(居)함이다. 사물이 각기 마땅히 머물 곳이 있음을 말한다."}, {"jing": "詩云緡蠻黃鳥止于丘隅子曰於止知其所止可以人而不如鳥乎", "zhu": "緡詩作緜○詩小雅緡蠻之篇緡蠻鳥聲丘隅岑蔚之處子曰以下孔子說詩之辭言人當知所當止之處也", "jingPunct": "《詩》云：「緡蠻黃鳥，止于丘隅。」子曰：「於止，知其所止，可以人而不如鳥乎？」", "jingKo": "《시》에 이르기를 “지저귀는 누런 새가 언덕 모퉁이에 머무는구나.” 하였다. 공자께서 말씀하셨다. “머무는 데에 있어 그 머물 곳을 안다. 사람으로서 어찌 새만 못할 수 있겠는가?”", "zhuPunct": "緡，《詩》作緜。○《詩》〈小雅〉〈緡蠻〉之篇。緡蠻，鳥聲。丘隅，岑蔚之處。子曰以下，孔子說詩之辭。言人當知所當止之處也。", "zhuKo": "면(緡)은 《시》에 면(綿)으로 되어 있다. ○《시》〈소아(小雅)〉의 〈면만(緡蠻)〉 편이다. 면만은 새 소리이다. 구우(丘隅)는 초목이 높고 우거진 곳이다. ‘자왈(子曰)’ 이하는 공자가 시를 설명한 말이다. 사람이 마땅히 머물 곳을 알아야 함을 말한다."}, {"jing": "詩云穆穆文王於緝熙敬止爲人君止於仁爲人臣止於敬爲人子止於孝爲人父止於慈與國人交止於信", "zhu": "於緝之於音烏○詩文王之篇穆穆深遠之意於歎美辭緝繼續也熙光明也敬止言其無不敬而安所止也引此而言聖人之止無非至善五者乃其目之大者也學者於此究其精微之藴而又推類以盡其餘則於天下之事皆有以知其所止而無疑矣", "jingPunct": "《詩》云：「穆穆文王，於緝熙敬止。」爲人君，止於仁；爲人臣，止於敬；爲人子，止於孝；爲人父，止於慈；與國人交，止於信。", "jingKo": "《시》에 이르기를 “장엄하고 공경스러운 문왕(文王)이여, 아, 밝음을 이어 공경하며 머무시도다.” 하였다. 임금이 되어서는 인(仁)에 머물고, 신하가 되어서는 경(敬)에 머물고, 자식이 되어서는 효(孝)에 머물고, 아비가 되어서는 자(慈)에 머물고, 나라 사람과 사귀어서는 신(信)에 머문다.", "zhuPunct": "於緝之於，音烏。○《詩》〈文王〉之篇。穆穆，深遠之意。於，歎美辭。緝，繼續也。熙，光明也。敬止，言其無不敬而安所止也。引此而言聖人之止，無非至善；五者乃其目之大者也。學者於此究其精微之藴，而又推類以盡其餘，則於天下之事皆有以知其所止而無疑矣。", "zhuKo": "‘어집(於緝)’의 어(於)는 음이 오(烏)이다. ○《시》〈문왕(文王)〉 편이다. 목목(穆穆)은 깊고 먼 뜻이다. 어(於)는 탄미(歎美)하는 말이다. 집(緝)은 계속함이요, 희(熙)는 광명함이다. 경지(敬止)는 그 공경하지 않음이 없어 머물 곳에 편안함을 말한다. 이것을 인용하여 성인의 머무름이 지선이 아님이 없음을 말하니, 다섯 가지는 곧 그 조목의 큰 것이다. 배우는 이가 이에 그 정미(精微)하고 깊이 쌓인 것을 궁구하고, 또 미루어 그 나머지를 다하면, 천하의 일에 모두 그 머물 곳을 알아 의심이 없을 것이다."}, {"jing": "詩云瞻彼淇澳菉竹猗猗有斐君子如切如磋如琢如磨瑟兮僩兮赫兮喧兮有斐君子終不可諠兮如切如磋者道學也如琢如磨者自脩也瑟兮僩兮者恂慄也赫兮喧兮者威儀也有斐君子終不可諠兮者道盛德至善民之不能忘也", "zhu": "澳於六反菉詩作綠猗叶韻音阿僩下版反喧詩作咺諠詩作諼並況晚反恂鄭氏讀作峻○詩衞風淇澳之篇淇水名澳隈也猗猗美盛貌興也斐文貌切以刀鋸琢以椎鑿皆裁物使成形質也磋以鑢鐋磨以沙石皆治物使其滑澤也治骨角者旣切而復磋之治玉石者旣琢而復磨之皆言其治之有緒而益致其精也瑟嚴密之貌僩武毅之貌赫喧宣著盛大之貌諠忘也道言也學謂講習討論之事自脩者省察克治之功恂慄戰懼也威可畏也儀可象也引詩而釋之以明明明德者之止於至善道學自脩言其所以得之之由恂慄威儀言其德容表裏之盛卒乃指其實而歎美之也", "jingPunct": "《詩》云：「瞻彼淇澳，菉竹猗猗。有斐君子，如切如磋，如琢如磨。瑟兮僩兮，赫兮喧兮。有斐君子，終不可諠兮。」如切如磋者，道學也；如琢如磨者，自脩也；瑟兮僩兮者，恂慄也；赫兮喧兮者，威儀也；有斐君子終不可諠兮者，道盛德至善，民之不能忘也。", "jingKo": "《시》에 이르기를 “저 기수(淇水)의 굽이를 보라. 푸른 대나무가 무성하도다. 문채로운 군자가 자르고 갈며 쪼고 갈도다. 엄숙하고 굳세며 환하고 훤하도다. 문채로운 군자는 마침내 잊을 수 없도다.” 하였다. ‘자르고 갈음’은 학문을 말함이요, ‘쪼고 갊’은 스스로 닦음이요, ‘엄숙하고 굳셈’은 순률(恂慄)이요, ‘환하고 훤함’은 위의(威儀)요, ‘문채로운 군자는 마침내 잊을 수 없음’은 성대한 덕과 지극한 선을 말하여 백성이 능히 잊을 수 없다는 것이다.", "zhuPunct": "澳，於六反。菉，《詩》作綠。猗，叶韻音阿。僩，下版反。喧，《詩》作咺。諠，《詩》作諼。並，況晚反。恂，鄭氏讀作峻。○《詩》〈衞風〉〈淇澳〉之篇。淇，水名。澳，隈也。猗猗，美盛貌，興也。斐，文貌。切，以刀鋸；琢，以椎鑿：皆裁物使成形質也。磋，以鑢鐋；磨，以沙石：皆治物使其滑澤也。治骨角者，旣切而復磋之；治玉石者，旣琢而復磨之：皆言其治之有緒，而益致其精也。瑟，嚴密之貌。僩，武毅之貌。赫喧，宣著盛大之貌。諠，忘也。道，言也。學，謂講習討論之事。自脩者，省察克治之功。恂慄，戰懼也。威，可畏也；儀，可象也。引詩而釋之，以明明明德者之止於至善。道學、自脩，言其所以得之之由；恂慄、威儀，言其德容表裏之盛。卒乃指其實而歎美之也。", "zhuKo": "오(澳)는 ‘어육(於六) 반’이다. 녹(菉)은 《시》에 록(綠)으로 되어 있다. 의는 운을 맞추어 음이 아(阿)이다. 한은 ‘하판(下版) 반’이다. 훤(喧)은 《시》에 훤으로 되어 있다. 원은 《시》에 다른 자형으로 되어 있다. 아울러 ‘황완(況晩) 반’이다. 순(恂)은 정씨(鄭氏)가 준(峻)으로 읽는다. ○《시》〈위풍(衞風)〉의 〈기오(淇澳)〉 편이다. 기(淇)는 물 이름이다. 오(澳)는 물굽이이다. 의의는 아름답고 무성한 모양이니 흥(興)이다. 비(斐)는 문채(文采)의 모양이다. 절(切)은 칼과 톱으로, 탁(琢)은 쇠망치와 끌로 하는 것이니, 모두 사물을 마름질하여 형질(形質)을 이루게 하는 것이다. 차(磋)는 대패로, 마(磨)는 모래와 돌로 하는 것이니, 모두 사물을 다스려 매끄럽고 윤택하게 하는 것이다. 뼈와 뿔을 다스리는 자는 이미 썰고 다시 갈며, 옥과 돌을 다스리는 자는 이미 쪼고 다시 가는 것은, 모두 그 다스림에 실마리가 있어 더욱 그 정밀함을 이룸을 말한다. 슬(瑟)은 엄밀(嚴密)한 모양이요, 한은 무의(武毅)한 모양이요, 혁훤(赫喧)은 드러나고 성대한 모양이다. 원은 잊음이다. 도(道)는 말함이다. 학(學)은 강습(講習)하고 토론(討論)하는 일을 이른다. 자수(自修)란 성찰(省察)하고 극치(克治)하는 공이다. 순률은 두려워 떠는 것이다. 위(威)는 두려워할 만하고, 의(儀)는 본받을 만하다. 시를 인용하여 풀어, 명명덕하는 자가 지선에 머무름을 밝혔다. 도학과 자수는 그 얻은 까닭을 말하고, 순률과 위의는 그 덕과 몸가짐의 안팎이 성대함을 말하며, 마침내는 그 실상을 가리켜 탄미한 것이다."}, {"jing": "詩云於戲前王不忘君子賢其賢而親其親小人樂其樂而利其利此以沒世不忘也", "zhu": "於戲音嗚呼樂音洛○詩周頌烈文之篇於戲歎辭前王謂文武也君子謂其後賢後王小人謂後民也此言前王所以新民者止於至善能使天下後世無一物不得其所所以旣沒世而人思慕之愈久而不忘也此兩節咏歎淫泆其味深長當熟玩之", "jingPunct": "《詩》云：「於戲，前王不忘。」君子賢其賢而親其親，小人樂其樂而利其利，此以沒世不忘也。", "jingKo": "《시》에 이르기를 “아, 전왕(前王)을 잊지 못하겠도다.” 하였다. 군자는 그 어진 이를 어질게 여기고 그 친한 이를 친하게 여기며, 소인은 그 즐거움을 즐거워하고 그 이로움을 이롭게 여기니, 이 때문에 세상을 떠난 뒤에도 잊지 못하는 것이다.", "zhuPunct": "於戲，音嗚呼。樂，音洛。○《詩》〈周頌〉〈烈文〉之篇。於戲，歎辭。前王，謂文武也。君子，謂其後賢後王；小人，謂後民也。此言前王所以新民者止於至善，能使天下後世無一物不得其所，所以旣沒世而人思慕之愈久而不忘也。此兩節咏歎淫泆，其味深長，當熟玩之。", "zhuKo": "‘어희’는 음이 ‘오호(嗚呼)’이다. 낙(樂)은 음이 락(洛)이다. ○《시》〈주송(周頌)〉의 〈열문(烈文)〉 편이다. 어희는 탄식하는 말이다. 전왕은 문왕과 무왕을 이른다. 군자는 그 뒤의 현자와 뒤의 임금을 이르고, 소인은 뒤의 백성을 이른다. 이는 전왕이 신민한 바가 지선에 머물러 능히 천하 후세에 한 사물도 그 처소를 얻지 못함이 없게 하였음을 말하니, 이미 세상을 떠난 뒤에도 사람이 사모함이 더욱 오래되어 잊지 않는 까닭이다. 이 두 절은 읊조리고 탄식하여 넘쳐흘러 그 맛이 깊고 길니, 마땅히 익숙히 완미(玩味)해야 한다."}]}, {"no": 4, "code": "傳4章", "label": "傳之四章 · 釋本末", "tailNote": "右傳之四章釋本末(此章舊本誤在止於信下)", "tailNotePunct": "右傳之四章，釋本末(此章舊本誤在止於信下)。", "tailNoteKo": "오른쪽 전의 넷째 장은 본말(本末)을 해석하였다(이 장은 옛 본에 잘못되어 ‘지어신(止於信)’ 아래에 있었다).", "segments": [{"jing": "子曰聽訟吾猶人也必也使無訟乎無情者不得盡其辭大畏民志此謂知本", "zhu": "猶人不異於人也情實也引夫子之言而言聖人能使無實之人不敢盡其虛誕之辭蓋我之明德旣明自然有以畏服民之心志故訟不待聽而自無也觀於此言可以知本末之先後矣", "jingPunct": "子曰：「聽訟，吾猶人也。必也使無訟乎！無情者不得盡其辭，大畏民志。此謂知本。」", "jingKo": "공자께서 말씀하셨다. “송사(訟事)를 듣기는 나는 남과 다름이 없다. 반드시 송사가 없게 하려는 것이다. 정(情)이 없는 자로 하여금 그 말을 다하지 못하게 하고, 크게 백성의 뜻을 두려워하게 하니, 이것을 근본을 안다고 이른다.”", "zhuPunct": "猶人，不異於人也。情，實也。引夫子之言，而言聖人能使無實之人不敢盡其虛誕之辭。蓋我之明德旣明，自然有以畏服民之心志，故訟不待聽而自無也。觀於此言，可以知本末之先後矣。", "zhuKo": "유인(猶人)은 남과 다르지 않음이다. 정(情)은 실(實)함이다. 부자의 말을 인용하여, 성인이 능히 실이 없는 사람으로 하여금 감히 그 허탄(虛誕)한 말을 다하지 못하게 함을 말한다. 대개 나의 명덕이 이미 밝으면 절로 백성의 마음을 위복(畏服)하게 하는 바가 있어, 송사가 듣기를 기다리지 않고 절로 없어진다. 이 말을 보면 가히 본말의 선후를 알 수 있다."}]}, {"no": 5, "code": "傳5章", "label": "傳之五章 · 釋格物致知(補傳)", "tailNote": "右傳之五章蓋釋格物致知之義而今亡矣(此章舊本通下章誤在經文之下)間嘗竊取程子之意以補之曰所謂致知在格物者言欲致吾之知在卽物而窮其理也蓋人心之靈莫不有知而天下之物莫不有理惟於理有未窮故其知有不盡也是以大學始敎必使學者卽凡天下之物莫不因其巳知之理而益窮之以求至乎其極至於用力之久而一旦豁然貫通焉則衆物之表裏精粗無不到而吾心之全體大用無不明矣此謂物格此謂知之至也", "tailNotePunct": "右傳之五章，蓋釋格物致知之義，而今亡矣(此章舊本通下章，誤在經文之下)。間嘗竊取程子之意以補之曰：所謂致知在格物者，言欲致吾之知，在卽物而窮其理也。蓋人心之靈莫不有知，而天下之物莫不有理，惟於理有未窮，故其知有不盡也。是以大學始敎，必使學者卽凡天下之物，莫不因其巳知之理而益窮之，以求至乎其極。至於用力之久，而一旦豁然貫通焉，則衆物之表裏精粗無不到，而吾心之全體大用無不明矣。此謂物格，此謂知之至也。", "tailNoteKo": "오른쪽 전의 다섯째 장은 대개 격물치지(格物致知)의 뜻을 해석한 것이었으나 이제 없어졌다(이 장은 옛 본에 아래 장과 통하여 잘못되어 경문 아래에 있었다). 일찍이 사사로이 정자의 뜻을 취하여 보충하여 이르기를: “이른바 ‘치지(致知)는 격물(格物)에 있다’는 것은, 나의 앎을 극진히 하고자 함이 사물에 나아가 그 이치를 궁구함에 있다는 말이다. 대개 사람 마음의 영(靈)은 지각이 있지 않음이 없고 천하의 사물은 이치가 있지 않음이 없으나, 오직 이치를 궁구하지 못한 데가 있으므로 그 앎이 다하지 못한 데가 있다. 이 때문에 대학의 처음 가르침에 반드시 배우는 이로 하여금 천하의 모든 사물에 나아가 그 이미 아는 이치를 인하여 더욱 궁구하여 그 극에 이르기를 구하게 한다. 그리하여 힘쓴 지 오래되어 하루아침에 활연히 관통하면, 뭇 사물의 겉과 속, 정(精)하고 추(粗)함이 이르지 않음이 없고, 내 마음의 전체와 큰 쓰임이 밝지 않음이 없을 것이다. 이것을 물격(物格)이라 이르고, 이것을 앎이 지극함이라 이른다.”", "segments": [{"jing": "此謂知本", "zhu": "程子曰衍文也", "jingPunct": "此謂知本。", "jingKo": "이것을 근본을 안다고 이른다.", "zhuPunct": "程子曰：「衍文也。」", "zhuKo": "정자께서 말씀하셨다. “연문(衍文)이다.”"}, {"jing": "此謂知之至也", "zhu": "此句之上別有闕文此特其結語耳", "jingPunct": "此謂知之至也。", "jingKo": "이것을 앎이 지극하다고 이른다.", "zhuPunct": "此句之上，別有闕文。此特其結語耳。", "zhuKo": "이 구절 위에는 따로 궐문(闕文)이 있다. 이는 다만 그 결어(結語)일 뿐이다."}]}, {"no": 6, "code": "傳6章", "label": "傳之六章 · 釋誠意", "tailNote": "右傳之六章釋誠意(經曰欲誠其意先致其知又曰知至而后意誠蓋心體之明有所未盡則其所發必有不能實用其力而茍焉以自欺者然或已明而不謹乎此則其所明又非巳有而無以爲進德之基故此章之指必承上章而通考之然後有以見其用力之始終其序不可亂而功不可闕如此云)", "tailNotePunct": "右傳之六章，釋誠意。(經曰：「欲誠其意，先致其知。」又曰：「知至而后意誠。」蓋心體之明有所未盡，則其所發必有不能實用其力，而茍焉以自欺者。然或已明而不謹乎此，則其所明又非巳有，而無以爲進德之基。故此章之指，必承上章而通考之，然後有以見其用力之始終，其序不可亂，而功不可闕如此云。)", "tailNoteKo": "오른쪽은 전(傳)의 여섯째 장으로, 성의(誠意)를 해석하였다. (경(經)에 이르기를 「그 뜻을 성실하게 하려면 먼저 그 앎을 지극히 하라.」 하였고, 또 이르기를 「앎이 지극한 연후에 뜻이 성실해진다.」 하였다. 대개 마음 본체의 밝음이 다하지 못한 바가 있으면 그 발하는 바에 반드시 그 힘을 실제로 쓰지 못하여 구차하게 스스로를 속이는 자가 있게 된다. 그러나 혹 이미 밝으면서도 이에 삼가지 않으면 그 밝은 바가 또 이미 자기에게 있는 것이 아니어서 덕에 나아가는 터전을 삼을 수 없다. 그러므로 이 장의 뜻은 반드시 위 장을 이어 통틀어 살핀 뒤에야 그 힘쓰는 바의 처음과 끝을 볼 수 있어, 그 순서는 어지러울 수 없고 그 공은 빠뜨릴 수 없음이 이와 같다고 한 것이다.)", "segments": [{"jing": "所謂誠其意者毋自欺也如惡惡臭如好好色此之謂自謙故君子必愼其獨也", "jingPunct": "所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。故君子必愼其獨也。", "jingKo": "이른바 그 뜻을 성실하게 함[誠意]이라는 것은 스스로를 속이지 않는 것이다. 마치 악취를 미워하듯 하고, 마치 아름다운 빛깔을 좋아하듯 하여, 이를 일러 스스로 만족함[自謙]이라 한다. 그러므로 군자는 반드시 그 홀로인 것[獨]을 삼간다.", "zhu": "惡好上字皆去聲謙讀爲慊苦劫反○誠其意者自脩之首也毋者禁止之辭自欺云者知爲善以去惡而心之所發有未實也謙快也足也獨者人所不知而已所獨知之地也言欲自脩者知爲善以去其惡則當實用其力而禁止其自欺使其惡惡則如惡惡臭好善則如好好色皆務決去而求必得之以自快足於己不可徒茍且以徇外而爲人也然其實與不實蓋有他人所不及知而巳獨知之者故必謹之於此以審其幾焉", "zhuPunct": "惡、好上字，皆去聲；謙讀爲慊，苦劫反。○誠其意者，自脩之首也。毋者，禁止之辭。自欺云者，知爲善以去惡，而心之所發有未實也。謙，快也，足也。獨者，人所不知，而已所獨知之地也。言欲自脩者，知爲善以去其惡，則當實用其力，而禁止其自欺。使其惡惡則如惡惡臭，好善則如好好色，皆務決去，而求必得之，以自快足於己，不可徒茍且以徇外而爲人也。然其實與不實，蓋有他人所不及知，而巳獨知之者，故必謹之於此，以審其幾焉。", "zhuKo": "악(惡)·호(好)의 윗글자는 모두 거성(去聲)이고, 염(謙)은 간(慊)으로 읽으며 고겁반(苦劫反)이다. ○뜻을 성실하게 한다[誠意]는 것은 자기 닦음[自脩]의 으뜸이다. 무(毋)는 금지하는 말이다. 스스로 속인다는 것은, 선을 행하여 악을 없앨 줄 알면서도 마음이 발(發)하는 바에 아직 실(實)하지 못함이 있다는 것이다. 염(謙)은 쾌(快)함이요 족(足)함이다. 독(獨)은 남이 알지 못하고 자기만 홀로 아는 곳이다. 자기 닦음을 하고자 하는 이는 선을 행하여 그 악을 없앰을 알아서 마땅히 그 힘을 실제로 써야 하고, 스스로 속임을 금지하여 그 악을 미워함이 마치 악취를 미워하듯 하고 선을 좋아함이 마치 아름다운 빛깔을 좋아하듯 하여, 다 힘써 결단하여 없애고 반드시 얻기를 구하여 스스로 자기에게서 쾌하고 족하게 할 것이요, 한갓 구차하게 밖을 좇아 남에게 보이는 사람이 되어서는 안 된다는 말이다. 그러나 그 실함과 실하지 못함은 대개 다른 사람이 미칠 줄 알지 못하고 자기만 홀로 아는 것이 있으므로, 반드시 이에 조심하여 그 기미(幾)를 살피어야 하는 것이다."}, {"jing": "小人間居爲不善無所不至見君子而后厭然揜其不善而著其善人之視已如見其肺肝然則何益矣此謂誠於中形於外故君子必愼其獨也", "jingPunct": "小人間居爲不善，無所不至，見君子而后厭然，揜其不善，而著其善。人之視已，如見其肺肝然，則何益矣？此謂誠於中，形於外。故君子必愼其獨也。", "jingKo": "소인(小人)이 한가로이 홀로 있을 때 선하지 못한 짓을 하여 이르지 않는 곳이 없고, 군자를 보면 그런 뒤에 엄연(厭然)히 그 선하지 못한 것을 가리어 그 선한 것을 드러내 보인다. 그러나 남이 자기를 보는 것이 마치 그 폐와 간을 보는 듯하니, 곧 무슨 이로움이 있겠는가? 이를 일러 가운데에 성실하면 밖에 드러난다고 한다. 그러므로 군자는 반드시 그 홀로인 것을 삼간다.", "zhu": "間音閑厭鄭氏讀作黶○間居獨處也厭然消沮閉藏之貌此言小人陰爲不善而陽欲揜之則是非不知善之當爲與惡之當去也但不能實用其力以至此耳然欲揜其惡而卒不可揜欲詐爲善而卒不可詐則亦何益之有哉此君子所以重以爲戒而必謹其獨也", "zhuPunct": "間，音閑；厭，鄭氏讀作黶。○間居，獨處也。厭然，消沮閉藏之貌。此言小人陰爲不善，而陽欲揜之，則是非不知善之當爲，與惡之當去也，但不能實用其力，以至此耳。然欲揜其惡，而卒不可揜；欲詐爲善，而卒不可詐，則亦何益之有哉？此君子所以重以爲戒，而必謹其獨也。", "zhuKo": "한(間)은 음이 한(閑)이고, 염(厭)은 정씨(鄭氏)가 염으로 읽었다. ○한거(間居)는 홀로 처하는 것이다. 엄연(厭然)은 소침하고 감추어 감추는 모양이다. 이는 소인이 은밀히 불선을 행하면서 겉으로는 그것을 가리고자 함을 말하니, 그렇다면 옳고 그름을 알아 선이 마땅히 해야 함과 악이 마땅히 없애야 함을 모르는 것이 아니다. 다만 그 힘을 실제로 쓰지 못하여 이에 이른 것일 뿐이다. 그러나 그 악을 가리고자 하나 마침내 가릴 수 없고, 선을 속여 행하고자 하나 마침내 속일 수 없으니, 또 무슨 이로움이 있겠는가? 이것이 군자가 거듭 이로써 경계를 삼고 반드시 그 홀로인 것을 삼가는 까닭이다."}, {"jing": "曾子曰十目所視十手所指其嚴乎", "jingPunct": "曾子曰：「十目所視，十手所指，其嚴乎！」", "jingKo": "증자(曾子)가 말하였다. 「열 개의 눈이 보는 바요, 열 개의 손이 가리키는 바이니, 그 엄함이여!」", "zhu": "引此以明上文之意言雖幽獨之中而其善惡之不可揜如此可畏之甚也", "zhuPunct": "引此以明上文之意。言雖幽獨之中，而其善惡之不可揜如此，可畏之甚也。", "zhuKo": "이것을 끌어다 위 글의 뜻을 밝혔다. 비록 그윽하고 홀로인 가운데라도 그 선악을 가릴 수 없음이 이와 같으니, 두려움이 심함을 말한 것이다."}, {"jing": "富潤屋德潤身心廣體胖故君子必誠其意", "jingPunct": "富潤屋，德潤身，心廣體胖，故君子必誠其意。", "jingKo": "부(富)는 집을 윤택하게 하고 덕(德)은 몸을 윤택하게 하며, 마음이 넓어지고 몸이 편안해지니, 그러므로 군자는 반드시 그 뜻을 성실하게 한다.", "zhu": "胖步丹反○胖安舒也言富則能潤屋矣德則能潤身矣故心無愧怍則廣大寬平而體常舒泰德之潤身者然也蓋善之實於中而形於外者如此故又言此以結之", "zhuPunct": "胖，步丹反。○胖，安舒也。言富則能潤屋矣，德則能潤身矣。故心無愧怍，則廣大寬平，而體常舒泰，德之潤身者然也。蓋善之實於中而形於外者如此，故又言此以結之。", "zhuKo": "반은 보단반(步丹反)이다. ○반은 안서(安舒)함이다. 부하면 능히 집을 윤택하게 하고, 덕이면 능히 몸을 윤택하게 한다는 말이다. 그러므로 마음에 부끄러워함[愧]이 없으면 광대하고 관평(寬平)하여 몸이 항상 서태(舒泰)하니, 덕이 몸을 윤택하게 하는 것이 그런 것이다. 대개 선이 가운데에 실하고 밖에 드러남이 이와 같으므로, 또 이를 말하여 맺은 것이다."}]}, {"no": 7, "code": "傳7章", "label": "傳之七章 · 釋正心脩身", "tailNote": "右傳之七章釋正心脩身(此亦承上章以起下章蓋意誠則眞無惡而實有善矣所以能存是心以檢其身然或但知誠意而不能密察此心之存否則又無以直內而脩身也○自此以下並以舊文爲正)", "tailNotePunct": "右傳之七章，釋正心脩身。(此亦承上章以起下章。蓋意誠則眞無惡而實有善矣，所以能存是心以檢其身。然或但知誠意而不能密察此心之存否，則又無以直內而脩身也。○自此以下，並以舊文爲正。)", "tailNoteKo": "오른쪽은 전(傳)의 일곱째 장으로, 정심(正心)과 수신(脩身)을 해석하였다. (이는 또한 위 장을 이어 아래 장을 일으킨 것이다. 대개 뜻이 성실하면 참으로 악이 없고 실제로 선이 있으니, 이 마음을 보존하여 그 몸을 단속할 수 있는 까닭이다. 그러나 혹 뜻을 성실히 함만 알고 이 마음의 보존 여부를 은밀히 살피지 못하면, 또 안[內]을 곧게 하여 몸을 닦을 수 없다. ○이로부터 아래는 모두 옛 본문[舊文]을 바른 것으로 삼는다.)", "segments": [{"jing": "所謂脩身在正其心者身有所忿懥則不得其正有所恐懼則不得其正有所好樂則不得其正有所憂患則不得其正", "jingPunct": "所謂脩身在正其心者，身有所忿懥，則不得其正；有所恐懼，則不得其正；有所好樂，則不得其正；有所憂患，則不得其正。", "jingKo": "이른바 몸을 닦음[脩身]은 그 마음을 바르게 함[正心]에 있다는 것은, 몸에 분질하는 바가 있으면 그 바름을 얻지 못하고, 두려워하는 바가 있으면 그 바름을 얻지 못하며, 좋아하고 즐기는 바가 있으면 그 바름을 얻지 못하고, 근심하고 걱정하는 바가 있으면 그 바름을 얻지 못한다는 것이다.", "zhu": "程子曰身有之身當作心忿弗粉反懥敕值反好樂並去聲○忿懥怒也蓋是四者皆心之用而人所不能無者然一有之而不能察則欲動情勝而其用之所行或不能不失其正矣", "zhuPunct": "程子曰：「身有之身，當作心。」忿，弗粉反；懥，敕值反；好、樂，並去聲。○忿懥，怒也。蓋是四者，皆心之用，而人所不能無者。然一有之而不能察，則欲動情勝，而其用之所行，或不能不失其正矣。", "zhuKo": "정자(程子)께서 말하였다. 「身有之의 身은 마땅히 心으로 써야 한다.」 분(忿)은 불분반(弗粉反)이고, 질은 칙치반이며, 호(好)와 락(樂)은 모두 거성(去聲)이다. ○분질은 노(怒)함이다. 대개 이 네 가지는 모두 마음의 작용이요 사람에게 없을 수 없는 것이다. 그러나 한번 그것이 있으면서 살피지 못하면 욕(欲)이 움직이고 정(情)이 이겨서 그 작용이 행하여지는 곳이 혹 그 바름을 잃지 않을 수 없다."}, {"jing": "心不在焉視而不見聽而不聞食而不知其味", "jingPunct": "心不在焉，視而不見，聽而不聞，食而不知其味。", "jingKo": "마음이 그곳에 있지 않으면 보아도 보이지 않고, 들어도 들리지 않으며, 먹어도 그 맛을 알지 못한다.", "zhu": "心有不存則無以檢其身是以君子必察乎此而敬以直之然後此心常存而身無不脩也", "zhuPunct": "心有不存，則無以檢其身。是以君子必察乎此，而敬以直之，然後此心常存，而身無不脩也。", "zhuKo": "마음에 보존되지 않은 것이 있으면 그 몸을 단속할 수 없다. 이 때문에 군자는 반드시 이에 살피어 경(敬)으로써 그것을 곧게 하니, 그런 뒤에 이 마음이 항상 보존되어 몸이 닦이지 않음이 없다."}, {"jing": "此謂脩身在正其心", "jingPunct": "此謂脩身在正其心。", "jingKo": "이를 일러 몸을 닦는 것은 그 마음을 바르게 함에 있다고 한다.", "zhu": "", "zhuPunct": "", "zhuKo": ""}]}, {"no": 8, "code": "傳8章", "label": "傳之八章 · 釋脩身齊家", "tailNote": "右傳之八章釋脩身齊家", "tailNotePunct": "右傳之八章，釋脩身齊家。", "tailNoteKo": "오른쪽은 전(傳)의 여덟째 장으로, 수신(脩身)과 제가(齊家)를 해석하였다.", "segments": [{"jing": "所謂齊其家在脩其身者人之其所親愛而辟焉之其所賤惡而辟焉之其所畏敬而辟焉之其所哀矜而辟焉之其所敖惰而辟焉故好而知其惡惡而知其羙者天下鮮矣", "jingPunct": "所謂齊其家在脩其身者，人之其所親愛而辟焉，之其所賤惡而辟焉，之其所畏敬而辟焉，之其所哀矜而辟焉，之其所敖惰而辟焉。故好而知其惡，惡而知其羙者，天下鮮矣。", "jingKo": "이른바 그 집을 가지런히 함[齊家]은 그 몸을 닦음에 있다는 것은, 사람이 그 친애하는 바에 치우치고, 그 천오(賤惡)하는 바에 치우치고, 그 외경(畏敬)하는 바에 치우치고, 그 애긍(哀矜)하는 바에 치우치고, 그 오타(敖惰)하는 바에 치우치기 때문이다. 그러므로 좋아하면서도 그 악함을 알고, 미워하면서도 그 아름다움을 아는 이는 천하에 드물다.", "zhu": "辟讀爲僻惡而之惡敖好並去聲鮮上聲○人謂衆人之猶於也辟猶偏也五者在人本有當然之則然常人之情惟其所向而不加察焉則必陷於一偏而身不脩矣", "zhuPunct": "辟，讀爲僻；惡而之惡、敖、好，並去聲；鮮，上聲。○人，謂衆人。之，猶於也。辟，猶偏也。五者在人，本有當然之則。然常人之情，惟其所向而不加察焉，則必陷於一偏，而身不脩矣。", "zhuKo": "‘벽’은 벽(僻)으로 읽는다. 악(惡) 가운데 ‘之其所惡’의 악(惡)과 오(敖)·호(好)는 모두 거성(去聲)이고, 선(鮮)은 상성(上聲)이다. ○인(人)은 여러 사람[衆人]을 이른다. 지(之)는 어(於)와 같다. 벽은 치우침[偏]과 같다. 다섯 가지는 사람에게 본래 마땅히 그러해야 할 법칙이 있다. 그러나 보통 사람의 정은 오직 그 향하는 바에 따라 살피지 않으면 반드시 한쪽으로 치우침에 빠져 몸이 닦이지 않는다."}, {"jing": "故諺有之曰人莫知其子之惡莫知其苗之碩", "jingPunct": "故諺有之曰：「人莫知其子之惡，莫知其苗之碩。」", "jingKo": "그러므로 속담에 이르기를 「사람은 그 자식의 악함을 알지 못하고, 그 묘(苗)의 큼을 알지 못한다.」 하였다.", "zhu": "諺音彦碩叶韻時若反○諺俗語也溺愛者不明貪得者無厭是則偏之爲害而家之所以不齊也", "zhuPunct": "諺，音彦；碩，叶韻時若反。○諺，俗語也。溺愛者不明，貪得者無厭，是則偏之爲害，而家之所以不齊也。", "zhuKo": "언(諺)은 음이 언(彦)이고, 석(碩)은 운에 맞추어 시약반(時若反)으로 읽는다. ○언(諺)은 속어이다. 지나치게 사랑하는 이는 밝지 못하고, 얻기를 탐하는 이는 염(厭)함이 없으니, 이는 곧 치우침의 해로움이요 집이 가지런히 되지 않는 까닭이다."}, {"jing": "此謂身不脩不可以齊其家", "jingPunct": "此謂身不脩不可以齊其家。", "jingKo": "이를 일러 몸이 닦이지 않으면 그 집을 가지런히 할 수 없다고 한다.", "zhu": "", "zhuPunct": "", "zhuKo": ""}]}, {"no": 9, "code": "傳9章", "label": "傳之九章 · 釋齊家治國", "tailNote": "右傳之九章釋齊家治國", "tailNotePunct": "右傳之九章，釋齊家治國。", "tailNoteKo": "오른쪽은 전(傳)의 아홉째 장으로, 제가(齊家)와 치국(治國)을 해석하였다.", "segments": [{"jing": "所謂治國必先齊其家者其家不可敎而能敎人者無之故君子不出家而成敎於國孝者所以事君也弟者所以事長也慈者所以使衆也", "jingPunct": "所謂治國必先齊其家者，其家不可敎而能敎人者無之。故君子不出家而成敎於國。孝者，所以事君也；弟者，所以事長也；慈者，所以使衆也。", "jingKo": "이른바 나라를 다스림[治國]은 반드시 먼저 그 집을 가지런히 함[齊家]에 있다는 것은, 그 집이 가르칠 수 없으면서 능히 남을 가르치는 이는 없다는 것이다. 그러므로 군자는 집을 나가지 않고도 나라에 교(敎)를 이룬다. 효(孝)는 임금을 섬기는 까닭이요, 제(弟)는 어른을 섬기는 까닭이요, 자(慈)는 뭇사람을 부리는 까닭이다.", "zhu": "弟去聲長上聲○身脩則家可敎矣孝弟慈所以脩身而敎於家者也然而國之所以事君事長使衆之道不外乎此此所以家齊於上而敎成於下也", "zhuPunct": "弟，去聲；長，上聲。○身脩則家可敎矣。孝、弟、慈，所以脩身而敎於家者也。然而國之所以事君、事長、使衆之道，不外乎此。此所以家齊於上而敎成於下也。", "zhuKo": "제(弟)는 거성이고, 장(長)은 상성이다. ○몸이 닦이면 집은 가르칠 수 있다. 효(孝)·제(弟)·자(慈)는 몸을 닦아 집에서 가르치는 까닭이다. 그러나 나라에서 임금을 섬기고 어른을 섬기며 뭇사람을 부리는 도가 이 밖에 있지 않다. 이것이 위에서 집이 가지런하여 아래에서 교가 이루어지는 까닭이다."}, {"jing": "康誥曰如保赤子心誠求之雖不中不遠矣未有學養子而后嫁者也", "jingPunct": "《康誥》曰：「如保赤子。」心誠求之，雖不中，不遠矣。未有學養子而后嫁者也。", "jingKo": "《강고(康誥)》에 이르기를 「어린아이를 보호하듯 하라.」 하였다. 마음으로 진실로 구하면 비록 맞히지 못하더라도 멀지 않다. 자식 기르기를 배운 뒤에 시집가는 이는 있지 않다.", "zhu": "中去聲○此引書而釋之又明立敎之本不假强爲在識其端而推廣之耳", "zhuPunct": "中，去聲。○此引書而釋之，又明立敎之本，不假强爲，在識其端而推廣之耳。", "zhuKo": "중(中)은 거성이다. ○이는 책을 끌어다 풀었으니, 또 교를 세우는 근본은 억지로 힘씀을 빌리지 않고 그 단서[端]를 알아 넓혀 미루는 데 있을 뿐임을 밝혔다."}, {"jing": "一家仁一國興仁一家讓一國興讓一人貪戾一國作亂其機如此此謂一言僨事一人定國", "jingPunct": "一家仁，一國興仁；一家讓，一國興讓；一人貪戾，一國作亂。其機如此。此謂一言僨事，一人定國。", "jingKo": "한 집이 인하면 한 나라가 인을 일으키고, 한 집이 사양하면 한 나라가 사양을 일으키며, 한 사람이 탐하고 패역하면 한 나라가 난을 일으킨다. 그 기틀이 이와 같다. 이를 일러 한마디 말이 일을 그르치고 한 사람이 나라를 정한다고 한다.", "zhu": "僨音奮○一人謂君也機發動所由也僨覆敗也此言敎成於國之效", "zhuPunct": "僨，音奮。○一人，謂君也。機，發動所由也。僨，覆敗也。此言敎成於國之效。", "zhuKo": "‘분’은 음이 분(奮)이다. ○일인(一人)은 임금을 이른다. 기(機)는 발동(發動)이 말미암는 바이다. 분은 뒤집어 패함[覆敗]이다. 이는 교가 나라에 이루어지는 효험을 말하였다."}, {"jing": "堯舜帥天下以仁而民從之桀紂帥天下以暴而民從之其所令反其所好而民不從是故君子有諸巳而后求諸人無諸巳而后非諸人所藏乎身不恕而能喻諸人者未之有也", "jingPunct": "堯舜帥天下以仁，而民從之；桀紂帥天下以暴，而民從之。其所令反其所好，而民不從。是故君子有諸巳而后求諸人，無諸巳而后非諸人。所藏乎身不恕，而能喻諸人者，未之有也。", "jingKo": "요·순은 천하를 인으로 거느리니 백성이 그를 따르고, 걸·주는 천하를 포로 거느리니 백성이 그를 따른다. 그 명령하는 바가 그 좋아하는 바와 반대이면 백성이 따르지 않는다. 이 때문에 군자는 자기에게 있는 연후에야 남에게 구하고, 자기에게 없는 연후에야 남을 나무란다. 몸에 간직한 바가 용서[恕]롭지 못하면서 능히 남을 깨우치는 이는 일찍이 있지 않았다.", "zhu": "好去聲○此又承上文一人定國而言有善於巳然後可以責人之善無惡於已然後可以正人之惡皆推已以及人所謂恕也不如是則所令反其所好而民不從矣喻曉也", "zhuPunct": "好，去聲。○此又承上文「一人定國」而言。有善於巳，然後可以責人之善；無惡於已，然後可以正人之惡。皆推已以及人，所謂恕也。不如是，則所令反其所好，而民不從矣。喻，曉也。", "zhuKo": "호(好)는 거성이다. ○이는 또 위 글의 「한 사람이 나라를 정한다」를 이어 말하였다. 자기에게 선이 있는 연후에야 남의 선을 꾸짖을 수 있고, 자기에게 악이 없는 연후에야 남의 악을 바로잡을 수 있으니, 모두 자기를 미루어 남에게 미침이니 이른바 서(恕)이다. 이와 같지 않으면 명령하는 바가 그 좋아하는 바와 반대이어서 백성이 따르지 않는다. 유는 깨우침[曉]이다."}, {"jing": "故治國在齊其家", "jingPunct": "故治國在齊其家。", "jingKo": "그러므로 나라를 다스림은 그 집을 가지런히 함에 있다.", "zhu": "通結上文", "zhuPunct": "通結上文。", "zhuKo": "위 글을 통틀어 맺었다."}, {"jing": "詩云桃之夭夭其葉蓁蓁之子于歸宜其家人宜其家人而后可以敎國人", "jingPunct": "《詩》云：「桃之夭夭，其葉蓁蓁。之子于歸，宜其家人。」宜其家人，而后可以敎國人。", "jingKo": "《시(詩)》에 이르기를 「복숭아꽃이 어리고 고우며, 그 잎이 무성하도다. 이 아이가 시집가서 그 집안을 화목하게 하리라.」 하였다. 그 집안을 화목하게 한 연후에야 나라 사람을 가르칠 수 있다.", "zhu": "夭平聲蓁音臻○詩周南桃夭之篇夭夭少好貌蓁蓁羙盛貌興也之子猶言是子此指女子之嫁者而言也婦人謂嫁曰歸宜猶善也", "zhuPunct": "夭，平聲；蓁，音臻。○《詩》〈周南〉〈桃夭〉之篇。夭夭，少好貌；蓁蓁，羙盛貌。興也。之子，猶言是子，此指女子之嫁者而言也。婦人謂嫁曰歸。宜，猶善也。", "zhuKo": "요(夭)는 평성이고, 진은 음이 진(臻)이다. ○《시》의 〈주남(周南)〉 〈도요(桃夭)〉 편이다. 요요(夭夭)는 젊고 고운 모양이요, 진진은 아름답게 무성한 모양이다. 흥(興)이다. 지자(之子)는 ‘이 아이’라는 말과 같으니, 이는 여자가 시집가는 이를 가리켜 말한 것이다. 부인이 시집감을 일러 귀(歸)라 한다. 의(宜)는 선(善)함과 같다."}, {"jing": "詩云宜兄宜弟宜兄宜弟而后可以敎國人", "jingPunct": "《詩》云：「宜兄宜弟。」宜兄宜弟，而后可以敎國人。", "jingKo": "《시》에 이르기를 「형과 아우가 서로 마땅하도다.」 하였다. 형과 아우가 서로 마땅한 연후에야 나라 사람을 가르칠 수 있다.", "zhu": "詩小雅蓼蕭篇", "zhuPunct": "《詩》〈小雅〉〈蓼蕭〉篇。", "zhuKo": "《시》의 〈소아(小雅)〉 〈육소(蓼蕭)〉 편이다."}, {"jing": "詩云其儀不忒正是四國其爲父子兄弟足法而后民法之也", "jingPunct": "《詩》云：「其儀不忒，正是四國。」其爲父子兄弟足法，而后民法之也。", "jingKo": "《시》에 이르기를 「그 몸가짐[儀]이 어긋나지 않아 바로 사국(四國)을 바르게 한다.」 하였다. 그가 아버지·아들·형·아우로서 법이 될 만한 연후에야 백성이 그를 본받는다.", "zhu": "詩曹風鳲鳩篇忒差也", "zhuPunct": "《詩》〈曹風〉〈鳲鳩〉篇。忒，差也。", "zhuKo": "《시》의 〈조풍(曹風)〉 〈시구〉 편이다. 특은 어긋남이다."}, {"jing": "此謂治國在齊其家", "jingPunct": "此謂治國在齊其家。", "jingKo": "이를 일러 나라를 다스림은 그 집을 가지런히 함에 있다고 한다.", "zhu": "此三引詩皆以咏嘆上文之事而又結之如此其味深長最宜潛玩", "zhuPunct": "此三引詩，皆以咏嘆上文之事，而又結之如此。其味深長，最宜潛玩。", "zhuKo": "이 세 번 시를 인용한 것은 모두 위 글의 일을 읊조리고 탄식하여 또 이와 같이 맺은 것이다. 그 맛이 깊고 길어 가장 마땅히 잠심하여 음미할 만하다."}]}, {"no": 10, "code": "傳10章", "label": "傳之十章 · 釋治國平天下", "tailNote": "右傳之十章釋治國平天下(此章之義務在與民同好惡而不專其利皆推廣絜矩之意也能如是則親賢樂利各得其所而天下平矣)凡傳十章前四章統論綱領指趣後六章細論條目工夫其第五章乃明善之要第六章乃誠身之本在初學尤爲當務之急讀者不可以其近而忽之也", "tailNotePunct": "右傳之十章，釋治國平天下。(此章之義，務在與民同好惡，而不專其利，皆推廣絜矩之意也。能如是，則親賢樂利，各得其所，而天下平矣。)凡傳十章，前四章統論綱領指趣，後六章細論條目工夫。其第五章乃明善之要，第六章乃誠身之本，在初學尤爲當務之急，讀者不可以其近而忽之也。", "tailNoteKo": "오른쪽은 전(傳)의 열째 장으로, 치국(治國)과 평천하(平天下)를 해석하였다. (이 장의 뜻은 힘쓰는 바가 백성과 좋아하고 미워함을 함께하여 그 이익을 홀로 차지하지 않는 데 있고, 모두 혈구의 뜻을 미루어 넓힌 것이다. 능히 이와 같으면 어진 이를 친하고 이로움을 즐기는 이가 각기 그 마땅한 곳을 얻어 천하가 평정된다.) 무릇 전(傳) 열 장 가운데 앞 네 장은 통틀어 강령(綱領)과 지취(指趣)를 논하였고, 뒤 여섯 장은 자세히 조목(條目)과 공부(工夫)를 논하였다. 그 다섯째 장은 선을 밝히는 요체요, 여섯째 장은 몸을 성실히 하는 근본이니, 초학(初學)에 더욱 마땅히 급선무가 될 것이므로, 읽는 이는 그 가까움으로 이를 소홀히 해서는 안 된다.", "segments": [{"jing": "所謂平天下在治其國者上老老而民興孝上長長而民興弟上恤孤而民不倍是以君子有絜矩之道也", "jingPunct": "所謂平天下在治其國者，上老老而民興孝，上長長而民興弟，上恤孤而民不倍。是以君子有絜矩之道也。", "jingKo": "이른바 천하를 평정함[平天下]은 그 나라를 다스림[治國]에 있다는 것은, 윗사람이 노인을 노인으로 대접하면 백성이 효를 일으키고, 윗사람이 어른을 어른으로 대접하면 백성이 제(弟)를 일으키며, 윗사람이 고아를 불쌍히 여기면 백성이 배반하지 않는 것이다. 이 때문에 군자에게는 혈구지도가 있다.", "zhu": "長上聲弟去聲倍與背同絜胡結反○老老所謂老吾老也興謂有所感發而興起也孤者幼而無父之稱絜度也矩所以爲方也言此三者上行下效捷於影響所謂家齊而國治也亦可以見人心之所同而不可使有一夫之不獲矣是以君子必當因其所同推以度物使彼我之間各得分願則上下四旁均齊方正而天下平矣", "zhuPunct": "長，上聲；弟，去聲；倍與背同；絜，胡結反。○老老，所謂老吾老也。興，謂有所感發而興起也。孤者，幼而無父之稱。絜，度也。矩，所以爲方也。言此三者，上行下效，捷於影響，所謂家齊而國治也。亦可以見人心之所同，而不可使有一夫之不獲矣。是以君子必當因其所同，推以度物，使彼我之間各得分願，則上下四旁均齊方正，而天下平矣。", "zhuKo": "장(長)은 상성이고, 제(弟)는 거성이며, 배(倍)는 배(背)와 같고, 혈은 호결반(胡結反)이다. ○노노(老老)는 이른바 ‘내 노인을 노인으로 대접한다[老吾老]’는 것이다. 흥(興)은 느낌이 있어 흥기함을 이른다. 고(孤)는 어려서 아버지가 없는 이를 부르는 칭호이다. 혈은 헤아림[度]이다. 구(矩)는 네모[方]를 만드는 것이다. 이 세 가지는 위에서 행하면 아래에서 본받아 영향(影響)보다 빠르니, 이른바 집이 가지런하고 나라가 다스려진다는 것이다. 또한 인심의 같은 바를 볼 수 있어 한 사내도 그 얻지 못하는 바가 있게 할 수 없음을 알 수 있다. 이 때문에 군자는 반드시 그 같은 바를 인하여 미루어 사물을 헤아려 저와 나의 사이에 각기 그 분수와 소원을 얻도록 하면 위·아래·사방이 고르게 가지런하고 바르게 되어 천하가 평정된다."}, {"jing": "所惡於上毋以使下所惡於下毋以事上所惡於前毋以先後所惡於後毋以從前所惡於右毋以交於左所惡於左毋以交於右此之謂絜矩之道", "jingPunct": "所惡於上，毋以使下；所惡於下，毋以事上；所惡於前，毋以先後；所惡於後，毋以從前；所惡於右，毋以交於左；所惡於左，毋以交於右。此之謂絜矩之道。", "jingKo": "윗사람에게 미워하는 바가 있으면 그것으로 아랫사람을 부리지 말고, 아랫사람에게 미워하는 바가 있으면 그것으로 윗사람을 섬기지 말고, 앞사람에게 미워하는 바가 있으면 그것으로 뒷사람을 앞세우지 말고, 뒷사람에게 미워하는 바가 있으면 그것으로 앞사람을 따르지 말고, 오른쪽 사람에게 미워하는 바가 있으면 그것으로 왼쪽 사람과 사귀지 말고, 왼쪽 사람에게 미워하는 바가 있으면 그것으로 오른쪽 사람과 사귀지 말아야 한다. 이를 일러 혈구의 도라 한다.", "zhu": "惡先並去聲○此覆解上文絜矩二字之義如不欲上之無禮於我則心以此度下之心而亦不敢以此無禮使之不欲下之不忠於我則必以此度上之心而亦不敢以此不忠事之至於前後左右無不皆然則身之所處上下四旁長短廣狹彼此如一而無不方矣彼同有是心而興起焉者又豈有一夫之不獲哉所操者約而所及者廣此平天下之要道也故章內之意皆自此而推之", "zhuPunct": "惡、先，並去聲。○此覆解上文絜矩二字之義。如不欲上之無禮於我，則心以此度下之心，而亦不敢以此無禮使之；不欲下之不忠於我，則必以此度上之心，而亦不敢以此不忠事之。至於前後左右，無不皆然，則身之所處，上下四旁，長短廣狹，彼此如一，而無不方矣。彼同有是心而興起焉者，又豈有一夫之不獲哉？所操者約，而所及者廣，此平天下之要道也。故章內之意，皆自此而推之。", "zhuKo": "오(惡)와 선(先)은 모두 거성이다. ○이는 위 글의 혈구 두 글자의 뜻을 다시 풀었다. 윗사람이 나에게 무례하지 않기를 바라지 않거든 마음으로 이를 미루어 아랫사람의 마음을 헤아려 또한 감히 이로써 그를 무례하게 부리지 못할 것이며, 아랫사람이 나에게 충성하지 않기를 바라지 않거든 반드시 이로써 윗사람의 마음을 헤아려 또한 감히 이로써 그에게 충성하지 않을 수 없을 것이다. 앞뒤좌우에 이르기까지 그렇지 않음이 없으면 몸이 처한 바 위·아래·사방의 길고 짧음과 넓고 좁음이 저와 이가 한결같아 네모가 아닌 곳이 없게 된다. 저들도 또한 이 마음이 있어 흥기하는 자인데 어찌 한 사내도 그 얻지 못하는 바가 있겠는가? 잡는 바는 간약(簡約)하고 미치는 바는 넓으니, 이는 천하를 평정하는 요도(要道)이다. 그러므로 장 안의 뜻이 모두 이로부터 미루어졌다."}, {"jing": "詩云樂只君子民之父母民之所好好之民之所惡惡之此之謂民之父母", "jingPunct": "《詩》云：「樂只君子，民之父母。」民之所好，好之；民之所惡，惡之。此之謂民之父母。", "jingKo": "《시》에 이르기를 「즐거운 군자여, 백성의 부모로다.」 하였다. 백성이 좋아하는 바를 좋아하고, 백성이 미워하는 바를 미워한다. 이를 일러 백성의 부모라 한다.", "zhu": "樂音洛只音紙好惡並去聲下並同○詩小雅南山有臺之篇只語助辭言能絜矩而以民心爲巳心則是愛民如子而民愛之知父母矣", "zhuPunct": "樂，音洛；只，音紙；好、惡，並去聲，下並同。○《詩》〈小雅〉〈南山有臺〉之篇。只，語助辭。言能絜矩而以民心爲巳心，則是愛民如子，而民愛之知父母矣。", "zhuKo": "락(樂)은 음이 낙(洛)이고, 지(只)는 음이 지(紙)이며, 호(好)와 오(惡)는 모두 거성이고 아래도 이와 같다. ○《시》의 〈소아(小雅)〉 〈남산유대(南山有臺)〉 편이다. 지(只)는 어조사이다. 능히 혈구하여 민심을 자기 마음으로 삼으면 이는 백성을 자식처럼 사랑하는 것이요 백성이 부모처럼 사랑한다는 말이다."}, {"jing": "詩云節彼南山維石巖巖赫赫師尹民具爾瞻有國者不可以不愼辟則爲天下僇矣", "jingPunct": "《詩》云：「節彼南山，維石巖巖。赫赫師尹，民具爾瞻。」有國者不可以不愼，辟則爲天下僇矣。", "jingKo": "《시》에 이르기를 「저 높은 남산이여, 그 돌이 험준하도다. 혁혁한 태사 윤이여, 백성이 모두 그대를 우러러보도다.」 하였다. 나라를 가진 이는 삼가지 않을 수 없으니, 치우치면 천하의 육(戮)이 된다.", "zhu": "節讀爲截辟讀爲僻僇與戮同○詩小雅節南山之篇節截然高大貌師尹周大師尹氏也具俱也辟偏也言在上者人所瞻仰不可不謹若不能絜矩而好惡徇於一巳之偏則身弑國亡爲天下之大戮矣", "zhuPunct": "節，讀爲截；辟，讀爲僻；僇與戮同。○《詩》〈小雅〉〈節南山〉之篇。節，截然高大貌。師尹，周大師尹氏也。具，俱也。辟，偏也。言在上者人所瞻仰，不可不謹。若不能絜矩，而好惡徇於一巳之偏，則身弑國亡，爲天下之大戮矣。", "zhuKo": "절(節)은 절(截)로 읽고, 벽은 벽(僻)으로 읽으며, 육은 육(戮)과 같다. ○《시》의 〈소아(小雅)〉 〈절남산(節南山)〉 편이다. 절(節)은 절연히 높고 큰 모양이다. 사윤(師尹)은 주(周)의 태사(大師)인 윤씨(尹氏)이다. 구(具)는 함께[俱]이다. 벽은 치우침이다. 윗자리에 있는 이는 사람들이 우러러보는 바이므로 삼가지 않을 수 없다는 말이다. 만약 능히 혈구하지 못하여 좋아하고 미워함이 한 몸의 치우침에 좇으면 몸이 시해되고 나라가 망하여 천하의 큰 육(戮)이 된다."}, {"jing": "詩云殷之未喪師克配上帝儀監于殷峻命不易道得衆則得國失衆則失國", "jingPunct": "《詩》云：「殷之未喪師，克配上帝。儀監于殷，峻命不易。」道得衆則得國，失衆則失國。", "jingKo": "《시》에 이르기를 「은(殷)이 아직 백성을 잃지 않았을 때에는 능히 상제(上帝)에게 짝하였다. 마땅히 은을 거울삼아 살펴라. 큰 명(命)은 쉽지 않다.」 하였다. 말하자면 뭇사람을 얻으면 나라를 얻고, 뭇사람을 잃으면 나라를 잃는다는 것이다.", "zhu": "喪去聲儀詩作宜峻詩作駿易去聲○詩文王篇師衆也配對也配上帝言其爲天下君而對乎上帝也監視也峻大也不易言難保也道言也引詩而言此以結上文兩節之意有天下者能存此心而不失則所以絜矩而與民同欲者自不能巳矣", "zhuPunct": "喪，去聲；儀，詩作宜；峻，詩作駿；易，去聲。○《詩》〈文王〉篇。師，衆也；配，對也。配上帝，言其爲天下君而對乎上帝也。監，視也。峻，大也。不易，言難保也。道，言也。引詩而言此，以結上文兩節之意。有天下者能存此心而不失，則所以絜矩而與民同欲者，自不能巳矣。", "zhuKo": "상(喪)은 거성이고, 의(儀)는 시에 의(宜)로 되어 있으며, 준(峻)은 시에 준(駿)으로 되어 있고, 역(易)은 거성이다. ○《시》의 〈문왕(文王)〉 편이다. 사(師)는 뭇사람[衆]이요, 배(配)는 짝함[對]이다. 상제에게 짝하였다는 것은 천하의 임금이 되어 상제에게 짝하였음을 말한다. 감(監)은 살핌이요, 준(峻)은 큼이다. 불역(不易)은 보존하기 어렵다는 말이다. 도(道)는 말함이다. 시를 끌어다 이와 같이 말하여 위 두 절의 뜻을 맺었다. 천하를 가진 이가 능히 이 마음을 보존하여 잃지 않으면 혈구하여 백성과 더불어 같은 바를 하고자 함이 절로 그치지 못하게 된다."}, {"jing": "是故君子先愼乎德有德此有人有人此有土有土此有財有財此有用", "jingPunct": "是故君子先愼乎德。有德此有人，有人此有土，有土此有財，有財此有用。", "jingKo": "이 때문에 군자는 먼저 덕(德)을 삼간다. 덕이 있으면 이에 사람이 있고, 사람이 있으면 이에 흙[土]이 있고, 흙이 있으면 이에 재물이 있고, 재물이 있으면 이에 씀[用]이 있다.", "zhu": "先愼乎德承上文不可不謹而言德卽所謂明德有人謂得衆有土謂得國有國則不患無財用矣", "zhuPunct": "先愼乎德，承上文「不可不謹」而言。德，卽所謂明德。有人，謂得衆；有土，謂得國。有國則不患無財用矣。", "zhuKo": "‘먼저 덕을 삼간다’는 것은 위 글의 「삼가지 않을 수 없다」를 이어 말하였다. 덕은 곧 이른바 명덕(明德)이다. 사람이 있다는 것은 뭇사람을 얻음을 이르고, 흙이 있다는 것은 나라를 얻음을 이른다. 나라를 가지면 재용(財用)이 없음을 근심하지 않는다."}, {"jing": "德者本也財者末也", "jingPunct": "德者，本也；財者，末也。", "jingKo": "덕은 근본이요, 재물은 말단이다.", "zhu": "本上文而言", "zhuPunct": "本上文而言。", "zhuKo": "위 글을 근본으로 삼아 말하였다."}, {"jing": "外本內末爭民施奪", "jingPunct": "外本內末，爭民施奪。", "jingKo": "근본을 밖으로 하고 말단을 안으로 하면 백성과 다투어 빼앗음을 베푼다.", "zhu": "人君以德爲外以財爲內則是爭鬭其民而施之以劫奪之敎也蓋財者人之所同欲不能絜矩而欲專之則民亦起而争奪矣", "zhuPunct": "人君以德爲外，以財爲內，則是爭鬭其民，而施之以劫奪之敎也。蓋財者，人之所同欲，不能絜矩而欲專之，則民亦起而争奪矣。", "zhuKo": "인군(人君)이 덕을 밖으로 하고 재물을 안으로 하면, 이는 그 백성과 다투어 겁탈(劫奪)하는 가르침을 베풂이다. 대개 재물은 사람이 함께 바라는 바이니, 능히 혈구하지 못하고 홀로 차지하고자 하면 백성도 또한 일어나 다투어 빼앗는다."}, {"jing": "是故財聚則民散財散則民聚", "jingPunct": "是故財聚則民散，財散則民聚。", "jingKo": "이 때문에 재물이 모이면 백성이 흩어지고, 재물이 흩어지면 백성이 모인다.", "zhu": "外本內末故財聚爭民施奪故民散反是則有德而有人矣", "zhuPunct": "外本內末，故財聚；爭民施奪，故民散。反是，則有德而有人矣。", "zhuKo": "근본을 밖으로 하고 말단을 안으로 하였으므로 재물이 모이고, 백성과 다투어 빼앗음을 베풀었으므로 백성이 흩어진다. 이에 반대하면 덕이 있고 사람이 있게 된다."}, {"jing": "是故言悖而出者亦悖而入貨悖而入者亦悖而出", "jingPunct": "是故言悖而出者，亦悖而入；貨悖而入者，亦悖而出。", "jingKo": "이 때문에 말이 패역하게 나간 것은 또한 패역하게 들어오고, 재화가 패역하게 들어온 것은 또한 패역하게 나간다.", "zhu": "悖布內反○悖逆也此以言之出入明貨之出入也自先愼乎德以下至此又因財貨以明能絜矩與不能者之得失也", "zhuPunct": "悖，布內反。○悖，逆也。此以言之出入，明貨之出入也。自「先愼乎德」以下至此，又因財貨以明能絜矩與不能者之得失也。", "zhuKo": "패(悖)는 포내반(布內反)이다. ○패(悖)는 거스름[逆]이다. 이는 말의 출입으로써 재화의 출입을 밝혔다. 「먼저 덕을 삼간다」 이하로부터 이에 이르기까지는 또 재화로 인하여 능히 혈구하는 이와 그렇지 못한 이의 득실을 밝혔다."}, {"jing": "康誥曰惟命不于常道善則得之不善則失之矣", "jingPunct": "《康誥》曰：「惟命不于常。」道善則得之，不善則失之矣。", "jingKo": "《강고(康誥)》에 이르기를 「오직 명(命)은 항상함에 있지 않다.」 하였다. 말하자면 선하면 그것을 얻고, 선하지 않으면 그것을 잃는다는 것이다.", "zhu": "道言也因上文引文王詩之意而申言之其丁寧反覆之意益深切矣", "zhuPunct": "道，言也。因上文引文王詩之意而申言之，其丁寧反覆之意，益深切矣。", "zhuKo": "도(道)는 말함이다. 위 글에서 문왕의 시를 인용한 뜻을 인하여 거듭 말하였으니, 그 간곡히 되풀이하는 뜻이 더욱 깊고 간절하다."}, {"jing": "楚書曰楚國無以爲寳惟善以爲寳", "jingPunct": "《楚書》曰：「楚國無以爲寳，惟善以爲寳。」", "jingKo": "《초서(楚書)》에 이르기를 「초나라에는 보배로 삼을 것이 없으니 오직 선을 보배로 삼는다.」 하였다.", "zhu": "楚書楚語言不寳金玉而寳善人也", "zhuPunct": "楚書，楚語，言不寳金玉而寳善人也。", "zhuKo": "초서(楚書)는 《초어(楚語)》이니, 금과 옥을 보배로 하지 않고 선인(善人)을 보배로 함을 말하였다."}, {"jing": "舅犯曰亡人無以爲寳仁親以爲寳", "jingPunct": "舅犯曰：「亡人無以爲寳，仁親以爲寳。」", "jingKo": "구범(舅犯)이 말하였다. 「망인(亡人)은 보배로 삼을 것이 없으니 인친(仁親)을 보배로 삼는다.」", "zhu": "舅犯晉文公舅狐偃字子犯亡人文公時爲公子出亡在外也仁愛也事見檀弓此兩節又明不外本而內末之意", "zhuPunct": "舅犯，晉文公舅狐偃，字子犯。亡人，文公時爲公子，出亡在外也。仁，愛也。事見《檀弓》。此兩節，又明不外本而內末之意。", "zhuKo": "구범(舅犯)은 진문공(晉文公)의 외삼촌 호언(狐偃)이니 자(字)는 자범(子犯)이다. 망인(亡人)은 문공이 그때 공자로서 나가 망하여 밖에 있었음을 이른다. 인(仁)은 사랑함이다. 그 일은 《단궁(檀弓)》에 보인다. 이 두 절은 또 근본을 밖으로 하고 말단을 안으로 하지 않는 뜻을 밝혔다."}, {"jing": "秦誓曰若有一个臣斷斷兮無他技其心休休焉其如有容焉人之有技若巳有之人之彦聖其心好之不啻若自其口出寔能容之以能保我子孫黎民尙亦有利哉人之有技媢疾以惡之人之彦聖而違之俾不通寔不能容以不能保我子孫黎民亦曰殆哉", "jingPunct": "《秦誓》曰：「若有一个臣，斷斷兮無他技，其心休休焉，其如有容焉。人之有技，若巳有之；人之彦聖，其心好之，不啻若自其口出。寔能容之，以能保我子孫黎民，尙亦有利哉！人之有技，媢疾以惡之；人之彦聖，而違之俾不通。寔不能容，以不能保我子孫黎民，亦曰殆哉！」", "jingKo": "《진서(秦誓)》에 이르기를 「만약 한 명의 신하가 있어 성실하고 한결같아 다른 재주가 없고, 그 마음이 휴휴(休休)하여 그 포용하는 바가 있는 듯하다. 남이 재주가 있으면 자기가 가진 듯이 하고, 남이 준수하고 성스러우면 그 마음으로 좋아하기를 마치 자기 입에서 나오는 듯이 할 뿐 아니라, 진실로 능히 포용하여 능히 나의 자손과 백성을 보전하니 오히려 이로움이 있으리라. 남이 재주가 있으면 투기하여 미워하고, 남이 준수하고 성스러우면 막아 통하지 못하게 하니, 진실로 능히 포용하지 못하여 능히 나의 자손과 백성을 보전하지 못하니 또한 위태롭다 하겠다.」 하였다.", "zhu": "个古賀反書作介斷丁亂反媢音冒○秦誓周書斷斷誠一之貌彦美士也聖通明也尙庶幾也媢忌也違拂戾也殆危也", "zhuPunct": "个，古賀反，書作介；斷，丁亂反；媢，音冒。○《秦誓》，周書。斷斷，誠一之貌。彦，美士也；聖，通明也。尙，庶幾也。媢，忌也。違，拂戾也。殆，危也。", "zhuKo": "‘개’는 고하반(古賀反)이고 서(書)에는 개(介)로 되어 있으며, 단(斷)은 정란반(丁亂反)이고, ‘모’는 음이 모(冒)이다. ○《진서》는 주서(周書)이다. 단단(斷斷)은 성실하고 한결같은 모양이다. 언(彦)은 아름다운 선비요, 성(聖)은 통명(通明)함이다. 상(尙)은 거의[庶幾]요, 모는 꺼림[忌]이요, 위(違)는 어그러뜨려 거스름[拂戾]이요, 태(殆)는 위태함이다."}, {"jing": "唯仁人放流之迸諸四夷不與同中國此謂唯仁人爲能愛人能惡人", "jingPunct": "唯仁人放流之，迸諸四夷，不與同中國。此謂唯仁人爲能愛人，能惡人。", "jingKo": "오직 인인(仁人)은 그를 방축(放流)하여 사방 오랑캐에게로 쫓아내어 함께 중국에 있지 않게 한다. 이를 일러 오직 인인만이 능히 사람을 사랑하고 능히 사람을 미워할 수 있다고 한다.", "zhu": "迸讀爲屏古字通用○迸猶遂也言有此媢疾之人妨賢而病國則仁人必深惡而痛絶之以其至公無私故能得好惡之正如此也", "zhuPunct": "迸，讀爲屏，古字通用。○迸猶遂也。言有此媢疾之人，妨賢而病國，則仁人必深惡而痛絶之。以其至公無私，故能得好惡之正如此也。", "zhuKo": "‘병’은 ‘병’으로 읽으니 옛 글자로 통용된다. ○‘병’은 마침내[遂]와 같다. 이런 투기하는 사람이 있어 어진 이를 방해하고 나라를 병들게 하면 인인은 반드시 깊이 미워하여 통쾌히 끊어 버린다는 말이다. 그 지극히 공평하고 사사로움이 없음으로 인하여 좋아하고 미워함의 바름을 이와 같이 얻을 수 있다."}, {"jing": "見賢而不能舉舉而不能先命也見不善而不能退退而不能遠過也", "jingPunct": "見賢而不能舉，舉而不能先，命也；見不善而不能退，退而不能遠，過也。", "jingKo": "어진 이를 보고도 천거하지 못하며, 천거하고도 앞세우지 못하는 것은 명(命)이요; 선하지 못한 이를 보고도 물리치지 못하며, 물리치고도 멀리하지 못하는 것은 과(過)이다.", "zhu": "命鄭氏云當作幔程子云當作怠未詳孰是遠去聲○若此者知所愛惡矣而未能盡愛惡之道蓋君子而未仁者也", "zhuPunct": "命，鄭氏云「當作幔」，程子云「當作怠」，未詳孰是。遠，去聲。○若此者，知所愛惡矣，而未能盡愛惡之道，蓋君子而未仁者也。", "zhuKo": "명(命)은 정씨(鄭氏)가 “마땅히 ‘만’ 자로 써야 한다”고 하였고 정자(程子)가 “마땅히 태(怠) 자로 써야 한다”고 하였으니, 어느 것이 옳은지 자세하지 않다. 원(遠)은 거성이다. ○이와 같은 이는 좋아하고 미워할 바를 알기는 하나 능히 좋아하고 미워하는 도를 다하지 못하니, 대개 군자이면서 아직 인(仁)하지 못한 자이다."}, {"jing": "好人之所惡惡人之所好是謂拂人之性菑必逮夫身", "jingPunct": "好人之所惡，惡人之所好，是謂拂人之性，菑必逮夫身。", "jingKo": "남이 미워하는 바를 좋아하고 남이 좋아하는 바를 미워하는 것은 이를 일러 사람의 성을 거스름이라 하니, 재앙이 반드시 그 몸에 미칠 것이다.", "zhu": "菑古灾字夫音扶○拂逆也好善而惡惡人之性也至於拂人之性則不仁之甚者也自秦誓至此又皆以申言好惡公私之極以明上文所引南山有臺節南山之意", "zhuPunct": "菑，古灾字；夫，音扶。○拂，逆也。好善而惡惡，人之性也。至於拂人之性，則不仁之甚者也。自秦誓至此，又皆以申言好惡公私之極，以明上文所引南山有臺、節南山之意。", "zhuKo": "‘재’는 옛 ‘재’ 자요, 부(夫)는 음이 부(扶)이다. ○불(拂)은 거스름이다. 선을 좋아하고 악을 미워함은 사람의 성이다. 사람의 성을 거스름에 이르면 인하지 못함이 심한 것이다. 《진서》로부터 이에 이르기까지 또 모두 좋아하고 미워함의 공사(公私)의 극점을 거듭 말하여 위 글에서 인용한 〈남산유대〉와 〈절남산〉의 뜻을 밝혔다."}, {"jing": "是故君子有大道必忠信以得之驕泰以失之", "jingPunct": "是故君子有大道，必忠信以得之，驕泰以失之。", "jingKo": "이 때문에 군자에게는 대도(大道)가 있으니, 반드시 충신(忠信)으로써 그것을 얻고 교태(驕泰)로써 그것을 잃는다.", "zhu": "君子以位言之道謂居其位而脩巳治人之術發已自盡爲忠循物無違謂信驕者矜高泰者侈肆此因上所引文王康誥之意而言章內三言得失而語益加切蓋至此而天理存亡之幾決矣", "zhuPunct": "君子，以位言之。道，謂居其位而脩巳治人之術。發已自盡爲忠，循物無違謂信。驕者，矜高；泰者，侈肆。此因上所引文王、康誥之意而言。章內三言得失，而語益加切，蓋至此而天理存亡之幾決矣。", "zhuKo": "군자(君子)는 자리[位]로써 말하였다. 도(道)는 그 자리에 있으면서 자기를 닦고 남을 다스리는 술(術)을 이른다. 자기를 발하여 스스로 다함을 충(忠)이라 하고, 사물을 좇아 어김이 없음을 신(信)이라 이른다. 교(驕)는 자랑하여 높은 것이요, 태(泰)는 사치하고 방자한 것이다. 이는 위에서 인용한 문왕과 강고(康誥)의 뜻을 인하여 말하였다. 장 안에 세 번 득실을 말하였는데 말이 더욱 간절해졌으니, 대개 이에 이르러 천리의 존망의 기미가 결정된다."}, {"jing": "生財有大道生之者衆食之者寡爲之者疾用之者舒則財恒足矣", "jingPunct": "生財有大道：生之者衆，食之者寡，爲之者疾，用之者舒，則財恒足矣。", "jingKo": "재물을 낳는 데 큰 도가 있으니, 그것을 낳는 이가 많고 그것을 먹는 이가 적으며, 그것을 만드는 이가 빠르고 그것을 쓰는 이가 너그러우면 재물이 항상 넉넉할 것이다.", "zhu": "恒胡登反○呂氏曰國無遊民則生者衆矣朝無幸位則食者寡矣不奪農時則爲之疾矣量入爲出則用之舒矣愚按此因有土有財而言以明足國之道在乎務本而節用非必外本內末而後財可聚也自此以至終篇皆一意也", "zhuPunct": "恒，胡登反。○呂氏曰：「國無遊民，則生者衆矣；朝無幸位，則食者寡矣；不奪農時，則爲之疾矣；量入爲出，則用之舒矣。」愚按：此因有土有財而言，以明足國之道在乎務本而節用，非必外本內末而後財可聚也。自此以至終篇，皆一意也。", "zhuKo": "항(恒)은 호등반(胡登反)이다. ○여씨(呂氏)가 말하였다. 「나라에 놀고 먹는 백성이 없으면 낳는 이가 많아지고, 조정에 요행으로 얻은 자리가 없으면 먹는 이가 적어지며, 농사철을 빼앗지 않으면 만드는 이가 빠르고, 수입을 헤아려 지출을 하면 쓰는 이가 너그러워진다.」 내가 살펴보건대, 이는 흙이 있고 재물이 있음을 인하여 말하여 나라를 넉넉하게 하는 도가 근본에 힘쓰고 씀을 절약함에 있음을 밝혔으니, 반드시 근본을 밖으로 하고 말단을 안으로 한 뒤에야 재물이 모일 수 있는 것은 아니다. 이로부터 끝 편에 이르기까지 모두 한 뜻이다."}, {"jing": "仁者以財發身不仁者以身發財", "jingPunct": "仁者以財發身，不仁者以身發財。", "jingKo": "인자는 재물로써 몸을 일으키고, 인하지 못한 이는 몸으로써 재물을 일으킨다.", "zhu": "發猶起也仁者散財以得民不仁者亡身以殖貨", "zhuPunct": "發，猶起也。仁者散財以得民，不仁者亡身以殖貨。", "zhuKo": "발(發)은 일으킴[起]과 같다. 인자는 재물을 흩어 백성을 얻고, 인하지 못한 이는 몸을 망쳐 재화를 불린다."}, {"jing": "未有上好仁而下不好義者也未有好義其事不終者也未有府庫財非其財者也", "jingPunct": "未有上好仁而下不好義者也，未有好義其事不終者也，未有府庫財非其財者也。", "jingKo": "윗사람이 인을 좋아하는데 아랫사람이 의를 좋아하지 않는 이는 있지 않으며, 의를 좋아하는데 그 일이 끝나지 않는 이는 있지 않으며, 창고의 재물이 그 재물이 아닌 이는 있지 않다.", "zhu": "上好仁以愛其下則下好義以忠其上所以事必有終而府庫之財無悖出之患也", "zhuPunct": "上好仁以愛其下，則下好義以忠其上，所以事必有終，而府庫之財無悖出之患也。", "zhuKo": "윗사람이 인을 좋아하여 그 아랫사람을 사랑하면 아랫사람이 의를 좋아하여 그 윗사람에게 충성한다. 그러므로 일이 반드시 끝이 있고 창고의 재물에 패역하게 나가는 근심이 없다."}, {"jing": "孟獻子曰畜馬乘不察於雞豚伐冰之家不畜牛羊百乘之家不畜聚斂之臣與其有聚斂之臣寧有盜臣此謂國不以利爲利以義爲利也", "jingPunct": "孟獻子曰：「畜馬乘，不察於雞豚；伐冰之家，不畜牛羊；百乘之家，不畜聚斂之臣。與其有聚斂之臣，寧有盜臣。」此謂國不以利爲利，以義爲利也。", "jingKo": "맹헌자(孟獻子)가 말하였다. 「말과 수레를 기르는 집은 닭과 돼지를 살피지 않고, 얼음을 캐는 집은 소와 양을 기르지 않으며, 백 승(百乘)의 집은 거두어들이는 신하[聚斂之臣]를 기르지 않는다. 그런 모으는 신하가 있기보다는 차라리 도둑 신하가 낫다.」 이를 일러 나라는 이익으로써 이익을 삼지 않고 의로써 이익을 삼는다고 한다.", "zhu": "畜許六反乘斂並去聲○孟獻子魯之賢大夫仲孫蔑也畜馬乘士初試爲大夫者也伐冰之家卿大夫以上喪祭用冰者也百乘之家有采地者也君子寧亡巳之財而不忍傷民之力故寧有盜臣而不畜聚斂之臣此謂以下釋獻子之言也", "zhuPunct": "畜，許六反；乘、斂，並去聲。○孟獻子，魯之賢大夫仲孫蔑也。畜馬乘，士初試爲大夫者也。伐冰之家，卿大夫以上喪祭用冰者也。百乘之家，有采地者也。君子寧亡巳之財，而不忍傷民之力，故寧有盜臣，而不畜聚斂之臣。此謂以下，釋獻子之言也。", "zhuKo": "휵(畜)은 허육반(許六反)이고, 승(乘)과 렴(斂)은 모두 거성이다. ○맹헌자는 노(魯)의 어진 대부 중손멸(仲孫蔑)이다. 말과 수레를 기름은 선비가 처음 시험되어 대부가 된 자이다. 얼음을 캐는 집은 경·대부 이상으로 상사(喪祭)에 얼음을 쓰는 자이다. 백 승의 집은 채지(采地)를 가진 자이다. 군자는 차라리 자기의 재물을 잃을지언정 차마 백성의 힘을 상하게 하지 못하므로 차라리 도둑 신하가 있을지언정 거두어들이는 신하는 기르지 않는다. ‘이를 일러’ 이하는 헌자의 말을 해석한 것이다."}, {"jing": "長國家而務財用者必自小人矣彼爲善之小人之使爲國家菑害並至雖有善者亦無如之何矣此謂國不以利爲利以義爲利也", "jingPunct": "長國家而務財用者，必自小人矣。彼爲善之，小人之使爲國家，菑害並至，雖有善者，亦無如之何矣。此謂國不以利爲利，以義爲利也。", "jingKo": "나라를 길게 보전하려 하면서[長國家] 재용(財用)을 힘쓰는 이는 반드시 소인으로부터 말미암는다. 저 그를 선하게 여겨 소인으로 하여금 나라를 다스리게 하면 재해가 아울러 이르러 비록 선한 이가 있더라도 또한 어찌할 수 없다. 이를 일러 나라는 이익으로써 이익을 삼지 않고 의로써 이익을 삼는다고 한다.", "zhu": "長上聲彼爲善之此句上下疑有闕文誤字○自由也言由小人導之也此一節深明以利爲利之害而重言以結之其丁寧之意切矣", "zhuPunct": "長，上聲。「彼爲善之」，此句上下疑有闕文誤字。○自，由也。言由小人導之也。此一節深明以利爲利之害，而重言以結之，其丁寧之意切矣。", "zhuKo": "장(長)은 상성이다. 「彼爲善之」는 이 구절 위아래에 빠진 글자나 잘못된 글자가 있는 듯하다. ○자(自)는 말미암음[由]이다. 소인으로 말미암아 이끌린다는 말이다. 이 한 절은 이익으로써 이익을 삼는 해로움을 깊이 밝히고 거듭 말하여 맺었으니, 그 간곡한 뜻이 간절하다."}]}], "guben": [{"punct": "大學之道，在明明德，在親民，在止於至善。知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得。物有本末，事有終始，知所先後，則近道矣。古之欲明明德於天下者，先治其國；欲治其國者，先齊其家；欲齊其家者，先脩其身；欲脩其身者，先正其心；欲正其心者，先誠其意；欲誠其意者，先致其知；致知在格物。物格而后知至，知至而后意誠，意誠而后心正，心正而后身脩，身脩而后家齊，家齊而后國治，國治而后天下平。自天子以至於庶人，壹是皆以脩身爲本。其本亂而末治者否矣；其所厚者薄，而其所薄者厚，未之有也。", "orig": "大學之道在明明德在親民在止於至善知止而后有定定而后能靜靜而后能安安而后能慮慮而后能得物有本末事有終始知所先後則近道矣古之欲明明德於天下者先治其國欲治其國者先齊其家欲齊其家者先脩其身欲脩其身者先正其心欲正其心者先誠其意欲誠其意者先致其知致知在格物物格而后知至知至而后意誠意誠而后心正心正而后身脩身脩而后家齊家齊而后國治國治而后天下平自天子以至於庶人壹是皆以脩身爲本其本亂而末治者否矣其所厚者薄而其所薄者厚未之有也"}, {"punct": "此謂知本，此謂知之至也。", "orig": "此謂知本此謂知之至也"}, {"punct": "所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。故君子必愼其獨也。小人間居爲不善，無所不至；見君子而后厭然，揜其不善而著其善；人之視己，如見其肺肝然，則何益矣？此謂誠於中，形於外。故君子必愼其獨也。曾子曰：「十目所視，十手所指，其嚴乎！」富潤屋，德潤身，心廣體胖。故君子必誠其意。", "orig": "所謂誠其意者毋自欺也如惡惡臭如好好色此之謂自謙故君子必愼其獨也小人間居爲不善無所不至見君子而后厭然揜其不善而著其善人之視己如見其肺肝然則何益矣此謂誠於中形於外故君子必愼其獨也曾子曰十目所視十手所指其嚴乎富潤屋德潤身心廣體胖故君子必誠其意"}, {"punct": "《詩》云：「瞻彼淇澳，菉竹猗猗；有斐君子，如切如磋，如琢如磨；瑟兮僩兮，赫兮喧兮；有斐君子，終不可諠兮。」如切如磋者，道學也；如琢如磨者，自脩也；瑟兮僩兮者，恂慄也；赫兮喧兮者，威儀也；有斐君子，終不可諠兮者，道盛德至善，民之不能忘也。《詩》云：「於戲！前王不忘。」君子賢其賢而親其親，小人樂其樂而利其利，此以沒世不忘也。", "orig": "詩云瞻彼淇澳菉竹猗猗有斐君子如切如磋如琢如磨瑟兮僩兮赫兮喧兮有斐君子終不可諠兮如切如磋者道學也如琢如磨者自脩也瑟兮僩兮者恂慄也赫兮喧兮者威儀也有斐君子終不可諠兮者道盛德至善民之不能忘也詩云於戲前王不忘君子賢其賢而親其親小人樂其樂而利其利此以沒世不忘也"}, {"punct": "《康誥》曰：「克明德。」《大甲》曰：「顧諟天之明命。」《帝典》曰：「克明峻德。」皆自明也。湯之盤銘曰：「苟日新，日日新，又日新。」《康誥》曰：「作新民。」《詩》曰：「周雖舊邦，其命維新。」是故君子無所不用其極。", "orig": "康誥曰克明德大甲曰顧諟天之明命帝典曰克明峻德皆自明也湯之盤銘曰苟日新日日新又日新康誥曰作新民詩曰周雖舊邦其命維新是故君子無所不用其極"}, {"punct": "《詩》云：「邦畿千里，惟民所止。」《詩》云：「緡蠻黃鳥，止于丘隅。」子曰：「於止，知其所止，可以人而不如鳥乎？」《詩》云：「穆穆文王，於緝熙敬止。」爲人君，止於仁；爲人臣，止於敬；爲人子，止於孝；爲人父，止於慈；與國人交，止於信。子曰：「聽訟，吾猶人也；必也使無訟乎！」無情者不得盡其辭，大畏民志；此謂知本。", "orig": "詩云邦畿千里惟民所止詩云緡蠻黃鳥止于丘隅子曰於止知其所止可以人而不如鳥乎詩云穆穆文王於緝熙敬止爲人君止於仁爲人臣止於敬爲人子止於孝爲人父止於慈與國人交止於信子曰聽訟吾猶人也必也使無訟乎無情者不得盡其辭大畏民志此謂知本"}, {"punct": "所謂脩身在正其心者，身有所忿懥，則不得其正；有所恐懼，則不得其正；有所好樂，則不得其正；有所憂患，則不得其正。心不在焉，視而不見，聽而不聞，食而不知其味。此謂脩身在正其心。", "orig": "所謂脩身在正其心者身有所忿懥則不得其正有所恐懼則不得其正有所好樂則不得其正有所憂患則不得其正心不在焉視而不見聽而不聞食而不知其味此謂脩身在正其心"}, {"punct": "所謂齊其家在脩其身者，人之其所親愛而辟焉，之其所賤惡而辟焉，之其所畏敬而辟焉，之其所哀矜而辟焉，之其所敖惰而辟焉。故好而知其惡，惡而知其美者，天下鮮矣。故諺有之曰：「人莫知其子之惡，莫知其苗之碩。」此謂身不脩，不可以齊其家。", "orig": "所謂齊其家在脩其身者人之其所親愛而辟焉之其所賤惡而辟焉之其所畏敬而辟焉之其所哀矜而辟焉之其所敖惰而辟焉故好而知其惡惡而知其美者天下鮮矣故諺有之曰人莫知其子之惡莫知其苗之碩此謂身不脩不可以齊其家"}, {"punct": "所謂治國必先齊其家者，其家不可敎，而能敎人者，無之。故君子不出家，而成敎於國。孝者，所以事君也；弟者，所以事長也；慈者，所以使衆也。《康誥》曰：「如保赤子。」心誠求之，雖不中，不遠矣。未有學養子而后嫁者也。一家仁，一國興仁；一家讓，一國興讓；一人貪戾，一國作亂；其機如此。此謂一言僨事，一人定國。堯舜帥天下以仁，而民從之；桀紂帥天下以暴，而民從之。其所令反其所好，而民不從。是故君子有諸己，而后求諸人；無諸己，而后非諸人。所藏乎身不恕，而能喻諸人者，未之有也。故治國在齊其家。《詩》云：「桃之夭夭，其葉蓁蓁，之子于歸，宜其家人。」宜其家人，而后可以敎國人。《詩》云：「宜兄宜弟。」宜兄宜弟，而后可以敎國人。《詩》云：「其儀不忒，正是四國。」其爲父子兄弟足法，而后民法之也。此謂治國在齊其家。", "orig": "所謂治國必先齊其家者其家不可敎而能敎人者無之故君子不出家而成敎於國孝者所以事君也弟者所以事長也慈者所以使衆也康誥曰如保赤子心誠求之雖不中不遠矣未有學養子而后嫁者也一家仁一國興仁一家讓一國興讓一人貪戾一國作亂其機如此此謂一言僨事一人定國堯舜帥天下以仁而民從之桀紂帥天下以暴而民從之其所令反其所好而民不從是故君子有諸己而后求諸人無諸己而后非諸人所藏乎身不恕而能喻諸人者未之有也故治國在齊其家詩云桃之夭夭其葉蓁蓁之子于歸宜其家人宜其家人而后可以敎國人詩云宜兄宜弟宜兄宜弟而后可以敎國人詩云其儀不忒正是四國其爲父子兄弟足法而后民法之也此謂治國在齊其家"}, {"punct": "所謂平天下在治其國者，上老老而民興孝；上長長而民興弟；上恤孤而民不倍。是以君子有絜矩之道也。所惡於上，毋以使下；所惡於下，毋以事上；所惡於前，毋以先後；所惡於後，毋以從前；所惡於右，毋以交於左；所惡於左，毋以交於右；此之謂絜矩之道。《詩》云：「樂只君子，民之父母。」民之所好好之，民之所惡惡之，此之謂民之父母。《詩》云：「節彼南山，維石巖巖，赫赫師尹，民具爾瞻。」有國者不可以不愼，辟，則爲天下僇矣！《詩》云：「殷之未喪師，克配上帝；儀監于殷，峻命不易。」道得衆，則得國；失衆，則失國。是故君子先愼乎德，有德此有人，有人此有土，有土此有財，有財此有用。德者，本也；財者，末也。外本內末，爭民施奪。是故財聚則民散，財散則民聚。是故言悖而出者，亦悖而入；貨悖而入者，亦悖而出。《康誥》曰：「惟命不于常。」道善則得之，不善則失之矣。《楚書》曰：「楚國無以爲寶，惟善以爲寶。」舅犯曰：「亡人無以爲寶，仁親以爲寶。」《秦誓》曰：「若有一个臣，斷斷兮，無他技；其心休休焉，其如有容焉。人之有技，若己有之；人之彥聖，其心好之；不啻若自其口出，實能容之，以能保我子孫黎民，尙亦有利哉！人之有技，媢疾以惡之；人之彥聖，而違之俾不通；實不能容，以不能保我子孫黎民，亦曰殆哉！」唯仁人放流之，迸諸四夷，不與同中國。此謂唯仁人爲能愛人，能惡人。見賢而不能舉，舉而不能先，命也；見不善而不能退，退而不能遠，過也。好人之所惡，惡人之所好，是謂拂人之性，菑必逮夫身。是故君子有大道，必忠信以得之，驕泰以失之。生財有大道：生之者衆，食之者寡；爲之者疾，用之者舒；則財恒足矣。仁者以財發身，不仁者以身發財。未有上好仁，而下不好義者也；未有好義，其事不終者也；未有府庫財，非其財者也。孟獻子曰：「畜馬乘，不察於雞豚；伐冰之家，不畜牛羊；百乘之家，不畜聚斂之臣；與其有聚斂之臣，寧有盜臣。」此謂國不以利爲利，以義爲利也。長國家而務財用者，必自小人矣，彼爲善之。小人之使爲國家，菑害並至，雖有善者，亦無如之何矣。此謂國不以利爲利，以義爲利也。", "orig": "所謂平天下在治其國者上老老而民興孝上長長而民興弟上恤孤而民不倍是以君子有絜矩之道也所惡於上毋以使下所惡於下毋以事上所惡於前毋以先後所惡於後毋以從前所惡於右毋以交於左所惡於左毋以交於右此之謂絜矩之道詩云樂只君子民之父母民之所好好之民之所惡惡之此之謂民之父母詩云節彼南山維石巖巖赫赫師尹民具爾瞻有國者不可以不愼辟則爲天下僇矣詩云殷之未喪師克配上帝儀監于殷峻命不易道得衆則得國失衆則失國是故君子先愼乎德有德此有人有人此有土有土此有財有財此有用德者本也財者末也外本內末爭民施奪是故財聚則民散財散則民聚是故言悖而出者亦悖而入貨悖而入者亦悖而出康誥曰惟命不于常道善則得之不善則失之矣楚書曰楚國無以爲寶惟善以爲寶舅犯曰亡人無以爲寶仁親以爲寶秦誓曰若有一个臣斷斷兮無他技其心休休焉其如有容焉人之有技若己有之人之彥聖其心好之不啻若自其口出實能容之以能保我子孫黎民尙亦有利哉人之有技媢疾以惡之人之彥聖而違之俾不通實不能容以不能保我子孫黎民亦曰殆哉唯仁人放流之迸諸四夷不與同中國此謂唯仁人爲能愛人能惡人見賢而不能舉舉而不能先命也見不善而不能退退而不能遠過也好人之所惡惡人之所好是謂拂人之性菑必逮夫身是故君子有大道必忠信以得之驕泰以失之生財有大道生之者衆食之者寡爲之者疾用之者舒則財恒足矣仁者以財發身不仁者以身發財未有上好仁而下不好義者也未有好義其事不終者也未有府庫財非其財者也孟獻子曰畜馬乘不察於雞豚伐冰之家不畜牛羊百乘之家不畜聚斂之臣與其有聚斂之臣寧有盜臣此謂國不以利爲利以義爲利也長國家而務財用者必自小人矣彼爲善之小人之使爲國家菑害並至雖有善者亦無如之何矣此謂國不以利爲利以義爲利也"}]};
+const ls = {
+  get(k, d='') { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const state = {
+  tab: 'jing',   // 'jing' | 'zhuan' | 'xu' | 'guben' | 'bm' | 'detail'
+  zIdx: 0,       // index into DATA.zhuan (0..9)
+  scrollSeg: null,
+  showPunct: ls.get('dx_punct', '1') !== '0',
+  showZhu: ls.get('dx_zhu', '1') !== '0',
+  showKo: ls.get('dx_ko', '1') !== '0',
+  dark: ls.get('dx_dark', '0') === '1',
+  fontSize: ls.get('dx_font', 'md'),
+};
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+}
+function isBm(no) { return ls.get('dx_bm_' + no, '') === '1'; }
+function toggleBm(no) {
+  const k = 'dx_bm_' + no;
+  if (ls.get(k, '') === '1') ls.del(k); else ls.set(k, '1');
+}
+function starBtnHtml(no) {
+  const bm = isBm(no);
+  return `<button class="star-btn${bm?' on':''}" data-bm="${no}" aria-label="책갈피" style="margin-left:auto">${bm?'★':'☆'}</button>`;
+}
+function applyPrefs() {
+  document.body.classList.toggle('theme-dark', state.dark);
+  document.body.classList.toggle('font-lg', state.fontSize === 'lg');
+  document.body.classList.toggle('font-xl', state.fontSize === 'xl');
+}
+function fontSegHtml() {
+  const b = (k, lbl) => `<button class="${state.fontSize===k?'active':''}" data-font="${k}">${lbl}</button>`;
+  return `<div class="font-seg">${b('md','가')}${b('lg','가+')}${b('xl','가++')}</div>`;
+}
+function toggleBarHtml() {
+  const sw = (k, lbl, on) => `<button class="sw-item${on?' on':''}" data-sw="${k}" aria-pressed="${on}"><span class="sw-track"><span class="sw-knob"></span></span><span>${lbl}</span></button>`;
+  return `<div class="toggle-bar">
+    ${sw('punct','구두점',state.showPunct)}
+    ${sw('zhu','주석',state.showZhu)}
+    ${sw('ko','번역',state.showKo)}
+    ${sw('dark','어둡게',state.dark)}
+  </div>`;
+}
+function allBmItems() {
+  const items = [];
+  if (isBm(0)) items.push({ key: '0', tab: 'jing', chip: '經一章', title: '經一章 · 三綱領 八條目 (全章)', sub: '凡二百五字' });
+  DATA.jing.segments.forEach((g, idx) => {
+    const k = 'j' + idx;
+    if (isBm(k)) {
+      const txt = state.showPunct ? (g.jingPunct || g.jing) : g.jing;
+      items.push({ key: k, tab: 'jing', segIdx: idx, chip: `經一章 · ${idx+1}절`, title: txt.slice(0, 42) + (txt.length>42?'…':''), sub: (g.jingKo || '').slice(0, 38) });
+    }
+  });
+  DATA.zhuan.forEach((c, idx) => {
+    if (isBm(c.no)) items.push({ key: String(c.no), tab: 'detail', zIdx: idx, chip: `傳${c.no}`, title: c.label.replace(/^傳之[^·]+·\s*/, ''), sub: c.no <= 4 ? '綱領·本末' : '八條目' });
+  });
+  if (isBm('xu')) items.push({ key: 'xu', tab: 'xu', chip: '序', title: '大學章句序', sub: '朱熹 · 淳熙己酉' });
+  if (isBm('guben')) items.push({ key: 'guben', tab: 'guben', chip: '古本大學', title: '古本大學 (附錄)', sub: '《禮記》 原編 順序 10단락' });
+  return items;
+}
+function mainHeaderHtml() {
+  const tab = (id, lbl, sub) => `<button class="b-btn${state.tab===id?' active':''}" data-tab="${id}"><span>${lbl}</span>${sub?`<span class="b-sub">${sub}</span>`:''}</button>`;
+  const bc = allBmItems().length;
+  return `
+    <div class="dx-hdr">
+      <div class="title-wrap">
+        <h1>大學章句</h1>
+        <div class="byline">闇然 整理 · AI 참고번역</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="bm-btn${state.tab==='bm'?' active':''}" id="openBm" style="min-height:32px;padding:0 9px;font-size:12px;white-space:nowrap">★ 책갈피${bc?` ${bc}`:''}</button>
+        ${fontSegHtml()}
+      </div>
+    </div>
+    <div class="top-rule"></div>
+    ${toggleBarHtml()}
+    <div class="book-grid">
+      <div class="book-row">
+        ${tab('jing','經一章','')}
+        ${tab('zhuan','傳 1–10','')}
+        ${tab('xu','序','')}
+        ${tab('guben','古本大學','')}
+      </div>
+    </div>`;
+}
+function chapterBodyHtml(c, isJing) {
+  const note = ls.get('dx_note_' + c.no, '');
+  let out = '';
+  if (isJing && state.showZhu) {
+    const tn = DATA.titleNote, ci = DATA.chengIntro;
+    out += `<div class="tail-box"><div class="note-label">題註 · 大學</div>
+      <div class="note-text">${esc(state.showPunct ? tn.punct : tn.orig)}</div>
+      ${state.showKo ? `<div class="note-ko">${esc(tn.ko)}</div>` : ''}
+    </div>`;
+    out += `<div class="tail-box"><div class="note-label">總論 · 子程子曰</div>
+      <div class="note-text">${esc(state.showPunct ? ci.punct : ci.orig)}</div>
+      ${state.showKo ? `<div class="note-ko">${esc(ci.ko)}</div>` : ''}
+    </div>`;
+  }
+  c.segments.forEach((g, idx) => {
+    const jTxt = state.showPunct ? (g.jingPunct || g.jing) : g.jing;
+    const zTxt = state.showPunct ? (g.zhuPunct || g.zhu) : g.zhu;
+    const hasZhu = state.showZhu && g.zhu && g.zhu.trim();
+    const bmKey = isJing ? ('j' + idx) : null;
+    const bmOn = bmKey ? isBm(bmKey) : false;
+    out += `<div class="seg${hasZhu?' with-zhu':''}"${isJing?` id="jing-seg-${idx}"`:''}>
+      <div class="scripture-box">
+        ${bmKey ? `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <span style="font-family:'Pretendard',sans-serif;font-size:11px;font-weight:700;color:var(--ink-sub)">經一章 · ${idx+1}</span>
+          <button class="star-btn${bmOn?' on':''}" data-bm="${bmKey}" aria-label="이 구절 책갈피" style="min-width:30px;min-height:30px;font-size:17px;padding:0">${bmOn?'★':'☆'}</button>
+        </div>` : ''}
+        ${jTxt ? `<div class="sc-hanja">${esc(jTxt)}</div>` : ''}
+        ${state.showKo && g.jingKo ? `<div class="sc-ko">${esc(g.jingKo)}</div>` : ''}
+      </div>
+      ${hasZhu ? `<div class="note-box zhu-box">
+        <div class="note-label">章句 註</div>
+        <div class="note-text">${esc(zTxt)}</div>
+        ${state.showKo && g.zhuKo ? `<div class="note-ko">${esc(g.zhuKo)}</div>` : ''}
+      </div>` : ''}
+    </div>`;
+  });
+  if (state.showZhu && c.tailNote && c.tailNote.trim()) {
+    out += `<div class="tail-box"><div class="note-label">章旨 · 朱熹</div>
+      <div class="note-text">${esc(state.showPunct ? (c.tailNotePunct || c.tailNote) : c.tailNote)}</div>
+      ${state.showKo && c.tailNoteKo ? `<div class="note-ko">${esc(c.tailNoteKo)}</div>` : ''}
+    </div>`;
+  }
+  out += `<div class="memo-box"><div class="note-label">나의 메모</div>
+    <textarea id="memoInput" data-no="${c.no}" rows="3" placeholder="이 장에 대한 단상이나 메모를 적어 두세요.">${esc(note)}</textarea>
+  </div>`;
+  return out;
+}
+function render() {
+  applyPrefs();
+  const app = document.getElementById('app');
+  if (state.tab === 'jing') {
+    app.innerHTML = mainHeaderHtml()
+      + `<div class="ch-head" style="align-items:center"><span class="big">經一章</span><span class="sub">凡二百五字 · 三綱領 八條目</span>${starBtnHtml(0)}</div>`
+      + chapterBodyHtml(DATA.jing, true)
+      + `<div class="nav-row"><button id="goZhuan" class="full-btn">傳 1–10章 해설 보러 가기 →</button></div>`;
+    document.getElementById('goZhuan').onclick = () => { state.tab = 'zhuan'; render(); window.scrollTo(0,0); };
+  } else if (state.tab === 'bm') {
+    const items = allBmItems();
+    let cards = `<div class="sec-head"><span>★ 책갈피 모아보기</span><span class="ko">총 ${items.length}건</span></div>`;
+    if (!items.length) {
+      cards += `<div class="guben-info" style="text-align:center">아직 책갈피한 항목이 없습니다. 經一章 · 傳 · 序 · 古本大學의 ☆를 눌러 모아 두세요.</div>`;
+    } else {
+      items.forEach(it => {
+        cards += `<div class="ch-card" role="button" tabindex="0" data-bmgo="${it.tab}" data-bmz="${it.zIdx ?? -1}" data-bmseg="${it.segIdx ?? -1}" style="cursor:pointer">
+          <div class="ch-meta" style="width:100%">
+            <span class="part-chip">${esc(it.chip)}</span>
+            <span style="color:var(--ink-sub)">${esc(it.sub)}</span>
+            <button class="star-btn on" data-bm="${it.key}" aria-label="책갈피 해제" style="margin-left:auto;min-width:34px;min-height:34px;font-size:18px">★</button>
+          </div>
+          <div class="ch-title" style="font-size:17px">${esc(it.title)}</div>
+        </div>`;
+      });
+    }
+    app.innerHTML = mainHeaderHtml() + cards;
+    app.querySelectorAll('[data-bmgo]').forEach(el => el.onclick = () => {
+      const t = el.dataset.bmgo;
+      const seg = Number(el.dataset.bmseg);
+      if (t === 'detail') { state.zIdx = Number(el.dataset.bmz); state.tab = 'detail'; state.scrollSeg = null; }
+      else { state.tab = t; state.scrollSeg = seg >= 0 ? seg : null; }
+      render();
+      if (state.scrollSeg !== null) {
+        const target = document.getElementById('jing-seg-' + state.scrollSeg);
+        state.scrollSeg = null;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo(0,0);
+      }
+    });
+  } else if (state.tab === 'zhuan') {
+    let cards = `<div class="sec-head"><span>曾子 傳文 · 全十章</span><span class="ko">1~4장 綱領 / 5~10장 條目</span></div>`;
+    DATA.zhuan.forEach((c, idx) => {
+      const s0 = c.segments[0] || {jing:'',jingPunct:'',jingKo:''};
+      const preview = state.showPunct ? (s0.jingPunct || s0.jing) : s0.jing;
+      const bm = isBm(c.no);
+      const cleanLbl = c.label.replace(/^傳之[^·]+·\s*/, '');
+      const grp = c.no <= 4 ? '綱領·本末' : '八條目';
+      cards += `<div class="ch-card" role="button" tabindex="0" data-zidx="${idx}" style="cursor:pointer">
+        <div class="ch-meta" style="width:100%">
+          <span class="part-chip">傳${c.no} · ${grp}</span>
+          <span style="font-weight:700;color:var(--ink-mid)">${esc(cleanLbl)}</span>
+          <button class="star-btn${bm?' on':''}" data-bm="${c.no}" aria-label="책갈피" style="margin-left:auto;min-width:34px;min-height:34px;font-size:18px">${bm?'★':'☆'}</button>
+        </div>
+        <div class="ch-title">${esc(preview.slice(0, 56))}${preview.length>56?'…':''}</div>
+        ${state.showKo && s0.jingKo ? `<div class="ch-preview">${esc(s0.jingKo)}</div>` : ''}
+      </div>`;
+    });
+    app.innerHTML = mainHeaderHtml() + cards;
+    app.querySelectorAll('[data-zidx]').forEach(el => el.onclick = () => {
+      state.zIdx = Number(el.dataset.zidx);
+      state.tab = 'detail';
+      render(); window.scrollTo(0,0);
+    });
+  } else if (state.tab === 'detail') {
+    const c = DATA.zhuan[state.zIdx];
+    const bm = isBm(c.no);
+    app.innerHTML = `<div class="detail-nav">
+        <button class="d-back" id="backZhuan">← 傳 목록</button>
+        <div class="d-title">傳${c.no}章</div>
+        <div class="d-right">${fontSegHtml()}<button class="star-btn${bm?' on':''}" id="bmCur">${bm?'★':'☆'}</button></div>
+      </div>`
+      + toggleBarHtml()
+      + `<div class="ch-head"><span class="big">傳之${c.no===1?'首':c.no}章</span><span class="sub">${esc(c.label.replace(/^傳之[^·]+·\s*/, ''))}</span></div>`
+      + chapterBodyHtml(c, false)
+      + `<div class="nav-row">
+          <button id="prevZ"${state.zIdx===0?' disabled':''}>← 이전 傳</button>
+          <button id="nextZ"${state.zIdx===DATA.zhuan.length-1?' disabled':''}>다음 傳 →</button>
+        </div>`;
+    document.getElementById('backZhuan').onclick = () => { state.tab = 'zhuan'; render(); window.scrollTo(0,0); };
+    document.getElementById('bmCur').onclick = () => { toggleBm(c.no); render(); };
+    document.getElementById('prevZ').onclick = () => { if (state.zIdx>0) { state.zIdx--; render(); window.scrollTo(0,0); } };
+    document.getElementById('nextZ').onclick = () => { if (state.zIdx<DATA.zhuan.length-1) { state.zIdx++; render(); window.scrollTo(0,0); } };
+  } else if (state.tab === 'xu') {
+    const pf = DATA.preface;
+    app.innerHTML = mainHeaderHtml()
+      + `<div class="ch-head" style="align-items:center"><span class="big">大學章句序</span><span class="sub">朱熹 · 淳熙己酉</span>${starBtnHtml('xu')}</div>`
+      + `<div class="tail-box"><div class="note-label">序文 · 朱熹</div>
+          <div class="note-text">${esc(state.showPunct ? pf.punct : pf.orig)}</div>
+          ${state.showKo ? `<div class="note-ko">${esc(pf.ko)}</div>` : ''}
+        </div>`;
+  } else if (state.tab === 'guben') {
+    let body = `<div class="ch-head" style="align-items:center"><span class="big">古本大學</span><span class="sub">附錄 · 《禮記》 原編 順序</span>${starBtnHtml('guben')}</div>
+      <div class="guben-info">
+        주자가 경(經)·전(傳)으로 나누고 ‘親民’을 ‘新民’으로 고치며 格物補傳을 덧붙이기 전의 <strong>《禮記》 〈大學〉 원래 순서</strong>입니다. (왕양명이 중시한 고본 체제 · 구두점 스위치로 원문/구두점 전환 가능)
+      </div>`;
+    DATA.guben.forEach((p, i) => {
+      body += `<div class="guben-p"><span class="guben-num">${i+1}</span>${esc(state.showPunct ? p.punct : p.orig)}</div>`;
+    });
+    app.innerHTML = mainHeaderHtml() + body;
+  }
+
+  // Bind common controls
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    state.tab = b.dataset.tab; render(); window.scrollTo(0,0);
+  });
+  const ob = document.getElementById('openBm');
+  if (ob) ob.onclick = () => { state.tab = (state.tab === 'bm' ? 'jing' : 'bm'); render(); window.scrollTo(0,0); };
+  document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => {
+    state.fontSize = b.dataset.font; ls.set('dx_font', state.fontSize); render();
+  });
+  document.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => {
+    const k = b.dataset.sw;
+    if (k === 'punct') { state.showPunct = !state.showPunct; ls.set('dx_punct', state.showPunct?'1':'0'); }
+    if (k === 'zhu') { state.showZhu = !state.showZhu; ls.set('dx_zhu', state.showZhu?'1':'0'); }
+    if (k === 'ko') { state.showKo = !state.showKo; ls.set('dx_ko', state.showKo?'1':'0'); }
+    if (k === 'dark') { state.dark = !state.dark; ls.set('dx_dark', state.dark?'1':'0'); }
+    render();
+  });
+  document.querySelectorAll('[data-bm]').forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    toggleBm(b.dataset.bm);
+    render();
+  });
+  const mi = document.getElementById('memoInput');
+  if (mi) mi.oninput = () => ls.set('dx_note_' + mi.dataset.no, mi.value);
+}
+render();
+</script>
+</body>
+</html>
