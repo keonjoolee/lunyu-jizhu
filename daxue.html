@@ -1015,7 +1015,7 @@ function render() {
       }
     });
   } else if (state.tab === 'zhuan') {
-    let cards = `<div class="sec-head"><span>傳文 · 全十章</span><span class="ko">1~4장 綱領 / 5~10장 條目</span></div>`;
+    let cards = `<div class="sec-head"><span>曾子 傳文 · 全十章</span><span class="ko">1~4장 綱領 / 5~10장 條目</span></div>`;
     DATA.zhuan.forEach((c, idx) => {
       const s0 = c.segments[0] || {jing:'',jingPunct:'',jingKo:''};
       const preview = state.showPunct ? (s0.jingPunct || s0.jing) : s0.jing;
