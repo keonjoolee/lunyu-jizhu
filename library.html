@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F2E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="탈바꿈의 동양고전 — 論語集註·孟子集註·中庸章句·大學章句·書經集傳·周易傳義 여섯 권을 한 화면에서 고르는 서재.">
+<title>탈바꿈의 동양고전</title>
+<style>
+@font-face {
+  font-family: 'LunyuHanjaKR';
+  src: url('fonts/lunyu-hanja-kr.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  /* CJK 한자(Ext A/B·호환 포함)에만 적용 — 한글·라틴·문장부호는 시스템 글꼴 유지 */
+  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2EBEF, U+2F800-2FA1F;
+}
+/* LunyuHanjaKR: Noto Serif CJK KR Regular (Version 2.003) 서브셋 — SIL Open Font License 1.1 */
+
+:root {
+  --bg: #F7F2E7;
+  --paper: #FCF9F2;
+  --note-bg: #F4F0E6;
+  --ink: #221E1A;
+  --ink-mid: #544A3F;
+  --ink-sub: #7D7164;
+  --line: #E1D8C7;
+  --line-strong: #CFC5B3;
+  --verm: #8E3524;
+  --verm-bg: #F3E7E1;
+  --verm-border: #DFC5BA;
+  --teal: #3B6568;
+  --teal-bg: #EAF1F1;
+  --teal-dash: #82A5A8;
+  --gold: #B68A2D;
+  --seal-ink: #FCF9F2;
+  --shadow: 0 1px 2px rgba(34, 30, 26, 0.04), 0 10px 24px -16px rgba(34, 30, 26, 0.22);
+  --shadow-hover: 0 2px 4px rgba(34, 30, 26, 0.05), 0 16px 30px -16px rgba(34, 30, 26, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120F;
+    --paper: #1F1B17;
+    --note-bg: #231F1B;
+    --ink: #EFE7D8;
+    --ink-mid: #C8BDA9;
+    --ink-sub: #948877;
+    --line: #342C24;
+    --line-strong: #4A3F34;
+    --verm: #D86A59;
+    --verm-bg: rgba(216, 106, 89, 0.16);
+    --verm-border: rgba(216, 106, 89, 0.36);
+    --teal: #82B2B6;
+    --teal-bg: rgba(130, 178, 182, 0.14);
+    --teal-dash: #638D90;
+    --gold: #D7B466;
+    --seal-ink: #1F1B17;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 26px -18px rgba(0, 0, 0, 0.7);
+    --shadow-hover: 0 2px 5px rgba(0, 0, 0, 0.36), 0 18px 34px -18px rgba(0, 0, 0, 0.8);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hanja {
+  font-family: 'LunyuHanjaKR', 'Hahmlet', 'Noto Serif KR', serif;
+  font-weight: 400;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px calc(44px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 720px) {
+  .wrap { padding: 36px 28px calc(56px + env(safe-area-inset-bottom)); }
+}
+
+/* 상단 주홍 선 — 책 페이지들과 같은 규칙 */
+.top-rule {
+  height: 3px;
+  background: var(--verm);
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+/* ── 머리글 ── */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.head-mark {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background: var(--verm);
+  color: var(--seal-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(252, 249, 242, 0.26);
+  user-select: none;
+}
+
+.head-text { min-width: 0; }
+
+.head h1 {
+  margin: 0;
+  font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
+  font-size: clamp(25px, 6.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-sub);
+}
+
+.sub .hanja {
+  font-size: 14px;
+  color: var(--verm);
+}
+
+.lead {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  word-break: keep-all;
+  max-width: 640px;
+}
+
+/* ── 섹션 ── */
+.sec { margin-top: 34px; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 2px 14px;
+}
+
+.sec-head h2 {
+  margin: 0;
+  font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.sec-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  letter-spacing: 0.02em;
+}
+
+/* ── 책 카드 격자 ── */
+.grid {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .grid.books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 920px) {
+  .grid.books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+
+.book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 176px;
+  padding: 17px 18px 16px 21px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+/* 책등 — 四書는 주홍, 經書는 청록 */
+.book-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--verm);
+}
+
+.book-card.is-jing::before { background: var(--teal); }
+
+.book-card:hover,
+.book-card:focus-visible {
+  border-color: var(--verm-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.book-card.is-jing:hover,
+.book-card.is-jing:focus-visible {
+  border-color: var(--teal-dash);
+}
+
+.book-card:active { transform: scale(0.985); }
+
+.book-card:focus-visible {
+  outline: 2px solid var(--verm);
+  outline-offset: 3px;
+}
+
+.book-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-family: 'LunyuHanjaKR', 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.chip-sishu {
+  color: var(--verm);
+  background: var(--verm-bg);
+  border: 1px solid var(--verm-border);
+}
+
+.chip-gyeong {
+  color: var(--teal);
+  background: var(--teal-bg);
+  border: 1px solid transparent;
+}
+
+.book-arrow {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-sub);
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.book-card:hover .book-arrow,
+.book-card:focus-visible .book-arrow {
+  color: var(--verm);
+  transform: translateX(3px);
+}
+
+.book-card.is-jing:hover .book-arrow,
+.book-card.is-jing:focus-visible .book-arrow {
+  color: var(--teal);
+}
+
+.book-title {
+  font-family: 'LunyuHanjaKR', 'Hahmlet', 'Noto Serif KR', serif;
+  font-size: clamp(29px, 7.4vw, 33px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+}
+
+.book-ko {
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-mid);
+}
+
+.book-desc {
+  margin: 11px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+  word-break: keep-all;
+}
+
+/* ── 함께 보기 (작은 보조 카드) ── */
+.grid.sub-grid {
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .grid.sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.sub-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 15px 12px 17px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+
+.sub-card:hover,
+.sub-card:focus-visible {
+  border-color: var(--teal-dash);
+  transform: translateY(-1px);
+}
+
+.sub-card:active { transform: scale(0.985); }
+
+.sub-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.sub-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sub-name {
+  font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.sub-desc {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-sub);
+  word-break: keep-all;
+}
+
+.chip-music {
+  font-family: 'Pretendard', sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--teal);
+  background: var(--teal-bg);
+  border: 1px solid transparent;
+}
+
+.sub-card .book-arrow { font-size: 17px; }
+
+.sub-card:hover .book-arrow,
+.sub-card:focus-visible .book-arrow {
+  color: var(--teal);
+  transform: translateX(3px);
+}
+
+/* ── 바닥글 ── */
+.foot {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-sub);
+  word-break: keep-all;
+}
+
+.foot-sig {
+  margin: 6px 0 0;
+  letter-spacing: 0.05em;
+}
+
+.foot-sig .hanja { color: var(--verm); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-rule"></div>
+
+  <header class="head">
+    <div class="head-mark hanja" aria-hidden="true">闇</div>
+    <div class="head-text">
+      <h1>탈바꿈의 동양고전</h1>
+      <p class="sub"><span class="hanja">闇然</span> 整理 · AI 참고번역</p>
+    </div>
+  </header>
+
+  <p class="lead">四書와 《書經》·《周易》 여섯 권을 한자 원문과 한글 참고번역으로 읽는 서재입니다. 읽고 싶은 책을 고르세요.</p>
+
+  <main>
+    <section class="sec" aria-labelledby="books-title">
+      <div class="sec-head">
+        <h2 id="books-title">여섯 권</h2>
+        <span class="sec-count">四書 4권 · 經書 2권</span>
+      </div>
+      <div class="grid books">
+
+        <a class="book-card" href="index.html" aria-label="論語集註 논어집주 읽기">
+          <div class="book-head">
+            <span class="chip chip-sishu">四書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">論語集註</div>
+          <div class="book-ko">논어집주</div>
+          <p class="book-desc">전 20편 500장 · 주자 집주와 한글 번역</p>
+        </a>
+
+        <a class="book-card" href="mengzi.html" aria-label="孟子集註 맹자집주 읽기">
+          <div class="book-head">
+            <span class="chip chip-sishu">四書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">孟子集註</div>
+          <div class="book-ko">맹자집주</div>
+          <p class="book-desc">전 7권 260장 · 주자 집주 완역</p>
+        </a>
+
+        <a class="book-card" href="zhongyong.html" aria-label="中庸章句 중용장구 읽기">
+          <div class="book-head">
+            <span class="chip chip-sishu">四書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">中庸章句</div>
+          <div class="book-ko">중용장구</div>
+          <p class="book-desc">서문·총론·33장 정통 체제</p>
+        </a>
+
+        <a class="book-card" href="daxue.html" aria-label="大學章句 대학장구 읽기">
+          <div class="book-head">
+            <span class="chip chip-sishu">四書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">大學章句</div>
+          <div class="book-ko">대학장구</div>
+          <p class="book-desc">經一章·傳 1–10·序·古本大學</p>
+        </a>
+
+        <a class="book-card is-jing" href="shujing.html" aria-label="書經集傳 서경집전 읽기">
+          <div class="book-head">
+            <span class="chip chip-gyeong">經書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">書經集傳</div>
+          <div class="book-ko">서경집전</div>
+          <p class="book-desc">전 6권 59편 · 채침 집전 완역</p>
+        </a>
+
+        <a class="book-card is-jing" href="zhouyi.html" aria-label="周易傳義 주역전의 읽기">
+          <div class="book-head">
+            <span class="chip chip-gyeong">經書</span>
+            <span class="book-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="book-title" lang="ko-Hant">周易傳義</div>
+          <div class="book-ko">주역전의</div>
+          <p class="book-desc">64괘·부록 6편 · 程傳·本義</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="more-title">
+      <div class="sec-head">
+        <h2 id="more-title">함께 보기</h2>
+        <span class="sec-count">음악 · 미술</span>
+      </div>
+      <div class="grid sub-grid">
+
+        <a class="sub-card" href="classical-chronology.html" aria-label="클래식 작곡가 연보 보기">
+          <div class="sub-meta">
+            <div class="sub-name">클래식 작곡가 연보</div>
+            <div class="sub-desc">132명 연대기 · 동시대 예술가</div>
+          </div>
+          <span class="chip chip-music">음악</span>
+          <span class="book-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="sub-card" href="art-chronology.html" aria-label="미술가 연보 보기">
+          <div class="sub-meta">
+            <div class="sub-name">미술가 연보</div>
+            <div class="sub-desc">서양·동양 150명 연대기 · 대표작</div>
+          </div>
+          <span class="chip chip-music">미술</span>
+          <span class="book-arrow" aria-hidden="true">→</span>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p style="margin:0">각 권을 열면 글자 크기와 주석·번역 표시를 바꾸어 읽을 수 있습니다.</p>
+    <p class="foot-sig">탈바꿈의 동양고전 · <span class="hanja">闇然</span> 整理 · AI 참고번역</p>
+  </footer>
+</div>
+</body>
+</html>
