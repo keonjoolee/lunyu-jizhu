@@ -84,42 +84,39 @@ body {
   font-weight: 400;
 }
 
+/* ── 모바일 기본: 한 화면 콤팩트 배치 ── */
 .wrap {
   max-width: 980px;
   margin: 0 auto;
-  padding: 18px 16px calc(44px + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 720px) {
-  .wrap { padding: 36px 28px calc(56px + env(safe-area-inset-bottom)); }
+  padding: 10px 12px calc(16px + env(safe-area-inset-bottom));
 }
 
 /* 상단 주홍 선 — 책 페이지들과 같은 규칙 */
 .top-rule {
-  height: 3px;
+  height: 2px;
   background: var(--verm);
   border-radius: 2px;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
 }
 
 /* ── 머리글 ── */
 .head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .head-mark {
   flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   background: var(--verm);
   color: var(--seal-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 20px;
   line-height: 1;
   box-shadow: inset 0 0 0 2px rgba(252, 249, 242, 0.26);
   user-select: none;
@@ -130,7 +127,7 @@ body {
 .head h1 {
   margin: 0;
   font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
-  font-size: clamp(25px, 6.4vw, 34px);
+  font-size: clamp(20px, 5.4vw, 34px);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.2;
@@ -139,77 +136,74 @@ body {
 }
 
 .sub {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: 3px 0 0;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
+  line-height: 1.3;
   color: var(--ink-sub);
 }
 
 .sub .hanja {
-  font-size: 14px;
+  font-size: 12px;
   color: var(--verm);
 }
 
 .lead {
-  margin: 18px 0 0;
-  padding-top: 16px;
+  margin: 8px 0 0;
+  padding-top: 7px;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: 11.5px;
   color: var(--ink-mid);
-  line-height: 1.65;
+  line-height: 1.45;
   word-break: keep-all;
   max-width: 640px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── 섹션 ── */
-.sec { margin-top: 34px; }
+.sec { margin-top: 13px; }
 
 .sec-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin: 0 2px 14px;
+  gap: 8px;
+  margin: 0 2px 6px;
 }
 
 .sec-head h2 {
   margin: 0;
   font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
-  font-size: 19px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
   color: var(--ink);
 }
 
 .sec-count {
-  font-size: 12.5px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--ink-sub);
   letter-spacing: 0.02em;
 }
 
-/* ── 책 카드 격자 ── */
+/* ── 책 카드 격자: 모바일 2열 × 3행 ── */
 .grid {
   display: grid;
-  gap: 13px;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 600px) {
-  .grid.books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 920px) {
-  .grid.books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .book-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 176px;
-  padding: 17px 18px 16px 21px;
-  border-radius: 16px;
+  min-width: 0;
+  padding: 11px 10px 11px 14px;
+  border-radius: 13px;
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
@@ -226,7 +220,7 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 4px;
   background: var(--verm);
 }
 
@@ -255,20 +249,20 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 4px;
+  margin-bottom: 5px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 10px;
+  height: 19px;
+  padding: 0 7px;
   border-radius: 99px;
   font-family: 'LunyuHanjaKR', 'Pretendard', sans-serif;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
@@ -285,7 +279,7 @@ body {
 }
 
 .book-arrow {
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1;
   color: var(--ink-sub);
   transition: transform 0.14s ease, color 0.14s ease;
@@ -304,45 +298,47 @@ body {
 
 .book-title {
   font-family: 'LunyuHanjaKR', 'Hahmlet', 'Noto Serif KR', serif;
-  font-size: clamp(29px, 7.4vw, 33px);
+  font-size: clamp(23px, 6.2vw, 27px);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.07em;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
   color: var(--ink);
 }
 
 .book-ko {
-  margin-top: 7px;
-  font-size: 15px;
+  margin-top: 2px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
   color: var(--ink-mid);
 }
 
 .book-desc {
-  margin: 11px 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
   color: var(--ink-sub);
   word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ── 함께 보기 (작은 보조 카드) ── */
-.grid.sub-grid {
-  gap: 10px;
-}
+/* 모바일에서는 짧은 한 줄 설명만 보여 높이를 낮춘다 */
+.desc-long { display: none; }
+.desc-short { display: inline; }
 
-@media (min-width: 600px) {
-  .grid.sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* ── 함께 보기 (모바일 2열 1줄) ── */
+.grid.sub-grid { gap: 8px; }
 
 .sub-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 12px 15px 12px 17px;
-  border-radius: 14px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 9px 8px 12px;
+  border-radius: 11px;
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
@@ -370,21 +366,18 @@ body {
 
 .sub-name {
   font-family: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Batang, serif;
-  font-size: 15.5px;
+  font-size: clamp(11.5px, 3.1vw, 13px);
   font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
   color: var(--ink);
   word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.sub-desc {
-  margin-top: 3px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--ink-sub);
-  word-break: keep-all;
-}
+.sub-desc { display: none; }
 
 .chip-music {
   font-family: 'Pretendard', sans-serif;
@@ -394,7 +387,9 @@ body {
   border: 1px solid transparent;
 }
 
-.sub-card .book-arrow { font-size: 17px; }
+.sub-card .chip-music { display: none; }
+
+.sub-card .book-arrow { font-size: 13px; flex: 0 0 auto; }
 
 .sub-card:hover .book-arrow,
 .sub-card:focus-visible .book-arrow {
@@ -404,21 +399,124 @@ body {
 
 /* ── 바닥글 ── */
 .foot {
-  margin-top: 44px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 10.5px;
+  line-height: 1.5;
   color: var(--ink-sub);
   word-break: keep-all;
 }
 
 .foot-sig {
-  margin: 6px 0 0;
-  letter-spacing: 0.05em;
+  margin: 3px 0 0;
+  letter-spacing: 0.04em;
 }
 
 .foot-sig .hanja { color: var(--verm); }
+
+/* ── 태블릿·PC (>= 760px): 여유 있는 3열 × 2행 ── */
+@media (min-width: 760px) {
+  .wrap { padding: 36px 28px calc(56px + env(safe-area-inset-bottom)); }
+
+  .top-rule { height: 3px; margin-bottom: 24px; }
+
+  .head { gap: 14px; }
+
+  .head-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    font-size: 26px;
+  }
+
+  .head h1 { font-size: clamp(25px, 6.4vw, 34px); }
+
+  .sub { margin-top: 6px; font-size: 13px; line-height: 1.55; }
+  .sub .hanja { font-size: 14px; }
+
+  .lead {
+    margin-top: 18px;
+    padding-top: 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .sec { margin-top: 34px; }
+
+  .sec-head { gap: 10px; margin: 0 2px 14px; }
+  .sec-head h2 { font-size: 19px; letter-spacing: 0.08em; }
+  .sec-count { font-size: 12.5px; }
+
+  .grid.books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+  .book-card {
+    min-height: 176px;
+    padding: 17px 18px 16px 21px;
+    border-radius: 16px;
+  }
+
+  .book-card::before { width: 5px; }
+
+  .book-head { gap: 8px; margin-bottom: 14px; }
+
+  .chip { height: 24px; padding: 0 10px; font-size: 12px; letter-spacing: 0.08em; }
+
+  .book-arrow { font-size: 18px; }
+
+  .book-title { font-size: clamp(29px, 4vw, 33px); line-height: 1.12; letter-spacing: 0.07em; }
+
+  .book-ko { margin-top: 7px; font-size: 15px; letter-spacing: 0.06em; line-height: 1.55; }
+
+  .book-desc {
+    margin: 11px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .desc-long { display: inline; }
+  .desc-short { display: none; }
+
+  .grid.sub-grid { gap: 10px; }
+
+  .sub-card {
+    gap: 12px;
+    min-height: 64px;
+    padding: 12px 15px 12px 17px;
+    border-radius: 14px;
+  }
+
+  .sub-name {
+    font-size: 15.5px;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .sub-desc {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  .sub-card .chip-music { display: inline-flex; }
+
+  .sub-card .book-arrow { font-size: 17px; }
+
+  .foot { margin-top: 44px; padding-top: 16px; font-size: 12px; line-height: 1.65; }
+  .foot-sig { margin-top: 6px; letter-spacing: 0.05em; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -437,7 +535,7 @@ body {
     </div>
   </header>
 
-  <p class="lead">四書와 《書經》·《周易》 여섯 권을 한자 원문과 한글 참고번역으로 읽는 서재입니다. 읽고 싶은 책을 고르세요.</p>
+  <p class="lead">여섯 권, 한자 원문과 한글 참고번역으로 읽는 서재.</p>
 
   <main>
     <section class="sec" aria-labelledby="books-title">
@@ -454,7 +552,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">論語集註</div>
           <div class="book-ko">논어집주</div>
-          <p class="book-desc">전 20편 500장 · 주자 집주와 한글 번역</p>
+          <p class="book-desc"><span class="desc-long">전 20편 500장 · 주자 집주와 한글 번역</span><span class="desc-short">전 20편 500장</span></p>
         </a>
 
         <a class="book-card" href="mengzi.html" aria-label="孟子集註 맹자집주 읽기">
@@ -464,7 +562,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">孟子集註</div>
           <div class="book-ko">맹자집주</div>
-          <p class="book-desc">전 7권 260장 · 주자 집주 완역</p>
+          <p class="book-desc"><span class="desc-long">전 7권 260장 · 주자 집주 완역</span><span class="desc-short">전 7권 260장</span></p>
         </a>
 
         <a class="book-card" href="zhongyong.html" aria-label="中庸章句 중용장구 읽기">
@@ -474,7 +572,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">中庸章句</div>
           <div class="book-ko">중용장구</div>
-          <p class="book-desc">서문·총론·33장 정통 체제</p>
+          <p class="book-desc"><span class="desc-long">서문·총론·33장 정통 체제</span><span class="desc-short">서문·총론·33장</span></p>
         </a>
 
         <a class="book-card" href="daxue.html" aria-label="大學章句 대학장구 읽기">
@@ -484,7 +582,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">大學章句</div>
           <div class="book-ko">대학장구</div>
-          <p class="book-desc">經一章·傳 1–10·序·古本大學</p>
+          <p class="book-desc"><span class="desc-long">經一章·傳 1–10·序·古本大學</span><span class="desc-short">經一章·傳 1–10</span></p>
         </a>
 
         <a class="book-card is-jing" href="shujing.html" aria-label="書經集傳 서경집전 읽기">
@@ -494,7 +592,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">書經集傳</div>
           <div class="book-ko">서경집전</div>
-          <p class="book-desc">전 6권 59편 · 채침 집전 완역</p>
+          <p class="book-desc"><span class="desc-long">전 6권 59편 · 채침 집전 완역</span><span class="desc-short">전 6권 59편</span></p>
         </a>
 
         <a class="book-card is-jing" href="zhouyi.html" aria-label="周易傳義 주역전의 읽기">
@@ -504,7 +602,7 @@ body {
           </div>
           <div class="book-title" lang="ko-Hant">周易傳義</div>
           <div class="book-ko">주역전의</div>
-          <p class="book-desc">64괘·부록 6편 · 程傳·本義</p>
+          <p class="book-desc"><span class="desc-long">64괘·부록 6편 · 程傳·本義</span><span class="desc-short">64괘·부록 6편</span></p>
         </a>
 
       </div>
@@ -540,7 +638,7 @@ body {
   </main>
 
   <footer class="foot">
-    <p style="margin:0">각 권을 열면 글자 크기와 주석·번역 표시를 바꾸어 읽을 수 있습니다.</p>
+    <p style="margin:0">각 권을 열면 글자 크기와 주석·번역 표시를 바꿀 수 있습니다.</p>
     <p class="foot-sig">탈바꿈의 동양고전 · <span class="hanja">闇然</span> 整理 · AI 참고번역</p>
   </footer>
 </div>
